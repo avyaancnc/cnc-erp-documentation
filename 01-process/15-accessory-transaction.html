@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.15 Accessory Transaction — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html" class="active" aria-current="page">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="115-accessory-transaction"><a class="anchor" href="#115-accessory-transaction" aria-hidden="true">#</a>1.15 Accessory Transaction</h1>
+<p>Work with outside accessory vendors: accessories received (Accessory In) and returned (Accessory Out), metal given and received (Metal In / Metal Out), casted material given (CMS Out), labour vouchers, the daily report and the party ledger.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Vendors are Accessory Vendors with Is In-house Vendor? = No (Part 2). Wastage per item comes from Accessory Item → Map Wastage; with no mapping it is 0 %. In-house vendors use <a href="10-accessory.html">In House Accessory Transaction</a>.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>What it records</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accessory In</td>
+<td>Accessories received from the vendor <span class="src" title="app/Controllers/Accessory.php line 2040">Accessory.php:2040</span></td>
+</tr>
+<tr>
+<td>Accessory Out</td>
+<td>Accessories sent out or returned to the vendor <span class="src" title="app/Controllers/Accessory.php line 2080">Accessory.php:2080</span></td>
+</tr>
+<tr>
+<td>Metal In / Metal Out</td>
+<td>Metal received from / given to the vendor <span class="src" title="app/Controllers/Accessory.php line 2317">Accessory.php:2317</span> <span class="src" title="app/Controllers/Accessory.php line 2352">Accessory.php:2352</span></td>
+</tr>
+<tr>
+<td>CMS Out</td>
+<td>Casted material given to the vendor <span class="src" title="app/Controllers/Accessory.php line 2396">Accessory.php:2396</span></td>
+</tr>
+<tr>
+<td>Labour Rate Cut Fix</td>
+<td>Labour vouchers for the vendor <span class="src" title="app/Controllers/Accessory.php line 967">Accessory.php:967</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Only Active, outside Accessory Vendors are listed <span class="src" title="app/Controllers/Accessory.php line 240">Accessory.php:240</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="accessory-transaction"><a class="anchor" href="#accessory-transaction" aria-hidden="true">#</a>Accessory Transaction</h3>
+<p><strong>Menu:</strong> Metal Inward / Outward → Accessory Transaction  ·  <strong>Page:</strong> <code>/manage_accessory_transaction</code></p>
+<p>Every accessory transaction in the date range. The buttons open each form, the reports and the party ledger.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/manage-accessory-transaction.png"><img src="../images/metal-inward-outward/manage-accessory-transaction.png" alt="Accessory Transaction" loading="lazy"></a><figcaption>Accessory Transaction</figcaption></figure>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-2.png" alt="Accessory In" title="Accessory In" loading="lazy"></td>
+<td>Accessory In</td>
+<td>Opens the Accessory In form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-3.png" alt="Accessory Out" title="Accessory Out" loading="lazy"></td>
+<td>Accessory Out</td>
+<td>Opens the Accessory Out / return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-4.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the daily report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-5.png" alt="Labour Rate Cut Fix" title="Labour Rate Cut Fix" loading="lazy"></td>
+<td>Labour Rate Cut Fix</td>
+<td>Opens the labour vouchers.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-6.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-7.png" alt="Metal In" title="Metal In" loading="lazy"></td>
+<td>Metal In</td>
+<td>Opens the Metal In form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-8.png" alt="Metal Out" title="Metal Out" loading="lazy"></td>
+<td>Metal Out</td>
+<td>Opens the Metal Out form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-accessory-transaction/manage-accessory-transaction-9.png" alt="CMS Out" title="CMS Out" loading="lazy"></td>
+<td>CMS Out</td>
+<td>Opens the CMS Out form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--accessory-in"><a class="anchor" href="#accessory-transaction--accessory-in" aria-hidden="true">#</a>Accessory Transaction → Accessory In</h4>
+<p><strong>Page:</strong> <code>/accessory/accessory_in</code></p>
+<p>The <strong>Accessory In</strong> form, opened by the Accessory In button on Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-accessory-in.png"><img src="../images/metal-inward-outward/accessory-accessory-in.png" alt="Accessory Transaction → Accessory In" loading="lazy"></a><figcaption>Accessory Transaction → Accessory In</figcaption></figure>
+<p><strong>Columns:</strong> Accessory Item *, Raw Material, Purity *, Gross Wt *, Stone Wt, Net Wt, Fine Wt, Labour, Fine Due, QTY, Item Rem</p>
+<p><strong>Fields:</strong> Reference No, Date, Raw Material, Purity, Gross Wt, Stone Wt, Net Wt, Fine Wt, Labour, Fine Due, QTY, Item Rem, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-in/accessory-accessory-in-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-in/accessory-accessory-in-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-in/accessory-accessory-in-3.png" alt="Preview" title="Preview" loading="lazy"></td>
+<td>Preview</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--accessory-out"><a class="anchor" href="#accessory-transaction--accessory-out" aria-hidden="true">#</a>Accessory Transaction → Accessory Out</h4>
+<p><strong>Page:</strong> <code>/accessory/accessory_out_return</code></p>
+<p>The <strong>Accessory Out</strong> form, opened by the Accessory Out button on Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-accessory-out-return.png"><img src="../images/metal-inward-outward/accessory-accessory-out-return.png" alt="Accessory Transaction → Accessory Out" loading="lazy"></a><figcaption>Accessory Transaction → Accessory Out</figcaption></figure>
+<p><strong>Columns:</strong> Accessory Item *, Purity *, Gross Wt *, Stone Wt, Net Wt, Fine Wt, Labour, Fine Due, QTY, Item Rem</p>
+<p><strong>Fields:</strong> Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-out-return/accessory-accessory-out-return-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-out-return/accessory-accessory-out-return-2.png" alt="Save Return" title="Save Return" loading="lazy"></td>
+<td>Save Return</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--daily-report"><a class="anchor" href="#accessory-transaction--daily-report" aria-hidden="true">#</a>Accessory Transaction → Daily Report</h4>
+<p><strong>Page:</strong> <code>/accessory/reports/daily</code></p>
+<p>The daily report: the transactions of one day, or a date range.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-reports-daily.png"><img src="../images/metal-inward-outward/accessory-reports-daily.png" alt="Accessory Transaction → Daily Report" loading="lazy"></a><figcaption>Accessory Transaction → Daily Report</figcaption></figure>
+<p><strong>Columns:</strong> Ref No / Date, Gross Wt, Stone Wt, Net Wt, Metal Fine, Wastage Fine, Total Fine, Total 995 Fine</p>
+<p><strong>Columns:</strong> Ref No / Date, Gross Wt, Stone Wt, Net Wt, Metal Fine, Wastage Fine, Total Fine, Total 995 Fine</p>
+<p><strong>Fields:</strong> Date, Type</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-reports-daily/accessory-reports-daily-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-reports-daily/accessory-reports-daily-2.png" alt="Go" title="Go" loading="lazy"></td>
+<td>Go</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-reports-daily/accessory-reports-daily-3.png" alt="Export" title="Export" loading="lazy"></td>
+<td>Export</td>
+<td>Downloads the list as an Excel file.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--labour-rate-cut-fix"><a class="anchor" href="#accessory-transaction--labour-rate-cut-fix" aria-hidden="true">#</a>Accessory Transaction → Labour Rate Cut Fix</h4>
+<p><strong>Page:</strong> <code>/accessory/labour_rate_cut_fix</code></p>
+<p>The labour vouchers: the labour rate cut for the party, with a list of earlier vouchers.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-labour-rate-cut-fix.png"><img src="../images/metal-inward-outward/accessory-labour-rate-cut-fix.png" alt="Accessory Transaction → Labour Rate Cut Fix" loading="lazy"></a><figcaption>Accessory Transaction → Labour Rate Cut Fix</figcaption></figure>
+<p><strong>Columns:</strong> Voucher No., Date, Vendor, Branch, Purity, Wt (Fine), Taxable Amt, GST, TDS, Net Receivable</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-labour-rate-cut-fix/accessory-labour-rate-cut-fix-1.png" alt="Filter" title="Filter" loading="lazy"></td>
+<td>Filter</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-labour-rate-cut-fix/accessory-labour-rate-cut-fix-2.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-labour-rate-cut-fix/accessory-labour-rate-cut-fix-3.png" alt="Create Labour Voucher" title="Create Labour Voucher" loading="lazy"></td>
+<td>Create Labour Voucher</td>
+<td>Opens the page <code>/accessory/add_edit_labour_voucher</code>.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-labour-rate-cut-fix/accessory-labour-rate-cut-fix-4.png" alt="Accessory" title="Accessory" loading="lazy"></td>
+<td>Accessory</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="labour-rate-cut-fix--labour-voucher"><a class="anchor" href="#labour-rate-cut-fix--labour-voucher" aria-hidden="true">#</a>Labour Rate Cut Fix → Labour Voucher</h4>
+<p><strong>Page:</strong> <code>/accessory/add_edit_labour_voucher</code></p>
+<p>The labour voucher form, opened by Create New on Labour Rate Cut Fix. Its Calculation part works out the taxable amount, GST, TDS and the net amount listed on Labour Rate Cut Fix.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-add-edit-labour-voucher.png"><img src="../images/metal-inward-outward/accessory-add-edit-labour-voucher.png" alt="Labour Rate Cut Fix → Labour Voucher" loading="lazy"></a><figcaption>Labour Rate Cut Fix → Labour Voucher</figcaption></figure>
+<p><strong>Fields:</strong> Voucher Number, Date, Labour Weight Fine, Labour Weight 995, Rate, GST %, TDS %, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-add-edit-labour-voucher/accessory-add-edit-labour-voucher-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-add-edit-labour-voucher/accessory-add-edit-labour-voucher-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-add-edit-labour-voucher/accessory-add-edit-labour-voucher-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="labour-rate-cut-fix--labour-party-ledger"><a class="anchor" href="#labour-rate-cut-fix--labour-party-ledger" aria-hidden="true">#</a>Labour Rate Cut Fix → Labour Party Ledger</h4>
+<p><strong>Page:</strong> <code>/accessory/labour_party_ledger</code></p>
+<p>The labour ledger of one party: pick the party and the dates.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-labour-party-ledger.png"><img src="../images/metal-inward-outward/accessory-labour-party-ledger.png" alt="Labour Rate Cut Fix → Labour Party Ledger" loading="lazy"></a><figcaption>Labour Rate Cut Fix → Labour Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-labour-party-ledger/accessory-labour-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-labour-party-ledger/accessory-labour-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--party-ledger"><a class="anchor" href="#accessory-transaction--party-ledger" aria-hidden="true">#</a>Accessory Transaction → Party Ledger</h4>
+<p><strong>Page:</strong> <code>/accessory/reports/party_ledger</code></p>
+<p>The party ledger: pick the party and the dates to see every transaction and the running balance.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-reports-party-ledger.png"><img src="../images/metal-inward-outward/accessory-reports-party-ledger.png" alt="Accessory Transaction → Party Ledger" loading="lazy"></a><figcaption>Accessory Transaction → Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Sort by Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-reports-party-ledger/accessory-reports-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-reports-party-ledger/accessory-reports-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--metal-in"><a class="anchor" href="#accessory-transaction--metal-in" aria-hidden="true">#</a>Accessory Transaction → Metal In</h4>
+<p><strong>Page:</strong> <code>/accessory/metal_in</code></p>
+<p>The <strong>Metal In</strong> form, opened by the Metal In button on Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-metal-in.png"><img src="../images/metal-inward-outward/accessory-metal-in.png" alt="Accessory Transaction → Metal In" loading="lazy"></a><figcaption>Accessory Transaction → Metal In</figcaption></figure>
+<p><strong>Fields:</strong> Reference No, Date, Gross Wt / Net Wt (gms), Fine Weight (gms), Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-metal-in/accessory-metal-in-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-metal-in/accessory-metal-in-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--metal-out"><a class="anchor" href="#accessory-transaction--metal-out" aria-hidden="true">#</a>Accessory Transaction → Metal Out</h4>
+<p><strong>Page:</strong> <code>/accessory/metal_out</code></p>
+<p>The <strong>Metal Out</strong> form, opened by the Metal Out button on Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-metal-out.png"><img src="../images/metal-inward-outward/accessory-metal-out.png" alt="Accessory Transaction → Metal Out" loading="lazy"></a><figcaption>Accessory Transaction → Metal Out</figcaption></figure>
+<p><strong>Fields:</strong> Reference No, Date, Gross Wt / Net Wt (gms), Fine Weight (gms), Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-metal-out/accessory-metal-out-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-metal-out/accessory-metal-out-2.png" alt="Save Metal Out" title="Save Metal Out" loading="lazy"></td>
+<td>Save Metal Out</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="accessory-transaction--cms-out"><a class="anchor" href="#accessory-transaction--cms-out" aria-hidden="true">#</a>Accessory Transaction → CMS Out</h4>
+<p><strong>Page:</strong> <code>/accessory/cms_out</code></p>
+<p>The <strong>CMS Out</strong> form, opened by the CMS Out button on Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/accessory-cms-out.png"><img src="../images/metal-inward-outward/accessory-cms-out.png" alt="Accessory Transaction → CMS Out" loading="lazy"></a><figcaption>Accessory Transaction → CMS Out</figcaption></figure>
+<p><strong>Fields:</strong> Reference No, Date, Weight to Issue (gms), Purity, Fine Weight (gms), Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-cms-out/accessory-cms-out-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-cms-out/accessory-cms-out-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a>, <a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>, <a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="14-supplier-transactions.html"><span>Previous</span>1.14 Supplier Transaction</a>
+    <a class="next" href="16-samples.html"><span>Next</span>1.16 Samples / Approval</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#accessory-transaction">Accessory Transaction</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.11 Metal Inward Locker — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html" class="active" aria-current="page">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="111-metal-inward-locker"><a class="anchor" href="#111-metal-inward-locker" aria-hidden="true">#</a>1.11 Metal Inward Locker</h1>
+<p>Metal and ornaments received from parties wait here before they go into production. From here they are sent to the Production Locker (in full, or only part of the weight for purchased ornaments), or to Dispatch.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Items arrive from <a href="12-job-work.html">Job Work</a> Metal In, <a href="13-customer-transactions.html">Customer Transactions</a> Metal Receipt, <a href="14-supplier-transactions.html">Supplier Transaction</a> Ornament Purchase and <a href="06-bullion.html">Bullion</a> Purchase / Sale Return <span class="src" title="app/Controllers/JobWork.php line 502">JobWork.php:502</span>. They go to the Production Locker (<a href="04-process.html">Process</a>).</p>
+</blockquote>
+<h2 id="send-inward-metal-to-production"><a class="anchor" href="#send-inward-metal-to-production" aria-hidden="true">#</a>Send inward metal to production</h2>
+<ol>
+<li>Open <strong>Metal Inward / Outward → Metal Inward Locker</strong> and filter by date and party.</li>
+<li>Tick the items and send them to the Production Locker <span class="src" title="app/Controllers/JobWork.php line 972">JobWork.php:972</span>. For purchased ornaments you can send only part of the gross weight <span class="src" title="app/Controllers/JobWork.php line 1060">JobWork.php:1060</span>.</li>
+</ol>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>The party filter leaves out Couriers and Accessory/Assembly Vendors, which never inward metal <span class="src" title="app/Controllers/JobWork.php line 512">JobWork.php:512</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="metal-inward-locker"><a class="anchor" href="#metal-inward-locker" aria-hidden="true">#</a>Metal Inward Locker</h3>
+<p><strong>Menu:</strong> Metal Inward / Outward → Metal Inward Locker  ·  <strong>Page:</strong> <code>/job_work/metal_inward_locker</code></p>
+<p>Inward items waiting to go to production, by date and party.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-metal-inward-locker.png"><img src="../images/metal-inward-outward/job-work-metal-inward-locker.png" alt="Metal Inward Locker" loading="lazy"></a><figcaption>Metal Inward Locker</figcaption></figure>
+<p><strong>Columns:</strong> Voucher Type, Source, Voucher No. / Invoice No., Party, Raw Material, Purity, Gross Weight, Stone Weight, Net Weight, Status, Action</p>
+<p><strong>Fields:</strong> From, To, Party</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-metal-inward-locker/job-work-metal-inward-locker-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Buttons on each row (they act on that row only)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-metal-inward-locker/job-work-metal-inward-locker-2.png" alt="Send To Accessory Locker" title="Send To Accessory Locker" loading="lazy"></td>
+<td>Send To Accessory Locker</td>
+<td>For metal that came from an accessory vendor: sends it to the Accessory Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-metal-inward-locker/job-work-metal-inward-locker-3.png" alt="Send To Locker" title="Send To Locker" loading="lazy"></td>
+<td>Send To Locker</td>
+<td>Sends this item to the Production Locker. For a purchased ornament it opens a popup where you can send only part of the weight.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-metal-inward-locker/job-work-metal-inward-locker-4.png" alt="Send To Dispatch" title="Send To Dispatch" loading="lazy"></td>
+<td>Send To Dispatch</td>
+<td>Opens the “Send To Dispatch” popup, shown below. For a purchased ornament: makes a dispatch packet from it, to send it on without production.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-dispatch-on-each-row"><a class="anchor" href="#popup-send-to-dispatch-on-each-row" aria-hidden="true">#</a>Popup: Send To Dispatch (on each row)</h4>
+<p>For a purchased ornament: makes a dispatch packet from it, to send it on without production.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-metal-inward-locker__m1.png"><img src="../images/metal-inward-outward/job-work-metal-inward-locker__m1.png" alt="Metal Inward Locker — Send To Dispatch (on each row)" loading="lazy"></a><figcaption>Metal Inward Locker — Send To Dispatch (on each row)</figcaption></figure>
+<p><strong>Fields:</strong> Packet Name / Remarks</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-metal-inward-locker-m1/job-work-metal-inward-locker-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-metal-inward-locker-m1/job-work-metal-inward-locker-m1-2.png" alt="Confirm &amp;amp; Send to Dispatch" title="Confirm &amp;amp; Send to Dispatch" loading="lazy"></td>
+<td>Confirm &amp; Send to Dispatch</td>
+<td>Confirms and saves: Confirm &amp; Send to Dispatch.</td>
+</tr>
+</tbody></table></div>
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="10-accessory.html"><span>Previous</span>1.10 Accessory</a>
+    <a class="next" href="12-job-work.html"><span>Next</span>1.12 Job Work</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#send-inward-metal-to-production">Send inward metal to production</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#metal-inward-locker">Metal Inward Locker</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

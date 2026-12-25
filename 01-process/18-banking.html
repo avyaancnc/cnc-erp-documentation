@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.18 Banking Module — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html" class="active" aria-current="page">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="118-banking-module"><a class="anchor" href="#118-banking-module" aria-hidden="true">#</a>1.18 Banking Module</h1>
+<p>Bank statements are uploaded as files and each entry is then assigned to a party, a banking sub category, and where it applies a voucher. The ERP suggests a category from earlier assignments; it never assigns one by itself.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Banks are set up in Masters → Banking Master, and categories in Banking Transaction Tag and Banking Sub Category (Part 3).</p>
+</blockquote>
+<h2 id="upload-a-statement"><a class="anchor" href="#upload-a-statement" aria-hidden="true">#</a>Upload a statement</h2>
+<ol>
+<li>Open <strong>Banking Module → Upload Banking Statement</strong> and choose the bank and file <span class="src" title="app/Controllers/BankingStatement.php line 381">BankingStatement.php:381</span>.</li>
+<li>Map the file&#39;s columns <span class="src" title="app/Controllers/BankingStatement.php line 540">BankingStatement.php:540</span>, check the review and save <span class="src" title="app/Controllers/BankingStatement.php line 614">BankingStatement.php:614</span>.</li>
+</ol>
+<h2 id="assign-entries"><a class="anchor" href="#assign-entries" aria-hidden="true">#</a>Assign entries</h2>
+<ol>
+<li>Open <strong>Manage Banking Statement</strong> and open a statement <span class="src" title="app/Controllers/BankingStatement.php line 138">BankingStatement.php:138</span>.</li>
+<li>For each entry, pick the party and sub category, and the Ornament Sale/Purchase or Bullion voucher when asked <span class="src" title="app/Controllers/BankingStatement.php line 246">BankingStatement.php:246</span>.</li>
+</ol>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="upload-banking-statement"><a class="anchor" href="#upload-banking-statement" aria-hidden="true">#</a>Upload Banking Statement</h3>
+<p><strong>Menu:</strong> Banking Module → Upload Banking Statement  ·  <strong>Page:</strong> <code>/upload_banking_statement</code></p>
+<p>Choose the bank and the statement file.</p>
+<figure><a class="zoom" href="../images/banking/upload-banking-statement.png"><img src="../images/banking/upload-banking-statement.png" alt="Upload Banking Statement" loading="lazy"></a><figcaption>Upload Banking Statement</figcaption></figure>
+<p><strong>Fields:</strong> Choose PDF</p>
+<h3 id="manage-banking-statement"><a class="anchor" href="#manage-banking-statement" aria-hidden="true">#</a>Manage Banking Statement</h3>
+<p><strong>Menu:</strong> Banking Module → Manage Banking Statement  ·  <strong>Page:</strong> <code>/manage_banking_statement</code></p>
+<p>Uploaded statements.</p>
+<figure><a class="zoom" href="../images/banking/manage-banking-statement.png"><img src="../images/banking/manage-banking-statement.png" alt="Manage Banking Statement" loading="lazy"></a><figcaption>Manage Banking Statement</figcaption></figure>
+<p><strong>Columns:</strong> Bank Name, Account Number, Transactions, Last Txn Balance, Uploaded On, Action</p>
+<p><strong>Buttons on each row (they act on that row only)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/manage-banking-statement/manage-banking-statement-1.png" alt="View" title="View" loading="lazy"></td>
+<td>View</td>
+<td>Opens the statement to assign its entries.</td>
+</tr>
+</tbody></table></div>
+<h4 id="manage-banking-statement--view-statement"><a class="anchor" href="#manage-banking-statement--view-statement" aria-hidden="true">#</a>Manage Banking Statement → View statement</h4>
+<p><strong>Page:</strong> <code>/banking_statement/view/33</code></p>
+<p>One uploaded statement with its entries. Each entry gets its party, tag and sub category here (those columns are to the right of the table; scroll sideways).</p>
+<figure><a class="zoom" href="../images/banking/banking-statement-view-33.png"><img src="../images/banking/banking-statement-view-33.png" alt="Manage Banking Statement → View statement" loading="lazy"></a><figcaption>Manage Banking Statement → View statement</figcaption></figure>
+<p><strong>Columns:</strong> Date, Description, Reference No., Debit, Credit, Balance, Party, TAG, Sub Category</p>
+<p><strong>Fields:</strong> Show</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/banking-statement-view-33/banking-statement-view-33-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/03-banking.html">Banking Master</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>15 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invalid transaction.</td>
+<td>Banking_statement/accept_suggestion; Banking_statement/update_txn_tag; Save party + sub-category (and its parent tag, voucher / remark / bullion</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 254">BankingStatement.php:254</span>; <span class="src" title="app/Controllers/BankingStatement.php line 281">BankingStatement.php:281</span> +1</td>
+</tr>
+<tr>
+<td>Access Denied</td>
+<td>Answer to a &quot;treat AMZN as AMAZON&quot; offer (AJAX). Yes writes the alias and</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 297">BankingStatement.php:297</span></td>
+</tr>
+<tr>
+<td>Could not save alias.</td>
+<td>Answer to a &quot;treat AMZN as AMAZON&quot; offer (AJAX). Yes writes the alias and</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 304">BankingStatement.php:304</span></td>
+</tr>
+<tr>
+<td>Use Assign Category to link this entry to a Bullion bill.</td>
+<td>Banking_statement/update_txn_tag</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 369">BankingStatement.php:369</span></td>
+</tr>
+<tr>
+<td>Please select a bank account.</td>
+<td>Upload_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 391">BankingStatement.php:391</span></td>
+</tr>
+<tr>
+<td>Selected bank account not found.</td>
+<td>Upload_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 408">BankingStatement.php:408</span></td>
+</tr>
+<tr>
+<td>The first transaction balance does not match the previous statement&#39;s closing balance. Please verify the uploaded bank statement.</td>
+<td>Upload_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 456">BankingStatement.php:456</span></td>
+</tr>
+<tr>
+<td>Failed to stage the extracted data.</td>
+<td>Upload_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 471">BankingStatement.php:471</span></td>
+</tr>
+<tr>
+<td>Map the columns, then continue.</td>
+<td>Upload_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 483">BankingStatement.php:483</span></td>
+</tr>
+<tr>
+<td>Missing upload context. Please re-upload the statement.</td>
+<td>Apply the chosen column mapping to the staged rows and return the review; Review_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 553">BankingStatement.php:553</span>; <span class="src" title="app/Controllers/BankingStatement.php line 630">BankingStatement.php:630</span></td>
+</tr>
+<tr>
+<td>Staged data not found. Please re-upload.</td>
+<td>Apply the chosen column mapping to the staged rows and return the review</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 559">BankingStatement.php:559</span></td>
+</tr>
+<tr>
+<td>Failed to read staged data.</td>
+<td>Apply the chosen column mapping to the staged rows and return the review; Review_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 563">BankingStatement.php:563</span>; <span class="src" title="app/Controllers/BankingStatement.php line 642">BankingStatement.php:642</span></td>
+</tr>
+<tr>
+<td>Please review the extracted transactions.</td>
+<td>Apply the chosen column mapping to the staged rows and return the review</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 586">BankingStatement.php:586</span></td>
+</tr>
+<tr>
+<td>Staged data not found. Please re-upload the statement.</td>
+<td>Review_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 637">BankingStatement.php:637</span></td>
+</tr>
+<tr>
+<td>An error occurred: …</td>
+<td>Review_banking_statement_submit</td>
+<td><span class="src" title="app/Controllers/BankingStatement.php line 774">BankingStatement.php:774</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="17-customer-repair.html"><span>Previous</span>1.17 Customer Repair</a>
+    <a class="next" href="19-assembly.html"><span>Next</span>1.19 Assembly</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#upload-a-statement">Upload a statement</a><a class="l2" href="#assign-entries">Assign entries</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#upload-banking-statement">Upload Banking Statement</a><a class="l3" href="#manage-banking-statement">Manage Banking Statement</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.19 Assembly — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html" class="active" aria-current="page">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="119-assembly"><a class="anchor" href="#119-assembly" aria-hidden="true">#</a>1.19 Assembly</h1>
+<p>Batch items are assembled by assembly vendors. Batches are issued to a vendor with metal, casted material and accessories (Assembly Batch Issue), and received back with finished jobs, returned material and any repairs or rejects (Receive). Labour vouchers, the party ledger and the daily report follow.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Batches come from Batch Cutting (<a href="04-process.html">Process</a>). Vendors are Assembly Vendors (Part 2), with their wastage in Assembly Type → Map Wastage; with no mapping it is 0 %.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<ol>
+<li><strong>Assembly Inventory</strong> shows batches available for assembly issue <span class="src" title="app/Controllers/Process.php line 3508">Process.php:3508</span>.</li>
+<li><strong>Assembly Batch Issue</strong> issues batches with metal / CMS / accessories to a vendor, with wastage <span class="src" title="app/Controllers/AssemblyBatch.php line 648">AssemblyBatch.php:648</span>.</li>
+<li><strong>Receive</strong> records finished jobs, returned materials, repairs and rejects <span class="src" title="app/Controllers/AssemblyBatch.php line 1086">AssemblyBatch.php:1086</span>.</li>
+<li><strong>Labour Rate Cut Fix</strong> and <strong>Party Ledger</strong> settle labour with the vendor <span class="src" title="app/Controllers/AssemblyBatch.php line 2573">AssemblyBatch.php:2573</span>.</li>
+</ol>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="assembly-inventory"><a class="anchor" href="#assembly-inventory" aria-hidden="true">#</a>Assembly Inventory</h3>
+<p><strong>Menu:</strong> Assembly → Assembly Inventory  ·  <strong>Page:</strong> <code>/assmebly_deparment</code></p>
+<p>Batches in the Assembly department.</p>
+<figure><a class="zoom" href="../images/assembly/assmebly-deparment.png"><img src="../images/assembly/assmebly-deparment.png" alt="Assembly Inventory" loading="lazy"></a><figcaption>Assembly Inventory</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assmebly-deparment/assmebly-deparment-1.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assmebly-deparment/assmebly-deparment-2.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Opens a popup <code>/process/metal_alloy_transfer_modal/{id}/{id}</code>.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker"><a class="anchor" href="#popup-send-to-locker" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<figure><a class="zoom" href="../images/assembly/assmebly-deparment__m1.png"><img src="../images/assembly/assmebly-deparment__m1.png" alt="Assembly Inventory — Send to Locker" loading="lazy"></a><figcaption>Assembly Inventory — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assmebly-deparment-m1/assmebly-deparment-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="assembly-batch"><a class="anchor" href="#assembly-batch" aria-hidden="true">#</a>Assembly Batch</h3>
+<p><strong>Menu:</strong> Assembly → Assembly Batch  ·  <strong>Page:</strong> <code>/assembly_batch</code></p>
+<p>Assembly issues by date, with the reports and the issue popup.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch.png"><img src="../images/assembly/assembly-batch.png" alt="Assembly Batch" loading="lazy"></a><figcaption>Assembly Batch</figcaption></figure>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch/assembly-batch-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch/assembly-batch-2.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch/assembly-batch-3.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the daily report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch/assembly-batch-4.png" alt="Labour Rate Cut Fix" title="Labour Rate Cut Fix" loading="lazy"></td>
+<td>Labour Rate Cut Fix</td>
+<td>Opens the labour vouchers.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch/assembly-batch-5.png" alt="Assembly Batch Issue" title="Assembly Batch Issue" loading="lazy"></td>
+<td>Assembly Batch Issue</td>
+<td>Opens the Assembly Batch Issue popup.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-assembly-batch-issue"><a class="anchor" href="#popup-assembly-batch-issue" aria-hidden="true">#</a>Popup: Assembly Batch Issue</h4>
+<p>Issue batches and materials to an assembly vendor.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch__m1.png"><img src="../images/assembly/assembly-batch__m1.png" alt="Assembly Batch — Assembly Batch Issue" loading="lazy"></a><figcaption>Assembly Batch — Assembly Batch Issue</figcaption></figure>
+<p><strong>Columns:</strong> Purity, Gross, Stone, NET, QTY, Remarks</p>
+<p><strong>Columns:</strong> CMS Item, Gross, Stone, NET, QTY, Remarks</p>
+<p><strong>Fields:</strong> Scan Batch Code, Remarks</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-m1/assembly-batch-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-m1/assembly-batch-m1-2.png" alt="Add Metal" title="Add Metal" loading="lazy"></td>
+<td>Add Metal</td>
+<td>Confirms and saves: Add Metal.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-m1/assembly-batch-m1-3.png" alt="Add CMS" title="Add CMS" loading="lazy"></td>
+<td>Add CMS</td>
+<td>Confirms and saves: Add CMS.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-m1/assembly-batch-m1-4.png" alt="Add Accessory" title="Add Accessory" loading="lazy"></td>
+<td>Add Accessory</td>
+<td>Confirms and saves: Add Accessory.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-m1/assembly-batch-m1-5.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-m1/assembly-batch-m1-6.png" alt="Issue Batches" title="Issue Batches" loading="lazy"></td>
+<td>Issue Batches</td>
+<td>Confirms and saves: Issue Batches.</td>
+</tr>
+</tbody></table></div>
+<h4 id="assembly-batch--party-ledger"><a class="anchor" href="#assembly-batch--party-ledger" aria-hidden="true">#</a>Assembly Batch → Party Ledger</h4>
+<p><strong>Page:</strong> <code>/assembly_batch/party_ledger</code></p>
+<p>The party ledger: pick the party and the dates to see every transaction and the running balance.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch-party-ledger.png"><img src="../images/assembly/assembly-batch-party-ledger.png" alt="Assembly Batch → Party Ledger" loading="lazy"></a><figcaption>Assembly Batch → Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Sort by Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-party-ledger/assembly-batch-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-party-ledger/assembly-batch-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="assembly-batch--daily-report"><a class="anchor" href="#assembly-batch--daily-report" aria-hidden="true">#</a>Assembly Batch → Daily Report</h4>
+<p><strong>Page:</strong> <code>/assembly_batch/daily_report</code></p>
+<p>The daily report: the transactions of one day, or a date range.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch-daily-report.png"><img src="../images/assembly/assembly-batch-daily-report.png" alt="Assembly Batch → Daily Report" loading="lazy"></a><figcaption>Assembly Batch → Daily Report</figcaption></figure>
+<p><strong>Fields:</strong> Date, Vendor</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-daily-report/assembly-batch-daily-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="assembly-batch--labour-rate-cut-fix"><a class="anchor" href="#assembly-batch--labour-rate-cut-fix" aria-hidden="true">#</a>Assembly Batch → Labour Rate Cut Fix</h4>
+<p><strong>Page:</strong> <code>/assembly_batch/labour_rate_cut_fix</code></p>
+<p>The labour vouchers: the labour rate cut for the party, with a list of earlier vouchers.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch-labour-rate-cut-fix.png"><img src="../images/assembly/assembly-batch-labour-rate-cut-fix.png" alt="Assembly Batch → Labour Rate Cut Fix" loading="lazy"></a><figcaption>Assembly Batch → Labour Rate Cut Fix</figcaption></figure>
+<p><strong>Columns:</strong> Voucher No., Date, Party, Purity, Wt (Fine), Taxable Amt, GST, TDS, Net Receivable</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-labour-rate-cut-fix/assembly-batch-labour-rate-cut-fix-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-labour-rate-cut-fix/assembly-batch-labour-rate-cut-fix-2.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-labour-rate-cut-fix/assembly-batch-labour-rate-cut-fix-3.png" alt="Create Labour Voucher" title="Create Labour Voucher" loading="lazy"></td>
+<td>Create Labour Voucher</td>
+<td>Opens the page <code>/assembly_batch/add_edit_labour_voucher</code>.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-labour-rate-cut-fix/assembly-batch-labour-rate-cut-fix-4.png" alt="Assembly Batch" title="Assembly Batch" loading="lazy"></td>
+<td>Assembly Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="labour-rate-cut-fix--labour-voucher"><a class="anchor" href="#labour-rate-cut-fix--labour-voucher" aria-hidden="true">#</a>Labour Rate Cut Fix → Labour Voucher</h4>
+<p><strong>Page:</strong> <code>/assembly_batch/add_edit_labour_voucher</code></p>
+<p>The labour voucher form, opened by Create New on Labour Rate Cut Fix. Its Calculation part works out the taxable amount, GST, TDS and the net amount listed on Labour Rate Cut Fix.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch-add-edit-labour-voucher.png"><img src="../images/assembly/assembly-batch-add-edit-labour-voucher.png" alt="Labour Rate Cut Fix → Labour Voucher" loading="lazy"></a><figcaption>Labour Rate Cut Fix → Labour Voucher</figcaption></figure>
+<p><strong>Fields:</strong> Voucher Number, Date, Labour Weight Fine, Labour Weight 995, Rate, GST %, TDS %, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-add-edit-labour-voucher/assembly-batch-add-edit-labour-voucher-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-add-edit-labour-voucher/assembly-batch-add-edit-labour-voucher-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-add-edit-labour-voucher/assembly-batch-add-edit-labour-voucher-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="labour-rate-cut-fix--labour-party-ledger"><a class="anchor" href="#labour-rate-cut-fix--labour-party-ledger" aria-hidden="true">#</a>Labour Rate Cut Fix → Labour Party Ledger</h4>
+<p><strong>Page:</strong> <code>/assembly_batch/labour_party_ledger</code></p>
+<p>The labour ledger of one party: pick the party and the dates.</p>
+<figure><a class="zoom" href="../images/assembly/assembly-batch-labour-party-ledger.png"><img src="../images/assembly/assembly-batch-labour-party-ledger.png" alt="Labour Rate Cut Fix → Labour Party Ledger" loading="lazy"></a><figcaption>Labour Rate Cut Fix → Labour Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-labour-party-ledger/assembly-batch-labour-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/assembly-batch-labour-party-ledger/assembly-batch-labour-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a>, <a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>38 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Assembly Vendor is required</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 662">AssemblyBatch.php:662</span></td>
+</tr>
+<tr>
+<td>Assembly Type is required</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 665">AssemblyBatch.php:665</span></td>
+</tr>
+<tr>
+<td>Please scan and verify at least one batch code</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 668">AssemblyBatch.php:668</span></td>
+</tr>
+<tr>
+<td>Invalid Assembly Type selected</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 680">AssemblyBatch.php:680</span></td>
+</tr>
+<tr>
+<td>Invalid Assembly Vendor selected</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 685">AssemblyBatch.php:685</span></td>
+</tr>
+<tr>
+<td>Selected Assembly Type is not mapped to this vendor. Please configure the Issue &amp; Receipt Wastage Mapping first (Master → Assembly Type → Party Wastage Mapping).</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 695">AssemblyBatch.php:695</span></td>
+</tr>
+<tr>
+<td>Issue Wastage and Receipt Wastage are not fully configured for this vendor. Please configure the Issue &amp; Receipt Wastage Mapping first (Master → Assembly Type → Party Wastage Mapping).</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 703">AssemblyBatch.php:703</span></td>
+</tr>
+<tr>
+<td>Calculation Purity is not mapped to this vendor. Please configure the Calc. Purity in the Party Wastage Mapping first (Master → Assembly Type → Party Wastage Mapping).</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 712">AssemblyBatch.php:712</span></td>
+</tr>
+<tr>
+<td>One of the scanned batches is no longer available</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 742">AssemblyBatch.php:742</span></td>
+</tr>
+<tr>
+<td>Batch purity for … does not match the selected Assembly Type purity</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 747">AssemblyBatch.php:747</span></td>
+</tr>
+<tr>
+<td>Order Party mismatch! Batch … belongs to a different Order Party.</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 753">AssemblyBatch.php:753</span></td>
+</tr>
+<tr>
+<td>Issue transaction failed</td>
+<td>Saves assembly batch issue to vendor with materials and wastage</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1031">AssemblyBatch.php:1031</span></td>
+</tr>
+<tr>
+<td>Invalid Assembly Batch Issue</td>
+<td>Saves assembly receipt (finished jobs, returned materials, repairs/rejects) and stock movements</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1127">AssemblyBatch.php:1127</span></td>
+</tr>
+<tr>
+<td>Validation Error: Total returned weight ( … g) exceeds total issued weight ( … g).</td>
+<td>Saves assembly receipt (finished jobs, returned materials, repairs/rejects) and stock movements</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1220">AssemblyBatch.php:1220</span></td>
+</tr>
+<tr>
+<td>Receipt transaction failed</td>
+<td>Saves assembly receipt (finished jobs, returned materials, repairs/rejects) and stock movements</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1323">AssemblyBatch.php:1323</span></td>
+</tr>
+<tr>
+<td>Validation Error: Metal was issued. Please enter Metal Return weight.</td>
+<td>Require return weight input for each material type that was issued on this batch</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1364">AssemblyBatch.php:1364</span></td>
+</tr>
+<tr>
+<td>Validation Error: CMS was issued. Please enter CMS Return weight.</td>
+<td>Require return weight input for each material type that was issued on this batch</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1368">AssemblyBatch.php:1368</span></td>
+</tr>
+<tr>
+<td>Validation Error: Accessories were issued. Please enter Accessories Return weight.</td>
+<td>Require return weight input for each material type that was issued on this batch</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1372">AssemblyBatch.php:1372</span></td>
+</tr>
+<tr>
+<td>Receiver Name and a valid 10-digit Mobile Number are required for By Hand delivery.</td>
+<td>Validate + resolve the &quot;how it was delivered back&quot; details from the receive</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1529">AssemblyBatch.php:1529</span></td>
+</tr>
+<tr>
+<td>Courier and Courier / Tracking Number are required for By Courier delivery.</td>
+<td>Validate + resolve the &quot;how it was delivered back&quot; details from the receive</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1538">AssemblyBatch.php:1538</span></td>
+</tr>
+<tr>
+<td>Please select a valid Delivery Type.</td>
+<td>Validate + resolve the &quot;how it was delivered back&quot; details from the receive</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1544">AssemblyBatch.php:1544</span></td>
+</tr>
+<tr>
+<td>A proof document (image/PDF) is required.</td>
+<td>Validate + resolve the &quot;how it was delivered back&quot; details from the receive</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1550">AssemblyBatch.php:1550</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>Upload an Assembly Batch Receipt delivery proof (Proof of Identity /</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1571">AssemblyBatch.php:1571</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>Upload an Assembly Batch Receipt delivery proof (Proof of Identity /</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1577">AssemblyBatch.php:1577</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>Upload an Assembly Batch Receipt delivery proof (Proof of Identity /</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1583">AssemblyBatch.php:1583</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>Upload an Assembly Batch Receipt delivery proof (Proof of Identity /</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 1605">AssemblyBatch.php:1605</span></td>
+</tr>
+<tr>
+<td>Invalid batch issue.</td>
+<td>Returns jobs inside the batches of an assembly issue</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2253">AssemblyBatch.php:2253</span></td>
+</tr>
+<tr>
+<td>Invalid parameters.</td>
+<td>Transfers a single job from Assembly to another department</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2282">AssemblyBatch.php:2282</span></td>
+</tr>
+<tr>
+<td>Active transaction not found for job ID … in Assembly department.</td>
+<td>Saves the scanned Assembly transfer; Transfers a single job from Assembly to another department</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2301">AssemblyBatch.php:2301</span>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2393">AssemblyBatch.php:2393</span></td>
+</tr>
+<tr>
+<td>Database transaction failed.</td>
+<td>Saves the scanned Assembly transfer; Transfers a single job from Assembly to another department</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2333">AssemblyBatch.php:2333</span>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2438">AssemblyBatch.php:2438</span></td>
+</tr>
+<tr>
+<td>Required parameters missing.</td>
+<td>Saves the scanned Assembly transfer</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2359">AssemblyBatch.php:2359</span></td>
+</tr>
+<tr>
+<td>Party is required.</td>
+<td>Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2582">AssemblyBatch.php:2582</span></td>
+</tr>
+<tr>
+<td>Labour Weight (Fine) is required.</td>
+<td>Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2594">AssemblyBatch.php:2594</span></td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required.</td>
+<td>Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2598">AssemblyBatch.php:2598</span></td>
+</tr>
+<tr>
+<td>Rate With GST is required.</td>
+<td>Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2602">AssemblyBatch.php:2602</span></td>
+</tr>
+<tr>
+<td>Invalid GST Mode selected.</td>
+<td>Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2607">AssemblyBatch.php:2607</span></td>
+</tr>
+<tr>
+<td>Invalid Rate Cut Purity selected.</td>
+<td>Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2617">AssemblyBatch.php:2617</span></td>
+</tr>
+<tr>
+<td>Assembly Labour Voucher not found.</td>
+<td>Cancels an assembly labour voucher; Saves an assembly labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/AssemblyBatch.php line 2720">AssemblyBatch.php:2720</span>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2768">AssemblyBatch.php:2768</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="18-banking.html"><span>Previous</span>1.18 Banking Module</a>
+    <a class="next" href="../02-sop-new-party.html"><span>Next</span>2. SOP: setting up a new party</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#assembly-inventory">Assembly Inventory</a><a class="l3" href="#assembly-batch">Assembly Batch</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

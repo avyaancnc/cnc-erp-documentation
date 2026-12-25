@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.02 Purchase Order — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html" class="active" aria-current="page">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="102-purchase-order"><a class="anchor" href="#102-purchase-order" aria-hidden="true">#</a>1.02 Purchase Order</h1>
+<p>A Purchase Order (PO) is a customer&#39;s order for pieces, uploaded as an Excel file. After it is saved, its items are sent into production: one job per piece for Single items, or grouped into job batches for Batch items.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Needs an Active Customer with its design codes mapped (Part 2, step A) and approved Designs. After “Send to processing”, the jobs appear in Blanking or Batch Blanking (<a href="04-process.html">Process</a>). App orders from the mobile app also arrive as an Excel file to upload here (<a href="03-app-manage.html">App Manage</a>).</p>
+</blockquote>
+<h2 id="upload-a-purchase-order"><a class="anchor" href="#upload-a-purchase-order" aria-hidden="true">#</a>Upload a Purchase Order</h2>
+<ol>
+<li>Open <strong>Purchase Order → Upload Purchase Order</strong>. Click <strong>Download Sample Sheet</strong> the first time to get the Excel format <span class="src" title="app/Controllers/Purchase_order.php line 44">Purchase_order.php:44</span>.</li>
+<li>Pick the <strong>Customer</strong> (only Active Customers are listed <span class="src" title="app/Controllers/Purchase_order.php line 34">Purchase_order.php:34</span>), choose the filled Excel file and the customer&#39;s reference file, and click <strong>Submit</strong>.</li>
+<li>The ERP checks every row and shows a review: design code mapped for the customer, one Item per file, stone mapping and less %, and size mapping <span class="src" title="app/Controllers/Purchase_order.php line 103">Purchase_order.php:103</span>. Fix the rows it lists and upload again.</li>
+<li>Check the review and save. The PO and its rows are saved; if the file came from a mobile app order, that app order is confirmed and the customer is notified <span class="src" title="app/Controllers/Purchase_order.php line 443">Purchase_order.php:443</span>.</li>
+</ol>
+<h2 id="send-po-items-into-production"><a class="anchor" href="#send-po-items-into-production" aria-hidden="true">#</a>Send PO items into production</h2>
+<ol>
+<li>Open <strong>Purchase Order → Manage Purchase Order</strong>. Each PO shows a production status summary <span class="src" title="app/Controllers/Purchase_order.php line 656">Purchase_order.php:656</span>.</li>
+<li>Use <strong>Send to Processing</strong> on the PO, tick the items and save. This creates the master job and marks the items as sent to processing <span class="src" title="app/Controllers/Purchase_order.php line 865">Purchase_order.php:865</span>.</li>
+<li>For Batch items, use <strong>Create Job Batch</strong> to group PO items into batches <span class="src" title="app/Controllers/Purchase_order.php line 1239">Purchase_order.php:1239</span>. Batches are listed in <strong>PO Batch Report</strong> <span class="src" title="app/Controllers/Purchase_order.php line 1345">Purchase_order.php:1345</span>.</li>
+<li>To take items back, use <strong>Revoke</strong> on items that have not started in Blanking <span class="src" title="app/Controllers/Purchase_order.php line 790">Purchase_order.php:790</span>.</li>
+</ol>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Every row&#39;s design code must be mapped for the customer, or be our own CNC design code: “Row n: DESIGN CODE mapping Data not found.” <span class="src" title="app/Controllers/Purchase_order.php line 322">Purchase_order.php:322</span>.</li>
+<li>All designs in one file must belong to the same Item <span class="src" title="app/Controllers/Purchase_order.php line 330">Purchase_order.php:330</span>.</li>
+<li>Studded designs need a stone mapping and the customer&#39;s less % for each stone type <span class="src" title="app/Models/PurchaseOrderModel.php line 429">PurchaseOrderModel.php:429</span>.</li>
+<li>Each size must be in the design&#39;s size mapping or Global Size Mapping: “Size mapping Data not found.” <span class="src" title="app/Controllers/Purchase_order.php line 357">Purchase_order.php:357</span>.</li>
+<li>Only approved designs are used <span class="src" title="app/Models/PurchaseOrderModel.php line 214">PurchaseOrderModel.php:214</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="upload-purchase-order"><a class="anchor" href="#upload-purchase-order" aria-hidden="true">#</a>Upload Purchase Order</h3>
+<p><strong>Menu:</strong> Purchase Order → Upload Purchase Order  ·  <strong>Page:</strong> <code>/upload_purchase_order</code></p>
+<p>Pick the customer and the files, then Submit. The review appears below the form.</p>
+<figure><a class="zoom" href="../images/purchase-order/upload-purchase-order.png"><img src="../images/purchase-order/upload-purchase-order.png" alt="Upload Purchase Order" loading="lazy"></a><figcaption>Upload Purchase Order</figcaption></figure>
+<p><strong>Fields:</strong> PO Ref. No., Data File (CSV, XLS, XLSX), Choose file, Remark, Choose image</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/upload-purchase-order/upload-purchase-order-1.png" alt="Download Sample Sheet" title="Download Sample Sheet" loading="lazy"></td>
+<td>Download Sample Sheet</td>
+<td>Downloads the Excel format for a Purchase Order.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/upload-purchase-order/upload-purchase-order-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Checks the file and shows the review.</td>
+</tr>
+</tbody></table></div>
+<h3 id="manage-purchase-order"><a class="anchor" href="#manage-purchase-order" aria-hidden="true">#</a>Manage Purchase Order</h3>
+<p><strong>Menu:</strong> Purchase Order → Manage Purchase Order  ·  <strong>Page:</strong> <code>/manage_purchase_order</code></p>
+<p>Every PO with its production status. Open a PO to see its rows and items, download it as Excel, send items to processing or create job batches.</p>
+<figure><a class="zoom" href="../images/purchase-order/manage-purchase-order.png"><img src="../images/purchase-order/manage-purchase-order.png" alt="Manage Purchase Order" loading="lazy"></a><figcaption>Manage Purchase Order</figcaption></figure>
+<p><strong>Columns:</strong> Customer Name, PO Ref. No., Order Type, Created At, Processing Type, Description, Data File, Customer Ref. File, Not Sent, Not Started, In Process, Completed, Stat, Action</p>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/purchase-order/manage-purchase-order__row-actions.png"><img src="../images/purchase-order/manage-purchase-order__row-actions.png" alt="Manage Purchase Order — row actions" loading="lazy"></a><figcaption>Manage Purchase Order — row actions</figcaption></figure>
+<p>Actions: View Items, Send for Processing.</p>
+<h3 id="po-batch-report"><a class="anchor" href="#po-batch-report" aria-hidden="true">#</a>PO Batch Report</h3>
+<p><strong>Menu:</strong> Purchase Order → PO Batch Report  ·  <strong>Page:</strong> <code>/manage_poi_batch_report</code></p>
+<p>Job batches made from PO items, with filters.</p>
+<figure><a class="zoom" href="../images/purchase-order/manage-poi-batch-report.png"><img src="../images/purchase-order/manage-poi-batch-report.png" alt="PO Batch Report" loading="lazy"></a><figcaption>PO Batch Report</figcaption></figure>
+<p><strong>Columns:</strong> Customer, Batch Code, PO Ref No., Item Count, Created At, Created By</p>
+<p><strong>Fields:</strong> Customer, Date From, Date To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/manage-poi-batch-report/manage-poi-batch-report-1.png" alt="Filter" title="Filter" loading="lazy"></td>
+<td>Filter</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/manage-poi-batch-report/manage-poi-batch-report-2.png" alt="Clear" title="Clear" loading="lazy"></td>
+<td>Clear</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/22-stone-type.html">Stone Type</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>36 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Please select Order Type (Stock Order / Customer Order).</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 115">Purchase_order.php:115</span></td>
+</tr>
+<tr>
+<td>PO Image: …</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 169">Purchase_order.php:169</span></td>
+</tr>
+<tr>
+<td>This file has lines of more than one app order ( … ). Upload each app order&#39;s Excel file on its own.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 242">Purchase_order.php:242</span></td>
+</tr>
+<tr>
+<td>App order … was cancelled by the customer in the app, so it cannot be uploaded.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 257">Purchase_order.php:257</span></td>
+</tr>
+<tr>
+<td>Row … : ORDER ID cannot be empty.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 288">Purchase_order.php:288</span></td>
+</tr>
+<tr>
+<td>Row … : ORDER ID &#39;… &#39; already exists for this customer.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 292">Purchase_order.php:292</span></td>
+</tr>
+<tr>
+<td>Row … : ORDER ID &#39;… &#39; is duplicated within this file (first seen at row … ).</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 294">Purchase_order.php:294</span></td>
+</tr>
+<tr>
+<td>Row … : ORDER ID &#39;… &#39; is from app order … of … . Please select that customer.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 302">Purchase_order.php:302</span></td>
+</tr>
+<tr>
+<td>Row … : DESCRIPTION cannot be empty.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 309">Purchase_order.php:309</span></td>
+</tr>
+<tr>
+<td>Row … : DESIGN CODE cannot be empty.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 316">Purchase_order.php:316</span></td>
+</tr>
+<tr>
+<td>Row … : DESIGN CODE mapping Data not found.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 322">Purchase_order.php:322</span></td>
+</tr>
+<tr>
+<td>Row … : Item mismatch. This file already contains items with ID &#39;… &#39;. Design &#39;… &#39; belongs to different Item category and cannot be mixed.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 330">Purchase_order.php:330</span></td>
+</tr>
+<tr>
+<td>Row … : SIZE must be numeric.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 345">Purchase_order.php:345</span></td>
+</tr>
+<tr>
+<td>Row … : SIZE must be within 1 to 32</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 347">Purchase_order.php:347</span></td>
+</tr>
+<tr>
+<td>Row … : Size mapping Data not found.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 357">Purchase_order.php:357</span></td>
+</tr>
+<tr>
+<td>Row … : STD WT must be a positive number.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 364">Purchase_order.php:364</span></td>
+</tr>
+<tr>
+<td>Row … : Pcs/Quantity must be a positive integer.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 369">Purchase_order.php:369</span></td>
+</tr>
+<tr>
+<td>Failed to encode review data as JSON.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 406">Purchase_order.php:406</span></td>
+</tr>
+<tr>
+<td>Failed to save the reviewed po data to a file.</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 416">Purchase_order.php:416</span></td>
+</tr>
+<tr>
+<td>Please Review Processed PO Data First</td>
+<td>Reads uploaded PO Excel, validates designs/sizes and returns review data</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 437">Purchase_order.php:437</span></td>
+</tr>
+<tr>
+<td>The JSON file does not exist at the specified path: …</td>
+<td>Saves reviewed PO with its rows and items</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 485">Purchase_order.php:485</span></td>
+</tr>
+<tr>
+<td>Failed to decode JSON: …</td>
+<td>Saves reviewed PO with its rows and items</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 496">Purchase_order.php:496</span></td>
+</tr>
+<tr>
+<td>Order Type (Stock Order / Customer Order) is required.</td>
+<td>Saves reviewed PO with its rows and items</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 507">Purchase_order.php:507</span></td>
+</tr>
+<tr>
+<td>Description is required for row … .</td>
+<td>Saves reviewed PO with its rows and items</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 542">Purchase_order.php:542</span></td>
+</tr>
+<tr>
+<td>An error occurred: …</td>
+<td>Creates master job and marks selected PO items as sent to processing; Saves reviewed PO with its rows and items</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 610">Purchase_order.php:610</span>; <span class="src" title="app/Controllers/Purchase_order.php line 930">Purchase_order.php:930</span></td>
+</tr>
+<tr>
+<td>No items selected or invalid input.</td>
+<td>Revokes selected PO items from processing (if not started in blanking)</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 799">Purchase_order.php:799</span></td>
+</tr>
+<tr>
+<td>… item(s) cannot be processed. Ensure items are available for blanking.</td>
+<td>Revokes selected PO items from processing (if not started in blanking)</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 809">Purchase_order.php:809</span></td>
+</tr>
+<tr>
+<td>Select atleast one item..</td>
+<td>Creates master job and marks selected PO items as sent to processing</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 879">Purchase_order.php:879</span></td>
+</tr>
+<tr>
+<td>Items sent for processing.</td>
+<td>Creates master job and marks selected PO items as sent to processing</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 920">Purchase_order.php:920</span></td>
+</tr>
+<tr>
+<td>No items selected.</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1247">Purchase_order.php:1247</span></td>
+</tr>
+<tr>
+<td>Invalid Purchase Order context.</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1251">Purchase_order.php:1251</span></td>
+</tr>
+<tr>
+<td>Validation Error: Item # … does not belong to this Purchase Order.</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1269">Purchase_order.php:1269</span></td>
+</tr>
+<tr>
+<td>Validation Error: Item # … is already assigned to a batch.</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1273">Purchase_order.php:1273</span></td>
+</tr>
+<tr>
+<td>Selection Mixed: All items in a batch must be of the same Category and Purity.</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1283">Purchase_order.php:1283</span></td>
+</tr>
+<tr>
+<td>Execution Error: Database transaction failed.</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1333">Purchase_order.php:1333</span></td>
+</tr>
+<tr>
+<td>Exception: …</td>
+<td>Validates selected PO items and creates a job batch</td>
+<td><span class="src" title="app/Controllers/Purchase_order.php line 1340">Purchase_order.php:1340</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="01-dashboard.html"><span>Previous</span>1.01 Dashboard</a>
+    <a class="next" href="03-app-manage.html"><span>Next</span>1.03 App Manage</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#upload-a-purchase-order">Upload a Purchase Order</a><a class="l2" href="#send-po-items-into-production">Send PO items into production</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#upload-purchase-order">Upload Purchase Order</a><a class="l3" href="#manage-purchase-order">Manage Purchase Order</a><a class="l3" href="#po-batch-report">PO Batch Report</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

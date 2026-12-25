@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.05 Loss — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html" class="active" aria-current="page">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="105-loss"><a class="anchor" href="#105-loss" aria-hidden="true">#</a>1.05 Loss</h1>
+<p>Metal lost in production is collected in three loss departments: RMP (raw material process), Machining and Finishing. From there it is recovered directly, or sent for refining; what refining cannot recover is booked as net loss.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Loss comes from the production departments in <a href="04-process.html">Process</a>. The maximum loss % for each department comes from Settings → Dept Loss Config.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<ol>
+<li>Production saves a loss transaction into RMP, Machining or Finishing loss.</li>
+<li><strong>Direct Recovery</strong> takes metal back from a loss department, within its balance fine weight <span class="src" title="app/Controllers/Loss.php line 72">Loss.php:72</span>.</li>
+<li><strong>Transfer for Refining</strong> makes a refining lot from loss transactions <span class="src" title="app/Controllers/Loss.php line 140">Loss.php:140</span>.</li>
+<li>In <strong>Refining</strong>, record the metal recovered from a lot <span class="src" title="app/Controllers/Loss.php line 261">Loss.php:261</span>; book the remaining balance as net loss, if it is within the allowed loss % <span class="src" title="app/Controllers/Loss.php line 346">Loss.php:346</span>.</li>
+<li><strong>Net Loss</strong> lists every net loss booked <span class="src" title="app/Controllers/Loss.php line 441">Loss.php:441</span>.</li>
+</ol>
+<h2 id="correct-stone-weights-from-a-sheet"><a class="anchor" href="#correct-stone-weights-from-a-sheet" aria-hidden="true">#</a>Correct stone weights from a sheet</h2>
+<ol>
+<li>Open <strong>Loss → Stone Weight Correction</strong> and click <strong>Download Template</strong> <span class="src" title="app/Controllers/StoneCorrection.php line 39">StoneCorrection.php:39</span>.</li>
+<li>Fill the tags and corrected stone weights, upload and Submit. The ERP checks each tag and shows a preview <span class="src" title="app/Controllers/StoneCorrection.php line 110">StoneCorrection.php:110</span>.</li>
+<li>Confirm to apply the corrections to the PO items and transactions <span class="src" title="app/Controllers/StoneCorrection.php line 363">StoneCorrection.php:363</span>.</li>
+</ol>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Net loss can be booked only within the maximum loss % set for Refining: “Loss% is greater than maximum allowed.” <span class="src" title="app/Controllers/Loss.php line 397">Loss.php:397</span>.</li>
+<li>Recovery needs balance fine weight: “There is no balance fine wt available.” <span class="src" title="app/Controllers/Loss.php line 390">Loss.php:390</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="rmp-loss"><a class="anchor" href="#rmp-loss" aria-hidden="true">#</a>RMP Loss</h3>
+<p><strong>Menu:</strong> Loss → RMP Loss  ·  <strong>Page:</strong> <code>/rmp_loss</code></p>
+<p>Loss from raw material process departments (melting, casting).</p>
+<figure><a class="zoom" href="../images/loss/rmp-loss.png"><img src="../images/loss/rmp-loss.png" alt="RMP Loss" loading="lazy"></a><figcaption>RMP Loss</figcaption></figure>
+<p><strong>Columns:</strong> RID, From Dept, To Dept, Gross Wt, Purity, Fine Wt, Created At</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/rmp-loss/rmp-loss-1.png" alt="Direct Recovery" title="Direct Recovery" loading="lazy"></td>
+<td>Direct Recovery</td>
+<td>Opens the “Direct Recovery” popup, shown below. Recover metal straight from this loss department.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-direct-recovery"><a class="anchor" href="#popup-direct-recovery" aria-hidden="true">#</a>Popup: Direct Recovery</h4>
+<p>Recover metal straight from this loss department.</p>
+<figure><a class="zoom" href="../images/loss/rmp-loss__m1.png"><img src="../images/loss/rmp-loss__m1.png" alt="RMP Loss — Direct Recovery" loading="lazy"></a><figcaption>RMP Loss — Direct Recovery</figcaption></figure>
+<p><strong>Fields:</strong> Recovery Metal Wt</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/rmp-loss-m1/rmp-loss-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/rmp-loss-m1/rmp-loss-m1-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="machining-loss"><a class="anchor" href="#machining-loss" aria-hidden="true">#</a>Machining Loss</h3>
+<p><strong>Menu:</strong> Loss → Machining Loss  ·  <strong>Page:</strong> <code>/machining_loss</code></p>
+<p>Loss from machining departments.</p>
+<figure><a class="zoom" href="../images/loss/machining-loss.png"><img src="../images/loss/machining-loss.png" alt="Machining Loss" loading="lazy"></a><figcaption>Machining Loss</figcaption></figure>
+<p><strong>Columns:</strong> RID, From Dept, To Dept, Gross Wt, Purity, Fine Wt, Created At</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/machining-loss/machining-loss-1.png" alt="Direct Recovery" title="Direct Recovery" loading="lazy"></td>
+<td>Direct Recovery</td>
+<td>Opens the “Direct Recovery” popup, shown below. Recover metal straight from this loss department.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/machining-loss/machining-loss-2.png" alt="Transfer for Refining" title="Transfer for Refining" loading="lazy"></td>
+<td>Transfer for Refining</td>
+<td>Makes a refining lot from the selected loss.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-direct-recovery-1"><a class="anchor" href="#popup-direct-recovery-1" aria-hidden="true">#</a>Popup: Direct Recovery</h4>
+<p>Recover metal straight from this loss department.</p>
+<figure><a class="zoom" href="../images/loss/machining-loss__m1.png"><img src="../images/loss/machining-loss__m1.png" alt="Machining Loss — Direct Recovery" loading="lazy"></a><figcaption>Machining Loss — Direct Recovery</figcaption></figure>
+<p><strong>Fields:</strong> Recovery Metal Wt</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/machining-loss-m1/machining-loss-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/machining-loss-m1/machining-loss-m1-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="finishing-loss"><a class="anchor" href="#finishing-loss" aria-hidden="true">#</a>Finishing Loss</h3>
+<p><strong>Menu:</strong> Loss → Finishing Loss  ·  <strong>Page:</strong> <code>/finishing_loss</code></p>
+<p>Loss from finishing departments. Transfer for Refining makes a refining lot.</p>
+<figure><a class="zoom" href="../images/loss/finishing-loss.png"><img src="../images/loss/finishing-loss.png" alt="Finishing Loss" loading="lazy"></a><figcaption>Finishing Loss</figcaption></figure>
+<p><strong>Columns:</strong> RID, From Dept, To Dept, Gross Wt, Purity, Fine Wt, Created At</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/finishing-loss/finishing-loss-1.png" alt="Direct Recovery" title="Direct Recovery" loading="lazy"></td>
+<td>Direct Recovery</td>
+<td>Opens the “Direct Recovery” popup, shown below. Recover metal straight from this loss department.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/finishing-loss/finishing-loss-2.png" alt="Transfer for Refining" title="Transfer for Refining" loading="lazy"></td>
+<td>Transfer for Refining</td>
+<td>Makes a refining lot from the selected loss.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-direct-recovery-2"><a class="anchor" href="#popup-direct-recovery-2" aria-hidden="true">#</a>Popup: Direct Recovery</h4>
+<p>Recover metal straight from this loss department.</p>
+<figure><a class="zoom" href="../images/loss/finishing-loss__m1.png"><img src="../images/loss/finishing-loss__m1.png" alt="Finishing Loss — Direct Recovery" loading="lazy"></a><figcaption>Finishing Loss — Direct Recovery</figcaption></figure>
+<p><strong>Fields:</strong> Recovery Metal Wt</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/finishing-loss-m1/finishing-loss-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/finishing-loss-m1/finishing-loss-m1-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="refining"><a class="anchor" href="#refining" aria-hidden="true">#</a>Refining</h3>
+<p><strong>Menu:</strong> Loss → Refining  ·  <strong>Page:</strong> <code>/refining</code></p>
+<p>Refining lots with their balance fine weight.</p>
+<figure><a class="zoom" href="../images/loss/refining.png"><img src="../images/loss/refining.png" alt="Refining" loading="lazy"></a><figcaption>Refining</figcaption></figure>
+<p><strong>Columns:</strong> From Dept, Time Period From, Time Period To, Recoverable Wt, Bal. Recoverable Wt, Created At, Status, Download Report, Outward Report, Action</p>
+<p><strong>Buttons on each row (they act on that row only)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/refining/refining-1.png" alt="Download" title="Download" loading="lazy"></td>
+<td>Download</td>
+<td>Downloads the lot&#39;s loss transactions as Excel.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/refining/refining-2.png" alt="Outward" title="Outward" loading="lazy"></td>
+<td>Outward</td>
+<td>Downloads the lot&#39;s outward (recovered) transactions as Excel.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/refining/refining-3.png" alt="Refining Recovery" title="Refining Recovery" loading="lazy"></td>
+<td>Refining Recovery</td>
+<td>Opens the “Refining Recovery” popup, shown below. Record the metal recovered from this refining lot.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/refining/refining-4.png" alt="Net Loss" title="Net Loss" loading="lazy"></td>
+<td>Net Loss</td>
+<td>Opens the “Net Loss” popup, shown below. Book what is left of this lot as net loss, for one purity, within the allowed loss %.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-refining-recovery-on-each-row"><a class="anchor" href="#popup-refining-recovery-on-each-row" aria-hidden="true">#</a>Popup: Refining Recovery (on each row)</h4>
+<p>Record the metal recovered from this refining lot.</p>
+<figure><a class="zoom" href="../images/loss/refining__m1.png"><img src="../images/loss/refining__m1.png" alt="Refining — Refining Recovery (on each row)" loading="lazy"></a><figcaption>Refining — Refining Recovery (on each row)</figcaption></figure>
+<p><strong>Fields:</strong> Recovery Metal Wt</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/refining-m1/refining-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/refining-m1/refining-m1-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-net-loss-on-each-row"><a class="anchor" href="#popup-net-loss-on-each-row" aria-hidden="true">#</a>Popup: Net Loss (on each row)</h4>
+<p>Book what is left of this lot as net loss, for one purity, within the allowed loss %.</p>
+<figure><a class="zoom" href="../images/loss/refining__m2.png"><img src="../images/loss/refining__m2.png" alt="Refining — Net Loss (on each row)" loading="lazy"></a><figcaption>Refining — Net Loss (on each row)</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/refining-m2/refining-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/refining-m2/refining-m2-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="net-loss"><a class="anchor" href="#net-loss" aria-hidden="true">#</a>Net Loss</h3>
+<p><strong>Menu:</strong> Loss → Net Loss  ·  <strong>Page:</strong> <code>/net_loss</code></p>
+<p>Every net loss transaction.</p>
+<figure><a class="zoom" href="../images/loss/net-loss.png"><img src="../images/loss/net-loss.png" alt="Net Loss" loading="lazy"></a><figcaption>Net Loss</figcaption></figure>
+<p><strong>Columns:</strong> From Dept, Gross Wt, Purity, Net Wt, Created At, Refining Lot ID, Action</p>
+<h3 id="stone-weight-correction"><a class="anchor" href="#stone-weight-correction" aria-hidden="true">#</a>Stone Weight Correction</h3>
+<p><strong>Menu:</strong> Loss → Stone Weight Correction  ·  <strong>Page:</strong> <code>/stone_correction/upload</code></p>
+<p>Upload a sheet of corrected stone weights.</p>
+<figure><a class="zoom" href="../images/loss/stone-correction-upload.png"><img src="../images/loss/stone-correction-upload.png" alt="Stone Weight Correction" loading="lazy"></a><figcaption>Stone Weight Correction</figcaption></figure>
+<p><strong>Fields:</strong> Choose file</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/stone-correction-upload/stone-correction-upload-1.png" alt="Download Template" title="Download Template" loading="lazy"></td>
+<td>Download Template</td>
+<td>Downloads the stone correction Excel format.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/stone-correction-upload/stone-correction-upload-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>38 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invalid input data.</td>
+<td>Books net loss for a refining lot within allowed max loss %; Saves direct loss recovery transaction after checking balance fine weight; Saves refining recovery transaction after checking lot balance</td>
+<td><span class="src" title="app/Controllers/Loss.php line 86">Loss.php:86</span>; <span class="src" title="app/Controllers/Loss.php line 275">Loss.php:275</span> +1</td>
+</tr>
+<tr>
+<td>Invalid purity selected.</td>
+<td>Books net loss for a refining lot within allowed max loss %; Saves direct loss recovery transaction after checking balance fine weight; Saves refining recovery transaction after checking lot balance</td>
+<td><span class="src" title="app/Controllers/Loss.php line 92">Loss.php:92</span>; <span class="src" title="app/Controllers/Loss.php line 281">Loss.php:281</span> +1</td>
+</tr>
+<tr>
+<td>Recovery fine weight cannot exceed available balance fine weight.</td>
+<td>Saves direct loss recovery transaction after checking balance fine weight; Saves refining recovery transaction after checking lot balance</td>
+<td><span class="src" title="app/Controllers/Loss.php line 100">Loss.php:100</span>; <span class="src" title="app/Controllers/Loss.php line 289">Loss.php:289</span></td>
+</tr>
+<tr>
+<td>Database error during insert.</td>
+<td>Books net loss for a refining lot within allowed max loss %; Creates a refining lot from ready loss transactions (Finishing loss page); Saves direct loss recovery transaction after checking balance fine weight; Saves ref</td>
+<td><span class="src" title="app/Controllers/Loss.php line 121">Loss.php:121</span>; <span class="src" title="app/Controllers/Loss.php line 198">Loss.php:198</span> +2</td>
+</tr>
+<tr>
+<td>Invalid or missing input.</td>
+<td>Creates a refining lot from ready loss transactions (Finishing loss page)</td>
+<td><span class="src" title="app/Controllers/Loss.php line 150">Loss.php:150</span></td>
+</tr>
+<tr>
+<td>All Loss transactions are not ready for refining. Please refresh and try.</td>
+<td>Creates a refining lot from ready loss transactions (Finishing loss page)</td>
+<td><span class="src" title="app/Controllers/Loss.php line 157">Loss.php:157</span></td>
+</tr>
+<tr>
+<td>There is no balance fine wt available.</td>
+<td>Books net loss for a refining lot within allowed max loss %</td>
+<td><span class="src" title="app/Controllers/Loss.php line 390">Loss.php:390</span></td>
+</tr>
+<tr>
+<td>Loss% is greater than maximum allowed.</td>
+<td>Books net loss for a refining lot within allowed max loss %</td>
+<td><span class="src" title="app/Controllers/Loss.php line 397">Loss.php:397</span></td>
+</tr>
+<tr>
+<td>Access Denied</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions; Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 115">StoneCorrection.php:115</span>; <span class="src" title="app/Controllers/StoneCorrection.php line 368">StoneCorrection.php:368</span></td>
+</tr>
+<tr>
+<td>Invalid header. Expected: … but found: …</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 161">StoneCorrection.php:161</span></td>
+</tr>
+<tr>
+<td>Row … : TAG ID must be a positive integer or valid AVQ barcode (e.g., 8903 or AVQ0000008903).</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 196">StoneCorrection.php:196</span></td>
+</tr>
+<tr>
+<td>Row … : Duplicate TAG ID … (also appears on row … ).</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 199">StoneCorrection.php:199</span></td>
+</tr>
+<tr>
+<td>Row … : GROSS, STONE and NET must be numeric.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 205">StoneCorrection.php:205</span></td>
+</tr>
+<tr>
+<td>Row … : STONE must be greater than 0.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 213">StoneCorrection.php:213</span></td>
+</tr>
+<tr>
+<td>Row … : NET must equal GROSS - STONE (sheet arithmetic mismatch).</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 216">StoneCorrection.php:216</span></td>
+</tr>
+<tr>
+<td>Row … : TAG ID … not found.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 225">StoneCorrection.php:225</span></td>
+</tr>
+<tr>
+<td>Row … : No transaction found for TAG ID … .</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 233">StoneCorrection.php:233</span></td>
+</tr>
+<tr>
+<td>Row … : TAG ID … has already moved past this stage, not eligible for correction.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 235">StoneCorrection.php:235</span></td>
+</tr>
+<tr>
+<td>Row … : TAG ID … is currently in … , not QC. Stone correction is only allowed while the job is in QC.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 238">StoneCorrection.php:238</span></td>
+</tr>
+<tr>
+<td>Row … : STONE cannot be decreased (currently recorded: … , sheet: … ). This utility can only increase stone weight.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 248">StoneCorrection.php:248</span></td>
+</tr>
+<tr>
+<td>Row … : Sheet GROSS (… ) does not match current DB GROSS (… ).</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 252">StoneCorrection.php:252</span></td>
+</tr>
+<tr>
+<td>Row … : STONE increase (… ) cannot be greater than or equal to current NET (… ).</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 254">StoneCorrection.php:254</span></td>
+</tr>
+<tr>
+<td>Row … : No loss department mapping configured for department … .</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 259">StoneCorrection.php:259</span></td>
+</tr>
+<tr>
+<td>Failed to encode review data as JSON.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 330">StoneCorrection.php:330</span></td>
+</tr>
+<tr>
+<td>Failed to save the reviewed data to a file.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 339">StoneCorrection.php:339</span></td>
+</tr>
+<tr>
+<td>Please Review Processed Data First.</td>
+<td>Reads uploaded stone correction sheet and validates each tag, returns preview</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 357">StoneCorrection.php:357</span></td>
+</tr>
+<tr>
+<td>Review data not found or expired. Please upload the file again.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 386">StoneCorrection.php:386</span></td>
+</tr>
+<tr>
+<td>Failed to read review data: …</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 395">StoneCorrection.php:395</span></td>
+</tr>
+<tr>
+<td>No applicable rows to process (all were skipped or already corrected).</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 404">StoneCorrection.php:404</span></td>
+</tr>
+<tr>
+<td>TAG ID … : transaction changed since review, aborting batch.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 425">StoneCorrection.php:425</span></td>
+</tr>
+<tr>
+<td>TAG ID … : no longer eligible (already forwarded), aborting batch.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 428">StoneCorrection.php:428</span></td>
+</tr>
+<tr>
+<td>TAG ID … : job is no longer in QC, aborting batch.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 431">StoneCorrection.php:431</span></td>
+</tr>
+<tr>
+<td>TAG ID … : weight changed since review, aborting batch.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 435">StoneCorrection.php:435</span></td>
+</tr>
+<tr>
+<td>TAG ID … : stone weight changed since review, aborting batch.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 438">StoneCorrection.php:438</span></td>
+</tr>
+<tr>
+<td>TAG ID … : stone weight can only be increased, aborting batch.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 441">StoneCorrection.php:441</span></td>
+</tr>
+<tr>
+<td>Database transaction failed.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 506">StoneCorrection.php:506</span></td>
+</tr>
+<tr>
+<td>An error occurred: …</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 516">StoneCorrection.php:516</span></td>
+</tr>
+<tr>
+<td>Applied … correction(s). Total stone booked: … g, total loss booked: … g.</td>
+<td>Applies the confirmed stone weight corrections to PO items/transactions</td>
+<td><span class="src" title="app/Controllers/StoneCorrection.php line 539">StoneCorrection.php:539</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="04-process.html"><span>Previous</span>1.04 Process (production)</a>
+    <a class="next" href="06-bullion.html"><span>Next</span>1.06 Bullion Department</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#correct-stone-weights-from-a-sheet">Correct stone weights from a sheet</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#rmp-loss">RMP Loss</a><a class="l3" href="#machining-loss">Machining Loss</a><a class="l3" href="#finishing-loss">Finishing Loss</a><a class="l3" href="#refining">Refining</a><a class="l3" href="#net-loss">Net Loss</a><a class="l3" href="#stone-weight-correction">Stone Weight Correction</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

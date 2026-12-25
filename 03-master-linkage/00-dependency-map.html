@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Master linkage register — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html" class="active" aria-current="page">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="3-master-linkage-register"><a class="anchor" href="#3-master-linkage-register" aria-hidden="true">#</a>3. Master linkage register</h1>
+<p>Every master in the ERP, what it holds, which other masters it needs first, and where its data is used.
+Open a master below for its fields, screenshots, buttons and the screens that read it.</p>
+<h2 id="all-masters"><a class="anchor" href="#all-masters" aria-hidden="true">#</a>All masters</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Master</th>
+<th>Menu</th>
+<th>Saved in</th>
+<th>Needs first</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="01-party.html">Party</a></td>
+<td>Masters → Party</td>
+<td><code>mst_party</code>, <code>mst_party_delivery_address</code> …</td>
+<td>Casted Material Type (setup), Collection (setup), Ledger Configuration (setup), Wastage (setup)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="02-ledger-configuration.html">Ledger Configuration</a></td>
+<td>Masters → Ledger Configuration</td>
+<td><code>mst_ledger_configuration</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="03-banking.html">Banking Master</a></td>
+<td>Masters → Banking Master</td>
+<td><code>mst_banking</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a></td>
+<td>Masters → Banking Transaction Tag</td>
+<td><code>mst_banking_transaction_tag</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="05-banking-sub-category.html">Banking Sub Category</a></td>
+<td>Masters → Banking Sub Category</td>
+<td><code>mst_banking_sub_category</code></td>
+<td>Banking Transaction Tag</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="06-design.html">Design</a></td>
+<td>Masters → Design</td>
+<td><code>mst_design</code>, <code>mst_design_images</code> …</td>
+<td>Collection, Item, Production flow master (hidden), Purity, Rodium Type, Stone Color, Width</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="07-global-size-mapping.html">Global Size Mapping</a></td>
+<td>Masters → Global Size Mapping</td>
+<td><code>mst_customer_size_mapping</code></td>
+<td>Size</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="08-purity.html">Purity</a></td>
+<td>Masters → Purity</td>
+<td><code>mst_purity</code>, <code>mst_calculation_purity_mapping</code></td>
+<td>Raw Material</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="09-purity-mapping.html">Purity Mapping</a></td>
+<td>Masters → Purity Mapping</td>
+<td><code>mst_purity</code></td>
+<td>Purity</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="10-accessory-item.html">Accessory Item</a></td>
+<td>Masters → Accessory Item</td>
+<td><code>mst_accessory_item</code>, <code>mst_accessory_item_party_mapping</code></td>
+<td>Purity, Raw Material</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a></td>
+<td>Masters → Accessory Purity Mapping</td>
+<td><code>mst_accessory_purity_mapping</code></td>
+<td>Party, Purity</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="12-assembly-type.html">Assembly Type</a></td>
+<td>Masters → Assembly Type</td>
+<td><code>mst_assembly_type</code>, <code>mst_assembly_item_party_mapping</code></td>
+<td>Purity</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="13-size.html">Size</a></td>
+<td>Masters → Size</td>
+<td><code>mst_size</code></td>
+<td>Width</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="14-wastage.html">Wastage</a></td>
+<td>Masters → Wastage</td>
+<td><code>mst_wastage</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="15-item.html">Item</a></td>
+<td>Masters → Item</td>
+<td><code>mst_item</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="16-collection.html">Collection</a></td>
+<td>Masters → Collection</td>
+<td><code>mst_collection</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="17-width.html">Width</a></td>
+<td>Masters → Width</td>
+<td><code>mst_width</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="18-machine.html">Machine</a></td>
+<td>Masters → Machine</td>
+<td><code>mst_machine</code>, <code>mst_maintenance_task</code></td>
+<td>Dept Loss Config</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="19-raw-material.html">Raw Material</a></td>
+<td>Masters → Raw Material</td>
+<td><code>mst_raw_material</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="20-rodium-type.html">Rodium Type</a></td>
+<td>Masters → Rodium Type</td>
+<td><code>mst_rodium_type</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="21-stone-color.html">Stone Color</a></td>
+<td>Masters → Stone Color</td>
+<td><code>mst_stone_color</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="22-stone-type.html">Stone Type</a></td>
+<td>Masters → Stone Type</td>
+<td><code>mst_stone_type</code>, <code>mst_stone_type_less_percentage</code></td>
+<td>Stone Category</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="23-stone-category.html">Stone Category</a></td>
+<td>Masters → Stone Category</td>
+<td><code>mst_stone_category</code>, <code>mst_stone_category_rate_mapping</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="24-alloy-combination.html">Alloy Combination</a></td>
+<td>Masters → Alloy Combination</td>
+<td><code>mst_alloy_combination</code>, <code>mst_alloy_combination_mapping</code></td>
+<td>Raw Material</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="25-casted-material-type.html">Casted Material Type</a></td>
+<td>Masters → Casted Material Type</td>
+<td><code>mst_casted_material_type</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></td>
+<td>Masters → Voucher Item Mapping</td>
+<td><code>mst_voucher_types</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="27-production-flow.html">Production flow master (hidden)</a></td>
+<td>Masters → Prodcution flow master (not shown in the menu)</td>
+<td><code>mst_prodcution_flow_master</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="28-qc-master.html">QC Master (hidden)</a></td>
+<td>Masters → QC Master (not shown in the menu)</td>
+<td><code>mst_qc</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="29-reasons.html">Reasons (hidden)</a></td>
+<td>Masters → Reasons (not shown in the menu)</td>
+<td><code>mst_reasons</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="30-store-item.html">Store Items</a></td>
+<td>Store Master → Items</td>
+<td><code>mst_store_item</code>, <code>mst_store_uom</code></td>
+<td>Store Departments, Store Vendors</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="31-store-vendor.html">Store Vendors</a></td>
+<td>Store Master → Vendors</td>
+<td><code>mst_store_vendor</code>, <code>mst_store_vendor_category</code></td>
+<td>Store Departments</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="32-store-department.html">Store Departments</a></td>
+<td>Store Master → Departments</td>
+<td><code>mst_store_category</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="33-dept-loss-config.html">Dept Loss Config</a></td>
+<td>Settings → Dept Loss Config</td>
+<td><code>mst_department</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="34-tax-configuration.html">Tax Configuration</a></td>
+<td>Settings → Tax Configuration</td>
+<td><code>mst_config_gst</code></td>
+<td>Raw Material, Voucher Item Mapping</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="35-other-gst.html">Other GST Percentage</a></td>
+<td>Settings → Other GST Percentage</td>
+<td><code>mst_other_gst_percentage</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="36-jobwork-tds.html">Job Work TDS</a></td>
+<td>Settings → Job Work TDS</td>
+<td><code>mst_jobwork_tds</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="37-packing-settings.html">Packing Settings</a></td>
+<td>Settings → Packing Settings</td>
+<td><code>mst_packing_settings</code>, <code>mst_other_packing_item_wt</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="38-financial-year.html">Financial Year</a></td>
+<td>Settings → Financial Year</td>
+<td><code>mst_financial_year</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="39-insurance-setting.html">Insurance Setting</a></td>
+<td>Settings → Insurance Setting</td>
+<td><code>mst_insurance_setting</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="40-bullion-settings.html">Bullion Settings</a></td>
+<td>Bullion Department → Bullion Settings</td>
+<td><code>mst_bullion_settings</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="41-users.html">Users</a></td>
+<td>User Management → Manage Users</td>
+<td><code>users</code></td>
+<td>Party, Roles</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="42-roles.html">Roles</a></td>
+<td>User Management → Manage Roles</td>
+<td><code>mst_roles</code>, <code>mst_role_permissions</code> …</td>
+<td>—</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="43-terminals.html">Terminals</a></td>
+<td>User Management → Manage Terminals</td>
+<td><code>mst_terminal</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="44-app-users.html">App Users</a></td>
+<td>User Management → Manage App Users</td>
+<td><code>mst_app_users</code></td>
+<td>App User Roles, Party</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="45-app-user-roles.html">App User Roles</a></td>
+<td>User Management → Manage App User Roles</td>
+<td><code>mst_app_user_roles</code></td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="dependency-diagram"><a class="anchor" href="#dependency-diagram" aria-hidden="true">#</a>Dependency diagram</h2>
+<p>A solid arrow A → B means: create A before B, because B&#39;s form has a field that picks from A. A dashed arrow means: A is needed for one of Party&#39;s setup steps. Masters with no links are left out of the diagram.</p>
+<figure><a class="zoom" href="../images/diagrams/dependency-map.png"><img src="../images/diagrams/dependency-map.png" alt="Dependency diagram" loading="lazy"></a><figcaption>Dependency diagram</figcaption></figure>
+<h2 id="suggested-creation-order"><a class="anchor" href="#suggested-creation-order" aria-hidden="true">#</a>Suggested creation order</h2>
+<p>Built from the dependencies above: every master comes after the masters it needs.</p>
+<ol>
+<li><a href="02-ledger-configuration.html">Ledger Configuration</a></li>
+<li><a href="03-banking.html">Banking Master</a></li>
+<li><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a></li>
+<li><a href="05-banking-sub-category.html">Banking Sub Category</a></li>
+<li><a href="14-wastage.html">Wastage</a></li>
+<li><a href="15-item.html">Item</a></li>
+<li><a href="16-collection.html">Collection</a></li>
+<li><a href="17-width.html">Width</a></li>
+<li><a href="19-raw-material.html">Raw Material</a></li>
+<li><a href="20-rodium-type.html">Rodium Type</a></li>
+<li><a href="21-stone-color.html">Stone Color</a></li>
+<li><a href="23-stone-category.html">Stone Category</a></li>
+<li><a href="24-alloy-combination.html">Alloy Combination</a></li>
+<li><a href="25-casted-material-type.html">Casted Material Type</a></li>
+<li><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></li>
+<li><a href="27-production-flow.html">Production flow master (hidden)</a></li>
+<li><a href="28-qc-master.html">QC Master (hidden)</a></li>
+<li><a href="29-reasons.html">Reasons (hidden)</a></li>
+<li><a href="32-store-department.html">Store Departments</a></li>
+<li><a href="33-dept-loss-config.html">Dept Loss Config</a></li>
+<li><a href="34-tax-configuration.html">Tax Configuration</a></li>
+<li><a href="35-other-gst.html">Other GST Percentage</a></li>
+<li><a href="36-jobwork-tds.html">Job Work TDS</a></li>
+<li><a href="37-packing-settings.html">Packing Settings</a></li>
+<li><a href="38-financial-year.html">Financial Year</a></li>
+<li><a href="39-insurance-setting.html">Insurance Setting</a></li>
+<li><a href="40-bullion-settings.html">Bullion Settings</a></li>
+<li><a href="42-roles.html">Roles</a></li>
+<li><a href="43-terminals.html">Terminals</a></li>
+<li><a href="45-app-user-roles.html">App User Roles</a></li>
+<li><a href="01-party.html">Party</a></li>
+<li><a href="08-purity.html">Purity</a></li>
+<li><a href="09-purity-mapping.html">Purity Mapping</a></li>
+<li><a href="10-accessory-item.html">Accessory Item</a></li>
+<li><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a></li>
+<li><a href="12-assembly-type.html">Assembly Type</a></li>
+<li><a href="13-size.html">Size</a></li>
+<li><a href="18-machine.html">Machine</a></li>
+<li><a href="22-stone-type.html">Stone Type</a></li>
+<li><a href="31-store-vendor.html">Store Vendors</a></li>
+<li><a href="41-users.html">Users</a></li>
+<li><a href="44-app-users.html">App Users</a></li>
+<li><a href="06-design.html">Design</a></li>
+<li><a href="07-global-size-mapping.html">Global Size Mapping</a></li>
+<li><a href="30-store-item.html">Store Items</a></li>
+</ol>
+<p><a href="../index.html">← Back to the guide</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="../02-sop-new-party.html"><span>Previous</span>2. SOP: setting up a new party</a>
+    <a class="next" href="01-party.html"><span>Next</span>3.01 Party</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#all-masters">All masters</a><a class="l2" href="#dependency-diagram">Dependency diagram</a><a class="l2" href="#suggested-creation-order">Suggested creation order</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avyaan CNC ERP — User &amp; Process Guide — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="index.html" class="active" aria-current="page">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="01-process/00-overview.html">Overview &amp; main flow</a><a href="01-process/01-dashboard.html">Dashboard</a><a href="01-process/02-purchase-order.html">Purchase Order</a><a href="01-process/03-app-manage.html">App Manage</a><a href="01-process/04-process.html">Process (production)</a><a href="01-process/05-loss.html">Loss</a><a href="01-process/06-bullion.html">Bullion Department</a><a href="01-process/07-dispatch.html">Dispatch</a><a href="01-process/08-store-management.html">Store Management</a><a href="01-process/09-testing.html">Testing</a><a href="01-process/10-accessory.html">Accessory</a><a href="01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="01-process/12-job-work.html">Job Work</a><a href="01-process/13-customer-transactions.html">Customer Transactions</a><a href="01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="01-process/16-samples.html">Samples / Approval</a><a href="01-process/17-customer-repair.html">Customer Repair</a><a href="01-process/18-banking.html">Banking Module</a><a href="01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="03-master-linkage/01-party.html">Party</a><a href="03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="03-master-linkage/03-banking.html">Banking Master</a><a href="03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="03-master-linkage/06-design.html">Design</a><a href="03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="03-master-linkage/08-purity.html">Purity</a><a href="03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="03-master-linkage/13-size.html">Size</a><a href="03-master-linkage/14-wastage.html">Wastage</a><a href="03-master-linkage/15-item.html">Item</a><a href="03-master-linkage/16-collection.html">Collection</a><a href="03-master-linkage/17-width.html">Width</a><a href="03-master-linkage/18-machine.html">Machine</a><a href="03-master-linkage/19-raw-material.html">Raw Material</a><a href="03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="03-master-linkage/21-stone-color.html">Stone Color</a><a href="03-master-linkage/22-stone-type.html">Stone Type</a><a href="03-master-linkage/23-stone-category.html">Stone Category</a><a href="03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="03-master-linkage/30-store-item.html">Store Items</a><a href="03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="03-master-linkage/38-financial-year.html">Financial Year</a><a href="03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="03-master-linkage/41-users.html">Users</a><a href="03-master-linkage/42-roles.html">Roles</a><a href="03-master-linkage/43-terminals.html">Terminals</a><a href="03-master-linkage/44-app-users.html">App Users</a><a href="03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  
+  <article class="doc">
+<h1 id="avyaan-cnc-erp--user--process-guide"><a class="anchor" href="#avyaan-cnc-erp--user--process-guide" aria-hidden="true">#</a>Avyaan CNC ERP — User &amp; Process Guide</h1>
+<p>This guide explains how the ERP works: every module, how to set up a new party, and where each master&#39;s data is used.</p>
+<div class="cards"><a href="01-process/00-overview.html" class="card"><span class="card-num">1</span><span class="card-title">Process documentation</span><span class="card-desc">Every module, screen by screen, with screenshots and buttons.</span><span class="card-status done">Ready</span></a><a href="02-sop-new-party.html" class="card"><span class="card-num">2</span><span class="card-title">SOP: new party setup</span><span class="card-desc">Which masters to create, in which order, when a new party comes in.</span><span class="card-status done">Ready</span></a><a href="03-master-linkage/00-dependency-map.html" class="card"><span class="card-num">3</span><span class="card-title">Master linkage register</span><span class="card-desc">Every field of every master, and every screen that uses it.</span><span class="card-status done">Ready: 45 masters</span></a><a href="04-coverage-check.html" class="card"><span class="card-num">4</span><span class="card-title">Coverage check</span><span class="card-desc">What the guide covers, what it does not, and the open questions.</span><span class="card-status done">Done</span></a></div>
+
+<p>Screenshots are stored in <code>images/</code>. They show the screens exactly as they appear in the ERP, data included.</p>
+<p>The same guide is also a website: open <code>docs/erp-guide-web/index.html</code> in a browser (no server needed).</p>
+<hr>
+<h2 id="inventory-phase-1"><a class="anchor" href="#inventory-phase-1" aria-hidden="true">#</a>Inventory (Phase 1)</h2>
+<p>Everything below was read from the code on 2026-12-25 (branch <code>cnc-mobile-app</code>).
+Technical reference: menu = <span class="src" title="app/Views/layouts/default.php">app/Views/layouts/default.php</span> lines 217–417, routes = <span class="src" title="app/Config/Routes.php">app/Config/Routes.php</span>.</p>
+<h3 id="1-modules-sidebar-menu-in-display-order"><a class="anchor" href="#1-modules-sidebar-menu-in-display-order" aria-hidden="true">#</a>1. Modules (sidebar menu, in display order)</h3>
+<p>A user sees a menu item only if their role has its permission key.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Menu group</th>
+<th>Screen</th>
+<th>Page link</th>
+<th>Controller (technical reference)</th>
+<th>Permission key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dashboard</td>
+<td>Dashboard</td>
+<td><code>/dashboard</code></td>
+<td>BaseController::dashboard</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>Upload Purchase Order</td>
+<td><code>/upload_purchase_order</code></td>
+<td>Purchase_order::upload_purchase_order</td>
+<td>po.upload.view</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>Manage Purchase Order</td>
+<td><code>/manage_purchase_order</code></td>
+<td>Purchase_order::manage_purchase_order</td>
+<td>po.manage.view</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>PO Batch Report</td>
+<td><code>/manage_poi_batch_report</code></td>
+<td>Purchase_order::manage_poi_batch_report</td>
+<td>po.batch_report.view</td>
+</tr>
+<tr>
+<td>App Manage</td>
+<td>Manage Orders</td>
+<td><code>/app_order</code></td>
+<td>AppOrder::index</td>
+<td>app_orders.manage.view</td>
+</tr>
+<tr>
+<td>App Manage</td>
+<td>News &amp; Updates</td>
+<td><code>/app_news</code></td>
+<td>AppNews::index</td>
+<td>app_news.manage.view</td>
+</tr>
+<tr>
+<td>App Manage</td>
+<td>Customer Experience</td>
+<td><code>/app_experience</code></td>
+<td>AppExperience::index</td>
+<td>app_experience.manage.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Production Locker</td>
+<td><code>/locker</code></td>
+<td>Process::locker</td>
+<td>process.locker.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Melting</td>
+<td><code>/melting</code></td>
+<td>Process::melting</td>
+<td>process.melting.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Continuous casting</td>
+<td><code>/continuous_casting</code></td>
+<td>Process::continuous_casting</td>
+<td>process.continuous_casting.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Blanking</td>
+<td><code>/blanking</code></td>
+<td>Process::blanking</td>
+<td>process.blanking.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Batch Blanking</td>
+<td><code>/batch_blanking</code></td>
+<td>Process::batch_blanking</td>
+<td>process.batch_blanking.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Cutting</td>
+<td><code>/cutting</code></td>
+<td>Process::cutting</td>
+<td>process.cutting.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Batch Cutting</td>
+<td><code>/batch_cutting</code></td>
+<td>Process::batch_cutting</td>
+<td>process.batch_cutting.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Polishing</td>
+<td><code>/polishing</code></td>
+<td>Process::polishing</td>
+<td>process.polishing.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Quality Check</td>
+<td><code>/qc_dept</code></td>
+<td>Process::qc_dept</td>
+<td>process.qc.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Tagging</td>
+<td><code>/tagging</code></td>
+<td>Process::taggingDept</td>
+<td>process.tagging.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Hallmarking</td>
+<td><code>/hallmarking</code></td>
+<td>Process::hallmarkingDept</td>
+<td>process.hallmarking.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Packing</td>
+<td><code>/packing</code></td>
+<td>Process::packingDept</td>
+<td>process.packing.view</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Pending Maintenance</td>
+<td><code>/pending_maintenance</code></td>
+<td>MachineMaintenance::pending_machines</td>
+<td>process.pending_maintenance.view</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>RMP Loss</td>
+<td><code>/rmp_loss</code></td>
+<td>Loss::rmp_loss</td>
+<td>loss.rmp.view</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Machining Loss</td>
+<td><code>/machining_loss</code></td>
+<td>Loss::machining_loss</td>
+<td>loss.machining.view</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Finishing Loss</td>
+<td><code>/finishing_loss</code></td>
+<td>Loss::finishing_loss</td>
+<td>loss.finishing.view</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Refining</td>
+<td><code>/refining</code></td>
+<td>Loss::refining</td>
+<td>loss.refining.view</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Net Loss</td>
+<td><code>/net_loss</code></td>
+<td>Loss::net_loss</td>
+<td>loss.net_loss.view</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>Stone Weight Correction</td>
+<td><code>/stone_correction/upload</code></td>
+<td>StoneCorrection::upload</td>
+<td>loss.stone_correction.view</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>Rate Fixing</td>
+<td><code>/bullion_rate_fixing</code></td>
+<td>Bullion::rate_fixing</td>
+<td>bullion.rate_fixing.view</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>Bullion Module</td>
+<td><code>/bullion_module</code></td>
+<td>Bullion::module</td>
+<td>bullion.module.view</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>Bullion Transaction</td>
+<td><code>/bullion_transaction</code></td>
+<td>Bullion::transaction</td>
+<td>bullion.transaction.view</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>Bullion Settings</td>
+<td><code>/bullion_settings</code></td>
+<td>Bullion::settings</td>
+<td>bullion.settings.view</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>Finish Good Locker</td>
+<td><code>/finish_good_locker</code></td>
+<td>FinishGoodLocker::index</td>
+<td>dispatch.fg_locker.view</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>Scan Dispatch Packet</td>
+<td><code>/dispatch/scan_dispatch_packet</code></td>
+<td>Dispatch::scan_dispatch_packet</td>
+<td>dispatch.scan.view</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>Validate Dispatch Packet</td>
+<td><code>/dispatch/validate_dispatch_packet_list</code></td>
+<td>Dispatch::validate_dispatch_packet_list</td>
+<td>dispatch.validate_packet.view</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>Create Dispatch Box</td>
+<td><code>/dispatch/create_dispatch_box</code></td>
+<td>Dispatch::create_dispatch_box</td>
+<td>dispatch.box.view</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>Validate Dispatch Box</td>
+<td><code>/dispatch/validate_dispatch_box</code></td>
+<td>Dispatch::validate_dispatch_box</td>
+<td>dispatch.validate_box.view</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>Shipment Dispatch Box</td>
+<td><code>/dispatch/shipment_dispatch_box</code></td>
+<td>Dispatch::shipment_dispatch_box</td>
+<td>dispatch.shipment.view</td>
+</tr>
+<tr>
+<td>Store Management</td>
+<td>Store</td>
+<td><code>/store_mgmt/store</code></td>
+<td>StoreStock::store_page</td>
+<td>store_mgmt.store.view</td>
+</tr>
+<tr>
+<td>Store Management</td>
+<td>Store Locker</td>
+<td><code>/store_mgmt/locker</code></td>
+<td>StoreStock::locker</td>
+<td>store_mgmt.locker.view</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Testing - Pending</td>
+<td><code>/pending_testing_txns</code></td>
+<td>Process::pending_testing_txns</td>
+<td>testing.pending.view</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Testing - Closed</td>
+<td><code>/closed_testing_txns</code></td>
+<td>Process::closed_testing_txns</td>
+<td>testing.closed.view</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>Accessory Locker</td>
+<td><code>/accessory/accessory_locker</code></td>
+<td>Accessory::accessory_locker</td>
+<td>accessory.locker.view</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>In House Accessory Transaction</td>
+<td><code>/accessory/inhouse/manage_transaction</code></td>
+<td>Accessory::manage_accessory_transaction_inhouse</td>
+<td>accessory.inhouse.view</td>
+</tr>
+<tr>
+<td>Metal Inward / Outward</td>
+<td>Metal Inward Locker</td>
+<td><code>/job_work/metal_inward_locker</code></td>
+<td>JobWork::metal_inward_locker</td>
+<td>jobwork.metal_inward_locker.view</td>
+</tr>
+<tr>
+<td>Metal Inward / Outward</td>
+<td>Job Work</td>
+<td><code>/job_work</code></td>
+<td>JobWork::job_work</td>
+<td>jobwork.view</td>
+</tr>
+<tr>
+<td>Metal Inward / Outward</td>
+<td>Customer Transactions</td>
+<td><code>/customer_transaction</code></td>
+<td>CustomerTransaction::index</td>
+<td>customer_transaction.view</td>
+</tr>
+<tr>
+<td>Metal Inward / Outward</td>
+<td>Supplier Transaction</td>
+<td><code>/supplier_transaction</code></td>
+<td>SupplierTransaction::index</td>
+<td>supplier_transaction.view</td>
+</tr>
+<tr>
+<td>Metal Inward / Outward</td>
+<td>Accessory Transaction</td>
+<td><code>/manage_accessory_transaction</code></td>
+<td>Accessory::manage_accessory_transaction</td>
+<td>accessory.transactions.view</td>
+</tr>
+<tr>
+<td>Samples / Approval</td>
+<td>Own Sample In/Out</td>
+<td><code>/own_sample</code></td>
+<td>OwnSamples::index</td>
+<td>samples.own.view</td>
+</tr>
+<tr>
+<td>Samples / Approval</td>
+<td>Third Party Sample In/Out</td>
+<td><code>/third_party_sample</code></td>
+<td>ThirdPartySamples::index</td>
+<td>samples.tp.view</td>
+</tr>
+<tr>
+<td>Samples / Approval</td>
+<td>Approval Metal In/Out</td>
+<td><code>/metal_approval</code></td>
+<td>MetalApprovals::index</td>
+<td>samples.approval.view</td>
+</tr>
+<tr>
+<td>Customer Repair</td>
+<td>Customer Repair</td>
+<td><code>/customer_repair</code></td>
+<td>CustomerRepair::index</td>
+<td>customer_repair.view</td>
+</tr>
+<tr>
+<td>Banking Module</td>
+<td>Upload Banking Statement</td>
+<td><code>/upload_banking_statement</code></td>
+<td>BankingStatement::upload_banking_statement</td>
+<td>banking.upload.view</td>
+</tr>
+<tr>
+<td>Banking Module</td>
+<td>Manage Banking Statement</td>
+<td><code>/manage_banking_statement</code></td>
+<td>BankingStatement::manage_banking_statement</td>
+<td>banking.manage.view</td>
+</tr>
+<tr>
+<td>Assembly</td>
+<td>Assembly Inventory</td>
+<td><code>/assmebly_deparment</code></td>
+<td>Process::assmeblyDeparment</td>
+<td>assembly.inventory.view</td>
+</tr>
+<tr>
+<td>Assembly</td>
+<td>Assembly Batch</td>
+<td><code>/assembly_batch</code></td>
+<td>AssemblyBatch::index</td>
+<td>assembly.batch.view</td>
+</tr>
+</tbody></table></div>
+<p>Not in the menu today (code exists, menu line commented out or never shown): Metal Voucher (Metal Purchase), Maintenance (Due List / History / Tasks), Calculation Slip, Testing - Internal, Manage Master Jobs, Stone Setting, the &quot;Voucher&quot; group (Inward, Approval, Third Party Sample) and the &quot;Material In/Out&quot; group (Material Inward, Manage Material In Out, Tounch report). Terminal PIN login (<code>/terminal</code>) is a separate screen, not in the sidebar.</p>
+<h3 id="2-masters"><a class="anchor" href="#2-masters" aria-hidden="true">#</a>2. Masters</h3>
+<h4 id="21-masters-menu"><a class="anchor" href="#21-masters-menu" aria-hidden="true">#</a>2.1 Masters menu</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Screen</th>
+<th>Page link</th>
+<th>Tables it saves to</th>
+<th>Permission key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Party</td>
+<td><code>/master/manage_party</code></td>
+<td>mst_party; its setup steps: mst_party_delivery_address, mst_party_hm_setting, mst_party_collection_mapping, mst_party_wastage, mst_party_ledger_setting</td>
+<td>masters.party.view</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ledger Configuration</td>
+<td><code>/master/manage_ledger_configuration</code></td>
+<td>mst_ledger_configuration</td>
+<td>masters.ledger_configuration.view</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Banking Master</td>
+<td><code>/master/manage_banking</code></td>
+<td>mst_banking</td>
+<td>masters.banking.view</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Banking Transaction Tag</td>
+<td><code>/master/manage_banking_transaction_tag</code></td>
+<td>mst_banking_transaction_tag (linked to mst_ledger_types)</td>
+<td>masters.banking_tag.view</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Banking Sub Category</td>
+<td><code>/master/manage_banking_sub_category</code></td>
+<td>mst_banking_sub_category</td>
+<td>masters.banking_subcat.view</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Design</td>
+<td><code>/master/manage_design</code></td>
+<td>mst_design, mst_design_images, mst_design_stone_mapping, mst_design_accessory_mapping, mst_design_tag_master, mst_customer_design_mapping</td>
+<td>masters.design.view</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Find Similar Designs</td>
+<td><code>/design_match</code></td>
+<td>none of its own (searches designs)</td>
+<td>masters.design.view</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Global Size Mapping</td>
+<td><code>/master/global_customer_size_mapping</code></td>
+<td>mst_customer_size_mapping (design code <code>GLOBAL</code>)</td>
+<td>masters.global_size_mapping.edit</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Purity</td>
+<td><code>/master/manage_purity</code></td>
+<td>mst_purity; per-party mst_calculation_purity_mapping</td>
+<td>masters.purity.view</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Purity Mapping</td>
+<td><code>/master/purity_mapping</code></td>
+<td>mst_purity (<code>is_mapped</code> column)</td>
+<td>masters.purity.view</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Accessory Item</td>
+<td><code>/master/manage_accessory_item</code></td>
+<td>mst_accessory_item, mst_accessory_item_party_mapping</td>
+<td>masters.accessory_item.view</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Accessory Purity Mapping</td>
+<td><code>/master/manage_accessory_purity_mapping</code></td>
+<td>mst_accessory_purity_mapping</td>
+<td>masters.accessory_purity_mapping.edit</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Assembly Type</td>
+<td><code>/master/manage_assembly_type</code></td>
+<td>mst_assembly_type, mst_assembly_item_party_mapping</td>
+<td>masters.assembly_type.view</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Size</td>
+<td><code>/master/manage_size</code></td>
+<td>mst_size</td>
+<td>masters.size.view</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Wastage</td>
+<td><code>/master/manage_wastage</code></td>
+<td>mst_wastage</td>
+<td>masters.wastage.view</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Item</td>
+<td><code>/master/manage_item</code></td>
+<td>mst_item</td>
+<td>masters.item.view</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Collection</td>
+<td><code>/master/manage_collection</code></td>
+<td>mst_collection</td>
+<td>masters.collection.view</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Width</td>
+<td><code>/master/manage_width</code></td>
+<td>mst_width</td>
+<td>masters.width.view</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Machine</td>
+<td><code>/master/manage_machine</code></td>
+<td>mst_machine, mst_maintenance_task</td>
+<td>masters.machine.view</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Raw Material</td>
+<td><code>/master/manage_raw_material</code></td>
+<td>mst_raw_material</td>
+<td>masters.raw_material.view</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Rodium Type</td>
+<td><code>/master/manage_rodium_type</code></td>
+<td>mst_rodium_type</td>
+<td>masters.rodium_type.view</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Stone Color</td>
+<td><code>/master/manage_stone_color</code></td>
+<td>mst_stone_color</td>
+<td>masters.stone_color.view</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Stone Type</td>
+<td><code>/master/manage_stone_type</code></td>
+<td>mst_stone_type, mst_stone_type_less_percentage</td>
+<td>masters.stone_type.view</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Stone Category</td>
+<td><code>/master/manage_stone_category</code></td>
+<td>mst_stone_category, mst_stone_category_rate_mapping</td>
+<td>masters.stone_category.view</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Alloy Combination</td>
+<td><code>/manage_alloy_combination</code></td>
+<td>mst_alloy_combination, mst_alloy_combination_mapping</td>
+<td>masters.alloy_combination.view</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Casted Material Type</td>
+<td><code>/master/manage_casted_material_type</code></td>
+<td>mst_casted_material_type</td>
+<td>masters.casted_material_type.view</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Voucher Item Mapping</td>
+<td><code>/master/manage_voucher_type_mapping</code></td>
+<td>mst_voucher_types (<code>allowed_item_types</code>)</td>
+<td>masters.voucher_item_mapping.view</td>
+</tr>
+</tbody></table></div>
+<p>Hidden from every user, because these menu items have no permission key: Production flow master (<code>/dept_sequencing</code>, mst_prodcution_flow_master), QC Master (<code>/qc</code>, mst_qc), Reasons (<code>/reasons</code>, mst_reasons).</p>
+<h4 id="22-store-master-menu"><a class="anchor" href="#22-store-master-menu" aria-hidden="true">#</a>2.2 Store Master menu</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Page link</th>
+<th>Tables</th>
+<th>Permission key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Items</td>
+<td><code>/store/items</code></td>
+<td>mst_store_item, mst_store_uom</td>
+<td>store.item.view</td>
+</tr>
+<tr>
+<td>Vendors</td>
+<td><code>/store/vendors</code></td>
+<td>mst_store_vendor, mst_store_vendor_category, mst_state</td>
+<td>store.vendor.view</td>
+</tr>
+<tr>
+<td>Departments</td>
+<td><code>/store/categories</code></td>
+<td>mst_store_category</td>
+<td>store.category.view</td>
+</tr>
+</tbody></table></div>
+<h4 id="23-settings-menu-masters-that-hold-rates-and-rules"><a class="anchor" href="#23-settings-menu-masters-that-hold-rates-and-rules" aria-hidden="true">#</a>2.3 Settings menu (masters that hold rates and rules)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Page link</th>
+<th>Tables</th>
+<th>Permission key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dept Loss Config</td>
+<td><code>/department_loss_config</code></td>
+<td>mst_department</td>
+<td>settings.loss_config.view</td>
+</tr>
+<tr>
+<td>Tax Configuration</td>
+<td><code>/tax_configuration</code></td>
+<td>mst_config_gst</td>
+<td>settings.tax_config.view</td>
+</tr>
+<tr>
+<td>Other GST Percentage</td>
+<td><code>/gold_rate_cut_gst</code></td>
+<td>mst_other_gst_percentage</td>
+<td>settings.gold_rate_cut_gst.view</td>
+</tr>
+<tr>
+<td>Job Work TDS</td>
+<td><code>/jobwork_tds</code></td>
+<td>mst_jobwork_tds</td>
+<td>settings.jobwork_tds.view</td>
+</tr>
+<tr>
+<td>Packing Settings</td>
+<td><code>/packing_settings</code></td>
+<td>mst_packing_settings, mst_other_packing_item_wt</td>
+<td>settings.packing_settings.view</td>
+</tr>
+<tr>
+<td>Financial Year</td>
+<td><code>/financial_year</code></td>
+<td>mst_financial_year</td>
+<td>settings.financial_year.view</td>
+</tr>
+<tr>
+<td>Insurance Setting</td>
+<td><code>/insurance_setting</code></td>
+<td>mst_insurance_setting</td>
+<td>settings.insurance_setting.view</td>
+</tr>
+</tbody></table></div>
+<h4 id="24-user-management-menu"><a class="anchor" href="#24-user-management-menu" aria-hidden="true">#</a>2.4 User Management menu</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Page link</th>
+<th>Tables</th>
+<th>Permission key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Manage Users</td>
+<td><code>/setting/manage_users</code></td>
+<td>users</td>
+<td>settings.manage_users.view</td>
+</tr>
+<tr>
+<td>Manage Roles</td>
+<td><code>/role/manage_roles</code></td>
+<td>mst_roles, mst_role_permissions, mst_permissions</td>
+<td>roles.manage.view</td>
+</tr>
+<tr>
+<td>Manage Terminals</td>
+<td><code>/admin/terminals</code></td>
+<td>mst_terminal</td>
+<td>terminals.manage.view</td>
+</tr>
+<tr>
+<td>Manage App Users</td>
+<td><code>/setting/manage_app_users</code></td>
+<td>mst_app_users</td>
+<td>masters.app_user.view</td>
+</tr>
+<tr>
+<td>Manage App User Roles</td>
+<td><code>/role/manage_app_user_roles</code></td>
+<td>mst_app_user_roles</td>
+<td>roles.app_user_role.view</td>
+</tr>
+</tbody></table></div>
+<h4 id="25-master-tables-with-no-screen-of-their-own"><a class="anchor" href="#25-master-tables-with-no-screen-of-their-own" aria-hidden="true">#</a>2.5 Master tables with no screen of their own</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>What fills it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>mst_voucher_sequences</td>
+<td>Next voucher number per voucher type and financial year, filled automatically</td>
+</tr>
+<tr>
+<td>mst_ledger_types</td>
+<td>Ledger types, created by database migrations</td>
+</tr>
+<tr>
+<td>mst_stone_wt_charges</td>
+<td>Stone weight charges, written by the Polishing screen</td>
+</tr>
+<tr>
+<td>mst_state</td>
+<td>List of states, used in party and store vendor forms</td>
+</tr>
+<tr>
+<td>mst_config_setting</td>
+<td>Key/value settings</td>
+</tr>
+<tr>
+<td>mst_cnc_programme</td>
+<td>CNC programme per machine</td>
+</tr>
+<tr>
+<td>mst_user_permissions</td>
+<td>Extra permissions given to one user</td>
+</tr>
+</tbody></table></div>
+<h3 id="3-party-types"><a class="anchor" href="#3-party-types" aria-hidden="true">#</a>3. Party types</h3>
+<p>The Party form offers 9 types (<span class="src" title="app/Views/master/party/add_edit_party.php line 14–25">add_edit_party.php:14-25</span>):</p>
+<p>Customer, Supplier, Job Work, Bullion Vendor, Testing Vendor, Hallmark Vendor, Accessory Vendor, Assembly Vendor, Courier.</p>
+<p>Setup steps needed per type, from <code>MasterModel::PARTY_SETUP_FULL_TYPES</code> and <code>PARTY_SETUP_STEP_SQL</code> (<span class="src" title="app/Models/MasterModel.php line 3725–3743">MasterModel.php:3725-3743</span>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Party type</th>
+<th>Add Party</th>
+<th>Delivery Address</th>
+<th>HM Setting</th>
+<th>Map Collection</th>
+<th>Set Wastage</th>
+<th>Ledger Configuration</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Customer, Supplier</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+<td>✔</td>
+</tr>
+<tr>
+<td>All other 7 types</td>
+<td>✔</td>
+<td>✔</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h3 id="4-planned-files"><a class="anchor" href="#4-planned-files" aria-hidden="true">#</a>4. Planned files</h3>
+<pre><code>docs/erp-guide/
+  00-index.md                     this file
+  images/                         screenshots, one folder per module, plus buttons/
+  01-process/00-overview.md       end-to-end flow
+  01-process/&lt;module&gt;.md          one file per menu group above
+  02-sop-new-party.md
+  03-master-linkage/00-dependency-map.md
+  03-master-linkage/&lt;master&gt;.md   one file per master
+  03-master-linkage/99-reverse-index.md
+  04-coverage-check.md            final check (Phase 5)
+  word/                           one .docx per part, screenshots included</code></pre>
+<h3 id="5-open-questions-so-far"><a class="anchor" href="#5-open-questions-so-far" aria-hidden="true">#</a>5. Open questions so far</h3>
+<ul>
+<li>Needs confirmation: should Production flow master, QC Master and Reasons get permission keys? Today no user can open them from the menu.</li>
+<li>Needs confirmation: mst_gold_rate_cut_gst appears only in old migrations; the Other GST Percentage screen uses mst_other_gst_percentage. Is the old table still needed?</li>
+</ul>
+<h4 id="from-the-new-party-sop-part-2"><a class="anchor" href="#from-the-new-party-sop-part-2" aria-hidden="true">#</a>From the new party SOP (Part 2)</h4>
+<ul>
+<li>Needs confirmation (<a href="02-sop-new-party.html#open-questions">2. SOP</a>): what is the <strong>Job Work</strong> party type for? Job Work vouchers list only Customers, so a party of this type appears only in the Metal Inward Locker filter.</li>
+<li>Needs confirmation (<a href="02-sop-new-party.html#open-questions">2. SOP</a>): should finishing the setup fill the new customer&#39;s design codes automatically? Today the party has to be saved once more after Step 6.</li>
+<li>Needs confirmation (<a href="02-sop-new-party.html#open-questions">2. SOP</a>): does a branch Customer need its own wastage, calculation purity and stone mapping, or should it use its main party&#39;s? Upload Purchase Order lists branches as customers, so a PO for a branch is checked against the branch&#39;s own mappings.</li>
+<li>Needs confirmation (<a href="02-sop-new-party.html#open-questions">2. SOP</a>): Bullion Vendors have Ledger Configurations of their own type, but their setup needs only a Delivery Address. Should they also pick a ledger?</li>
+</ul>
+<h4 id="from-the-master-linkage-register-part-3"><a class="anchor" href="#from-the-master-linkage-register-part-3" aria-hidden="true">#</a>From the master linkage register (Part 3)</h4>
+<ul>
+<li>Needs confirmation (<a href="03-master-linkage/01-party.html">3.01 Party</a>): <code>sale_purchase_wastage_id</code> (Set Wastage) and <code>hm_applicable_for_jobwork</code> (HM Setting) are saved but no calculation reads them. Are they still needed?</li>
+<li>Needs confirmation (<a href="03-master-linkage/01-party.html">3.01 Party</a>): Bullion Vendor has Ledger Configurations of its own type, but its setup needs only a Delivery Address. Should Bullion Vendors also map a Ledger Configuration?</li>
+<li>Needs confirmation (<a href="03-master-linkage/01-party.html">3.01 Party</a>): A new Customer gets no default Customer Design Codes until it is edited and saved after its setup is complete (auto-fill needs an active party; completing setup does not run it). Should completing the setup run the auto-fill?</li>
+<li>Needs confirmation (<a href="03-master-linkage/02-ledger-configuration.html">3.02 Ledger Configuration</a>): Customer side matches by name and Supplier side by id. Should both use the same method, so a rename or re-import cannot break ledgers?</li>
+<li>Needs confirmation (<a href="03-master-linkage/14-wastage.html">3.14 Wastage</a>): Vouchers store purity value and calculation purity, but only the wastage id. Should vouchers also store the wastage % so that later edits cannot change old ledgers?</li>
+<li>Needs confirmation (<a href="03-master-linkage/25-casted-material-type.html">3.25 Casted Material Type</a>): ODM is saved, but no screen or calculation reads it (the helper that returns it is never called). Is it still needed?</li>
+<li>Needs confirmation (<a href="03-master-linkage/27-production-flow.html">3.27 Production flow master (hidden)</a>): Should this master get a permission key so it can be opened from the menu?</li>
+<li>Needs confirmation (<a href="03-master-linkage/28-qc-master.html">3.28 QC Master (hidden)</a>): Is this master still used? No screen outside it reads mst_qc.</li>
+<li>Needs confirmation (<a href="03-master-linkage/29-reasons.html">3.29 Reasons (hidden)</a>): Is this master still used? No screen outside it reads mst_reasons.</li>
+<li>Needs confirmation (<a href="03-master-linkage/30-store-item.html">3.30 Store Items</a>): Lead Time is saved and shown in the items list, but no stock alert or reorder uses it. Is a use for it planned?</li>
+<li>Needs confirmation (<a href="03-master-linkage/34-tax-configuration.html">3.34 Tax Configuration</a>): the screen takes a GST % for every voucher type, but only the Ornament Sales and Ornament Sales Return rows are read. Are the other rows meant to be used?</li>
+<li>Needs confirmation (<a href="03-master-linkage/44-app-users.html">3.44 App Users</a>): the app&#39;s delete-account route (auth/deleteaccount) points to a method that does not exist in the code, and nothing sets the user&#39;s “Deletion requested” date. Is that code still to be added?</li>
+</ul>
+<h4 id="from-the-process-documentation-part-1"><a class="anchor" href="#from-the-process-documentation-part-1" aria-hidden="true">#</a>From the process documentation (Part 1)</h4>
+<ul>
+<li>Needs confirmation (<a href="01-process/04-process.html#open-questions">1.04 Process</a>): the next department of each production page is fixed in the page buttons (for example Cutting → Polishing); the Production flow master is not read for it. Is that intended?</li>
+</ul>
+<h4 id="from-the-final-check-phase-5"><a class="anchor" href="#from-the-final-check-phase-5" aria-hidden="true">#</a>From the final check (Phase 5)</h4>
+<ul>
+<li>Needs confirmation (<a href="04-coverage-check.html#what-the-guide-does-not-cover">4. Coverage check</a>): the menu list has two groups that no user can see: <strong>voucher</strong> (Inward, Approval, Third Party Sample) and <strong>material_in_out</strong> (Material Inward, Manage Material In Out, Tounch report; the first two have no route). Should they be removed from the menu code, or shown?</li>
+</ul>
+
+  </article>
+  <div class="pager">
+    <span></span>
+    <a class="next" href="01-process/00-overview.html"><span>Next</span>1. Process documentation: how the ERP works end to end</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#inventory-phase-1">Inventory (Phase 1)</a><a class="l3" href="#1-modules-sidebar-menu-in-display-order">1. Modules (sidebar menu, in display order)</a><a class="l3" href="#2-masters">2. Masters</a><a class="l3" href="#3-party-types">3. Party types</a><a class="l3" href="#4-planned-files">4. Planned files</a><a class="l3" href="#5-open-questions-so-far">5. Open questions so far</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

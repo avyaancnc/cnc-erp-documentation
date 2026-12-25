@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.08 Purity — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html" class="active" aria-current="page">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="308-purity"><a class="anchor" href="#308-purity" aria-hidden="true">#</a>3.08 Purity</h1>
+<p><strong>Menu:</strong> Masters → Purity  ·  <strong>Page:</strong> <code>/master/manage_purity</code>  ·  <strong>Permission:</strong> <code>masters.purity.view</code>  ·  <strong>Saved in:</strong> <code>mst_purity</code>, <code>mst_calculation_purity_mapping</code></p>
+<p>Metal purities (for example 22K, 18K). Purity drives every weight calculation: fine weight = net weight × purity value ÷ 100. Each purity belongs to a raw material (gold, silver…).</p>
+<p>Each party can also have its own <strong>Calculation Purity</strong> per purity (Purity → Calculation Purity Mapping), used instead of the purity value in that party&#39;s vouchers.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-purity.png"><img src="../images/masters/master-manage-purity.png" alt="Purity — list page" loading="lazy"></a><figcaption>Purity — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<p><strong>mst_purity</strong> (<code>mst_purity</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Purity Name</td>
+<td><code>purity_name</code></td>
+<td>Yes</td>
+<td>Accessory (72), Job Work (48), Process (production) (41), Customer Transactions (40), Assembly Batch (39), Supplier Transaction (39) +21 more</td>
+<td></td>
+</tr>
+<tr>
+<td>Purity Value</td>
+<td><code>purity_value</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Fineness in percent (for example 91.66). Used for fine weight everywhere.</td>
+</tr>
+<tr>
+<td>Purity type</td>
+<td><code>purity_type</code></td>
+<td>No</td>
+<td>Supplier Transaction (10), Customer Transactions (9), Bullion Department (5), Loss (4), Accessory (3), Assembly Batch (3) +4 more</td>
+<td>regular, ratecut, refining or tounch_return. Rate-cut purities are used for rate fixing; refining purities for loss and refining.</td>
+</tr>
+<tr>
+<td>Raw material</td>
+<td><code>raw_material_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="19-raw-material.html">Raw Material</a></td>
+<td>The metal this purity belongs to.</td>
+</tr>
+<tr>
+<td>Metal color code</td>
+<td><code>metal_color_code</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Part of the purity&#39;s combined shortcode.</td>
+</tr>
+<tr>
+<td>Purity Shortcode</td>
+<td><code>shortcode</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Part of the design code.</td>
+</tr>
+<tr>
+<td>Hallmarking Code</td>
+<td><code>hallmarking_code</code></td>
+<td>Yes</td>
+<td>Process (production) (2), Dispatch (1)</td>
+<td>Used in Hallmarking and on dispatch prints.</td>
+</tr>
+<tr>
+<td>Combined shortcode</td>
+<td><code>combined_shortcode</code></td>
+<td>No</td>
+<td>Masters (1)</td>
+<td>Built automatically: purity shortcode + raw material shortcode + metal colour code (<span class="src" title="app/Controllers/Master.php line 2573">Master.php:2573</span>). Starts every design code.</td>
+</tr>
+<tr>
+<td>Is mapped</td>
+<td><code>is_mapped</code></td>
+<td>No</td>
+<td>Masters (4)</td>
+<td>Set on Masters → Purity Mapping. Only mapped purities are offered for new designs, accessory items and assembly types.</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_calculation_purity_mapping</strong> (<code>mst_calculation_purity_mapping</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Calculation purity</td>
+<td><code>calculation_purity</code></td>
+<td>No</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Party-wise purity used for fine weight in that party&#39;s vouchers.</td>
+</tr>
+<tr>
+<td>Job work calculation purity</td>
+<td><code>job_work_calculation_purity</code></td>
+<td>No</td>
+<td>Job Work (10)</td>
+<td>Party-wise purity used in Job Work vouchers.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Purity name must be unique (<span class="src" title="app/Controllers/Master.php line 2321">Master.php:2321</span>).</li>
+<li>A new purity fills Calculation Purity and Job Work Calculation Purity with its own value for every <strong>Active main Customer</strong> (<span class="src" title="app/Controllers/Master.php line 2597">Master.php:2597</span>). Suppliers, branches, inactive customers and other parties are not filled: enter them on Calculation Purity Mapping.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="purity-list-page"><a class="anchor" href="#purity-list-page" aria-hidden="true">#</a>Purity (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-purity/master-manage-purity-1.png" alt="Bulk Calculation Purity Mapping" title="Bulk Calculation Purity Mapping" loading="lazy"></td>
+<td>Bulk Calculation Purity Mapping</td>
+<td>page</td>
+<td>Uploads a file to import data.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-purity/master-manage-purity-2.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-purity__row-actions.png"><img src="../images/masters/master-manage-purity__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Purity</td>
+<td>View (<code>/master/view_purity_modal/{id}</code>), Edit (<code>/master/purity_modal?form_type=edit&amp;purity_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+<tr>
+<td>Map Calculation Purity</td>
+<td>View (<code>/master/view_calculation_purity_mapping?purity_id={id}</code>), Edit (<code>/master/calculation_purity_mapping/{id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-purity__add.png"><img src="../images/masters/master-manage-purity__add.png" alt="Purity — add form" loading="lazy"></a><figcaption>Purity — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-purity-add/master-manage-purity-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-purity-add/master-manage-purity-add-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="calculation-purity-mapping"><a class="anchor" href="#calculation-purity-mapping" aria-hidden="true">#</a>Calculation Purity Mapping</h3>
+<p>Page: <code>/master/calculation_purity_mapping/1</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-calculation-purity-mapping-1.png"><img src="../images/master-mappings/master-calculation-purity-mapping-1.png" alt="Calculation Purity Mapping" loading="lazy"></a><figcaption>Calculation Purity Mapping</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-calculation-purity-mapping-1/master-calculation-purity-mapping-1-1.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>page</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Create the Raw Material first.</p>
+<p><strong>Needed to create a record</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="19-raw-material.html">Raw Material</a></td>
+<td><code>mst_purity.raw_material_id</code></td>
+<td>Masters → Raw Material</td>
+</tr>
+</tbody></table></div>
+<p><strong>Needed for its mapping pages (party-wise or item-wise settings)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="01-party.html">Party</a></td>
+<td><code>mst_calculation_purity_mapping.customer_id</code></td>
+<td>Masters → Party</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Accessory</td>
+<td>48</td>
+<td>Accessory in, Accessory in inhouse, Accessory in preview, Accessory item transfer (popup), Accessory item transfer to locker (popup), Accessory labour voucher (save), Accessory locker, Accessory out return … +40 more</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>44</td>
+<td>Add alloying data, Assmebly deparment, Batch blanking, Batch blanking machine jobs, Batch cutting, Batch cutting machine jobs, Blanking, Blanking machine jobs … +36 more</td>
+</tr>
+<tr>
+<td>Job Work</td>
+<td>43</td>
+<td>Add edit labour voucher, Add edit metal in, Add edit metal out, Add edit ornament issue, Add edit ornament return, Build job work entries, Build job work ledger rows, Check purity job work calculation purity (live lookup) … +31 more</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>36</td>
+<td>Add edit ornament return, Add edit ornament sale, Build RTGS ledger data, Build metal labour RTGS ledger data, Build metal to metal ledger data, Check collection wastage (live lookup), Check purity calculation purity (live lookup), Delete metal receipt … +23 more</td>
+</tr>
+<tr>
+<td>Customer Transactions</td>
+<td>35</td>
+<td>Add edit ornament sale, Add edit ornament sales return, Build RTGS ledger data, Build metal labour RTGS ledger data, Build metal to metal ledger data, Check collection wastage (live lookup), Check purity calculation purity (live lookup), Delete metal receipt … +23 more</td>
+</tr>
+<tr>
+<td>Assembly Batch</td>
+<td>31</td>
+<td>Accessory txn history (live lookup), Add edit labour voucher, Batch document, Build vendor ledger, Daily report, Daily report data, Daily report export, Daily report print … +20 more</td>
+</tr>
+<tr>
+<td>Own Sample In/Out</td>
+<td>31</td>
+<td>Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload data, Get batch details (live lookup), Get locker by barcode (live lookup) … +23 more</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>30</td>
+<td>Add PO item in dispatch packet, Create dispatch box, Create dispatch packet (popup), Create ornament purchase packet (popup), Export dispatch box jobs, Export dispatch packet jobs, Get box label data, Get manage packets … +21 more</td>
+</tr>
+<tr>
+<td>Masters</td>
+<td>20</td>
+<td>Accessory item (popup), Accessory item (save), Accessory party wastage mapping, Add design, Assembly party wastage mapping, Assembly type (popup), Bulk design mapping, Design (popup) … +11 more</td>
+</tr>
+<tr>
+<td>Approval Metal In/Out</td>
+<td>19</td>
+<td>Add in, Add out, Daily report, Daily report data, Daily report export, Daily report print, Index, Insert update … +11 more</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>16</td>
+<td>Build bullion module data, Build fix rate table data, Bullion party ledger view data, Bullion purchase (save), Bullion purchase metal trades, Bullion sale return (save), Get rate fixing groups, Get unused sale trades … +8 more</td>
+</tr>
+<tr>
+<td>Customer Repair</td>
+<td>15</td>
+<td>Add in, Add out, Build weight diff data, Daily report, Daily report data, Daily report export, Daily report print, Index … +7 more</td>
+</tr>
+<tr>
+<td>Third Party Sample In/Out</td>
+<td>13</td>
+<td>Add in, Add out, Daily report, Daily report data, Daily report export, Daily report print, Index, Insert update … +5 more</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>12</td>
+<td>Direct loss recovery (popup), Direct loss recovery (save), Download refining lot outward transactions, Download refining lot transactions, Loss dept transaction data, Net loss, Refining, Refining book net loss (popup) … +4 more</td>
+</tr>
+<tr>
+<td>Vouchers (Inward / Approval / TP Sample)</td>
+<td>9</td>
+<td>Add approval metal in, Add approval metal out, Add inward voucher, Add inward voucher item, Add tp sample in, Add tp sample out, Generate voucher items from box with input, Get dispatch box packets (live lookup) … +1 more</td>
+</tr>
+<tr>
+<td>Mobile App (API)</td>
+<td>5</td>
+<td>Get all products, Get all purities, Get all wishlist, Get order details by order id, Respond design</td>
+</tr>
+<tr>
+<td>Calculation Slip</td>
+<td>4</td>
+<td>Add PO itemtem in calculation slip, Manage calculation slip, Print calculation slip, View calculation slip</td>
+</tr>
+<tr>
+<td>Assembly Dispatch</td>
+<td>3</td>
+<td>Confirm (popup), Index, Save dispatch upload</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>3</td>
+<td>Create job batch, Create job batch (save), View batch items</td>
+</tr>
+<tr>
+<td>App Orders</td>
+<td>1</td>
+<td>View</td>
+</tr>
+<tr>
+<td>Metal Voucher</td>
+<td>1</td>
+<td>Add metal purchase</td>
+</tr>
+</tbody></table></div>
+<p><strong>Other masters that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mst_accessory_item</code> (<a href="10-accessory-item.html">Accessory Item</a>)</td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_accessory_purity_mapping</code> (<a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a>)</td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_assembly_type</code> (<a href="12-assembly-type.html">Assembly Type</a>)</td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_design</code> (<a href="06-design.html">Design</a>)</td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_accessory_labour_voucher</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_accessory_transaction</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_accessory_transaction_items</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_alloying</code></td>
+<td><code>desired_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_issue_materials</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_receipt</code></td>
+<td><code>metal_return_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_receipt</code></td>
+<td><code>cms_return_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_receipt_cms</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_receipt_metal</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_labour_voucher</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_metal_trade</code></td>
+<td><code>product_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_metal_trade</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_rate_fixing</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_calculation_slip</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_casted_material_stock</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_metal_receipt_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_ornament_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_ornament_sales_return_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_repair_items</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_transaction_voucher</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_transaction_voucher</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_packet</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_packet</code></td>
+<td><code>accessory_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_internal_testing_transaction</code></td>
+<td><code>expected_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_labour_voucher</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_metal_in_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_metal_voucher</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_ornament_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_approval_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_voucher</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_voucher</code></td>
+<td><code>unfix_ratecut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_voucher</code></td>
+<td><code>final_ratecut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_sample_transaction</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_metal_receipt_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_ornament_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_ornament_sales_return_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_transaction_voucher</code></td>
+<td><code>rate_cut_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_testing</code></td>
+<td><code>inward_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_testing</code></td>
+<td><code>outward_purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_third_party_sample_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_transaction</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_voucher_item</code></td>
+<td><code>purity_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_voucher_item</code></td>
+<td><code>ratecut_purity_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>47 of these 47 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<ul>
+<li>There is no Delete; use Inactive.</li>
+<li>Changing the purity value changes fine weight in every screen that calculates it from now on. Old vouchers that saved their fine weight keep it.</li>
+<li>Changing a shortcode does not change existing design codes.</li>
+</ul>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_purity</code></strong></p>
+<ul>
+<li><code>purity_name</code>: <span class="src" title="app/Controllers/Accessory.php line 1344">Accessory.php:1344</span> <code>_exportAccessoryDailyReport</code>; <span class="src" title="app/Controllers/Accessory.php line 1479">Accessory.php:1479</span> <code>_mapAccessoryLabourVoucherToLedgerRow</code>; <span class="src" title="app/Controllers/Accessory.php line 2005">Accessory.php:2005</span> <code>accessory_in_preview</code>; <span class="src" title="app/Controllers/Accessory.php line 958">Accessory.php:958</span> <code>add_edit_accessory_labour_voucher</code>; <span class="src" title="app/Controllers/Accessory.php line 2424">Accessory.php:2424</span> <code>csm_transfer_modal</code>; <span class="src" title="app/Controllers/Accessory.php line 1714">Accessory.php:1714</span> <code>document</code>; <span class="src" title="app/Controllers/Accessory.php line 1611">Accessory.php:1611</span> <code>party_ledger_report_export</code>; <span class="src" title="app/Controllers/Api/V1/Docs.php line 288">Docs.php:288</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Order.php line 979">Order.php:979</span> <code>formatLines</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2554">AssemblyBatch.php:2554</span> <code>add_edit_labour_voucher</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 319">AssemblyBatch.php:319</span> <code>splitVendorLedger</code>; <span class="src" title="app/Controllers/Bullion.php line 465">Bullion.php:465</span> <code>getRateFixingGroups</code> … +376 more</li>
+<li><code>purity_type</code>: <span class="src" title="app/Controllers/Accessory.php line 982">Accessory.php:982</span> <code>accessory_labour_voucher_submit</code>; <span class="src" title="app/Controllers/Accessory.php line 958">Accessory.php:958</span> <code>add_edit_accessory_labour_voucher</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2554">AssemblyBatch.php:2554</span> <code>add_edit_labour_voucher</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2612">AssemblyBatch.php:2612</span> <code>labour_voucher_submit</code>; <span class="src" title="app/Controllers/Bullion.php line 2057">Bullion.php:2057</span> <code>metal_trade</code>; <span class="src" title="app/Controllers/Bullion.php line 2136">Bullion.php:2136</span> <code>metal_trade_submit</code>; <span class="src" title="app/Controllers/Bullion.php line 96">Bullion.php:96</span> <code>rate_fixing</code>; <span class="src" title="app/Controllers/Bullion.php line 155">Bullion.php:155</span> <code>rate_fixing_new_rate_submit</code>; <span class="src" title="app/Controllers/Bullion.php line 702">Bullion.php:702</span> <code>rate_fixing_submit</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1025">CustomerTransaction.php:1025</span> <code>add_edit_ornament_sale</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2434">CustomerTransaction.php:2434</span> <code>add_edit_ornament_sales_return</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4284">CustomerTransaction.php:4284</span> <code>metal_receipt</code> … +32 more</li>
+<li><code>metal_color_code</code>: <span class="src" title="app/Views/master/purity/add_edit_purity.php line 46">add_edit_purity.php:46</span> <code>(top)</code>; <span class="src" title="app/Views/master/purity/view_purity_modal.php line 21">view_purity_modal.php:21</span> <code>(top)</code></li>
+<li><code>hallmarking_code</code>: <span class="src" title="app/Controllers/Dispatch.php line 984">Dispatch.php:984</span> <code>export_dispatch_box_jobs</code>; <span class="src" title="app/Controllers/Process.php line 4606">Process.php:4606</span> <code>export_hallmark_delivery_challan</code>; <span class="src" title="app/Controllers/Process.php line 4699">Process.php:4699</span> <code>export_hallmark_upload_sheet</code>; <span class="src" title="app/Models/DispatchModel.php line 122">DispatchModel.php:122</span> <code>getDispatchBoxItemData</code>; <span class="src" title="app/Models/TransactionModel.php line 1058">TransactionModel.php:1058</span> <code>getHallmarkDeliveryChallanData</code>; <span class="src" title="app/Views/master/purity/add_edit_purity.php line 75">add_edit_purity.php:75</span> <code>(top)</code>; <span class="src" title="app/Views/master/purity/view_purity_modal.php line 23">view_purity_modal.php:23</span> <code>(top)</code></li>
+<li><code>is_mapped</code>: <span class="src" title="app/Controllers/Master.php line 5894">Master.php:5894</span> <code>accessory_item_modal</code>; <span class="src" title="app/Controllers/Master.php line 4291">Master.php:4291</span> <code>add_design</code>; <span class="src" title="app/Controllers/Master.php line 5752">Master.php:5752</span> <code>assembly_type_modal</code>; <span class="src" title="app/Views/master/assembly_type/assembly_party_wastage_mapping.php line 42">assembly_party_wastage_mapping.php:42</span> <code>(top)</code>; <span class="src" title="app/Views/master/purity/purity_mapping.php line 60">purity_mapping.php:60</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_calculation_purity_mapping</code></strong></p>
+<ul>
+<li><code>job_work_calculation_purity</code>: <span class="src" title="app/Controllers/JobWork.php line 2436">JobWork.php:2436</span> <code>buildJobWorkLedgerRows</code>; <span class="src" title="app/Controllers/JobWork.php line 1796">JobWork.php:1796</span> <code>check_purity_job_work_calculation_purity_ajax</code>; <span class="src" title="app/Controllers/JobWork.php line 1768">JobWork.php:1768</span> <code>get_party_job_work_calculation_purity_map_ajax</code>; <span class="src" title="app/Controllers/JobWork.php line 2608">JobWork.php:2608</span> <code>labourRateCutLedgerRow</code>; <span class="src" title="app/Controllers/JobWork.php line 635">JobWork.php:635</span> <code>metal_in_submit</code>; <span class="src" title="app/Controllers/JobWork.php line 1318">JobWork.php:1318</span> <code>metal_out_submit</code>; <span class="src" title="app/Controllers/JobWork.php line 1940">JobWork.php:1940</span> <code>ornament_issue_submit</code>; <span class="src" title="app/Controllers/JobWork.php line 1556">JobWork.php:1556</span> <code>ornament_return_submit</code>; <span class="src" title="app/Controllers/JobWork.php line 803">JobWork.php:803</span> <code>print_metal</code>; <span class="src" title="app/Controllers/JobWork.php line 445">JobWork.php:445</span> <code>view_voucher_items_modal</code></li>
+</ul>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="07-global-size-mapping.html"><span>Previous</span>3.07 Global Size Mapping</a>
+    <a class="next" href="09-purity-mapping.html"><span>Next</span>3.09 Purity Mapping</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#purity-list-page">Purity (list page)</a><a class="l3" href="#calculation-purity-mapping">Calculation Purity Mapping</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

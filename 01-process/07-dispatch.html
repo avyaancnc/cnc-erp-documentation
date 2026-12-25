@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.07 Dispatch — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html" class="active" aria-current="page">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="107-dispatch"><a class="anchor" href="#107-dispatch" aria-hidden="true">#</a>1.07 Dispatch</h1>
+<p>Dispatch packs finished pieces and stock for a party: jobs go into a dispatch packet, packets are validated, validated packets go into a dispatch box, and the box is validated. A voucher (Ornament Sale, Metal Out, Bullion Sale …) is then made against the box, and boxes that need it get shipment details.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Packets come from <a href="04-process.html">Packing</a>, the Production Locker (metal/CMS), the <a href="10-accessory.html">Accessory Locker</a> and the <a href="11-metal-inward-locker.html">Metal Inward Locker</a>. Validated boxes are used by vouchers in <a href="12-job-work.html">Job Work</a>, <a href="13-customer-transactions.html">Customer Transactions</a>, <a href="14-supplier-transactions.html">Supplier Transaction</a>, <a href="06-bullion.html">Bullion</a> and <a href="15-accessory-transaction.html">Accessory Transaction</a>.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Screen</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Packing (Process)</td>
+<td>Create a dispatch packet for a customer, collection and purity, and scan jobs into it. The customer&#39;s wastage for that collection must be set <span class="src" title="app/Controllers/Dispatch.php line 152">Dispatch.php:152</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Scan Dispatch Packet</td>
+<td>Scan jobs into packets; click a packet to see its scanned jobs <span class="src" title="app/Controllers/Dispatch.php line 1058">Dispatch.php:1058</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Validate Dispatch Packet</td>
+<td>Pre-validate, then Validate with the packing materials <span class="src" title="app/Controllers/Dispatch.php line 2944">Dispatch.php:2944</span> <span class="src" title="app/Controllers/Dispatch.php line 2793">Dispatch.php:2793</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Create Dispatch Box</td>
+<td>Scan validated packets into a box for one party and voucher type <span class="src" title="app/Controllers/Dispatch.php line 2591">Dispatch.php:2591</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Validate Dispatch Box</td>
+<td>Check the box against its packets&#39; weight; print the Packet Slip and Final Slip <span class="src" title="app/Controllers/Dispatch.php line 1540">Dispatch.php:1540</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Finish Good Locker (optional)</td>
+<td>Park a validated packet or box; Send Back returns it to where it was <span class="src" title="app/Controllers/FinishGoodLocker.php line 215">FinishGoodLocker.php:215</span></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Voucher</td>
+<td>The box is picked in the voucher form (for example Ornament Sale or Metal Out)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Shipment Dispatch Box</td>
+<td>Box weight, invoice and delivery details (by hand or by courier, with proof of identity) <span class="src" title="app/Controllers/Dispatch.php line 2256">Dispatch.php:2256</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>A packet needs the customer&#39;s wastage for that collection: “Wastage is not set for this customer and collection. Please set that first.” <span class="src" title="app/Controllers/Dispatch.php line 245">Dispatch.php:245</span>.</li>
+<li>A box takes only packets of the right party type for its voucher type: accessory vouchers → Accessory Vendor, bullion sale / purchase return → Bullion Vendor, supplier vouchers → Supplier, every other type → Customer (Job Work included) <span class="src" title="app/Controllers/Dispatch.php line 2565">Dispatch.php:2565</span>.</li>
+<li>Shipment Dispatch Box lists Job Work Metal Out / Ornament Issue boxes and Supplier Ornament Purchase Return / Metal Payment boxes, once their voucher is saved. Customer Metal Receipt Return boxes are left out on purpose <span class="src" title="app/Controllers/Dispatch.php line 1974">Dispatch.php:1974</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="scan-dispatch-packet"><a class="anchor" href="#scan-dispatch-packet" aria-hidden="true">#</a>Scan Dispatch Packet</h3>
+<p><strong>Menu:</strong> Dispatch → Scan Dispatch Packet  ·  <strong>Page:</strong> <code>/dispatch/scan_dispatch_packet</code></p>
+<p>Packets being filled. Click a packet card to see the jobs already scanned into it.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-scan-dispatch-packet.png"><img src="../images/dispatch/dispatch-scan-dispatch-packet.png" alt="Scan Dispatch Packet" loading="lazy"></a><figcaption>Scan Dispatch Packet</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-scan-dispatch-packet/dispatch-scan-dispatch-packet-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h3 id="validate-dispatch-packet"><a class="anchor" href="#validate-dispatch-packet" aria-hidden="true">#</a>Validate Dispatch Packet</h3>
+<p><strong>Menu:</strong> Dispatch → Validate Dispatch Packet  ·  <strong>Page:</strong> <code>/dispatch/validate_dispatch_packet_list</code></p>
+<p>Scanned and pre-validated packets waiting for validation. Manage Packets lists every packet.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-validate-dispatch-packet-list.png"><img src="../images/dispatch/dispatch-validate-dispatch-packet-list.png" alt="Validate Dispatch Packet" loading="lazy"></a><figcaption>Validate Dispatch Packet</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list/dispatch-validate-dispatch-packet-list-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list/dispatch-validate-dispatch-packet-list-2.png" alt="Manage Packets" title="Manage Packets" loading="lazy"></td>
+<td>Manage Packets</td>
+<td>Opens the list of all dispatch packets.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list/dispatch-validate-dispatch-packet-list-3.png" alt="Pre-validate" title="Pre-validate" loading="lazy"></td>
+<td>Pre-validate</td>
+<td>Opens the “Pre-validate” popup, shown below. Pre-validates a packet.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list/dispatch-validate-dispatch-packet-list-4.png" alt="Validate" title="Validate" loading="lazy"></td>
+<td>Validate</td>
+<td>Opens the “Validate” popup, shown below. Validates a packet (with packing materials) or a box (against its packets&#39; weight).</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-pre-validate"><a class="anchor" href="#popup-pre-validate" aria-hidden="true">#</a>Popup: Pre-validate</h4>
+<p>Pre-validates a packet.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-validate-dispatch-packet-list__m1.png"><img src="../images/dispatch/dispatch-validate-dispatch-packet-list__m1.png" alt="Validate Dispatch Packet — Pre-validate" loading="lazy"></a><figcaption>Validate Dispatch Packet — Pre-validate</figcaption></figure>
+<p><strong>Fields:</strong> Packet Name, Gross wt with Tags and Theli</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list-m1/dispatch-validate-dispatch-packet-list-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list-m1/dispatch-validate-dispatch-packet-list-m1-2.png" alt="Close" title="Close" loading="lazy"></td>
+<td>Close</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list-m1/dispatch-validate-dispatch-packet-list-m1-3.png" alt="Check Weight" title="Check Weight" loading="lazy"></td>
+<td>Check Weight</td>
+<td>Checks the weight entered against the expected weight.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-validate"><a class="anchor" href="#popup-validate" aria-hidden="true">#</a>Popup: Validate</h4>
+<p>Validates a packet (with packing materials) or a box (against its packets&#39; weight).</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-validate-dispatch-packet-list__m2.png"><img src="../images/dispatch/dispatch-validate-dispatch-packet-list__m2.png" alt="Validate Dispatch Packet — Validate" loading="lazy"></a><figcaption>Validate Dispatch Packet — Validate</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list-m2/dispatch-validate-dispatch-packet-list-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-packet-list-m2/dispatch-validate-dispatch-packet-list-m2-2.png" alt="Next" title="Next" loading="lazy"></td>
+<td>Next</td>
+<td>Goes to the next step of the popup.</td>
+</tr>
+</tbody></table></div>
+<h4 id="manage-packets"><a class="anchor" href="#manage-packets" aria-hidden="true">#</a>Manage Packets</h4>
+<p><strong>Page:</strong> <code>/dispatch/manage_dispatch_packets</code></p>
+<p>Every dispatch packet with its status.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-manage-dispatch-packets.png"><img src="../images/dispatch/dispatch-manage-dispatch-packets.png" alt="Manage Packets" loading="lazy"></a><figcaption>Manage Packets</figcaption></figure>
+<p><strong>Columns:</strong> Type, Packet Name, Customer, PO No, Purity, Count/Type, Expected Wt, Outward Wt, Status, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-manage-dispatch-packets/dispatch-manage-dispatch-packets-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h3 id="create-dispatch-box"><a class="anchor" href="#create-dispatch-box" aria-hidden="true">#</a>Create Dispatch Box</h3>
+<p><strong>Menu:</strong> Dispatch → Create Dispatch Box  ·  <strong>Page:</strong> <code>/dispatch/create_dispatch_box</code></p>
+<p>Validated packets ready to box. Manage Dispatch Box lists every box.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-create-dispatch-box.png"><img src="../images/dispatch/dispatch-create-dispatch-box.png" alt="Create Dispatch Box" loading="lazy"></a><figcaption>Create Dispatch Box</figcaption></figure>
+<p><strong>Fields:</strong> Scan Packet QR</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-create-dispatch-box/dispatch-create-dispatch-box-1.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Sends the item to the Finish Good Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-create-dispatch-box/dispatch-create-dispatch-box-2.png" alt="Manage Dispatch Box" title="Manage Dispatch Box" loading="lazy"></td>
+<td>Manage Dispatch Box</td>
+<td>Opens the list of all dispatch boxes.</td>
+</tr>
+</tbody></table></div>
+<h4 id="manage-dispatch-box"><a class="anchor" href="#manage-dispatch-box" aria-hidden="true">#</a>Manage Dispatch Box</h4>
+<p><strong>Page:</strong> <code>/dispatch/manage_dispatch_boxes</code></p>
+<p>Every dispatch box with its status.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-manage-dispatch-boxes.png"><img src="../images/dispatch/dispatch-manage-dispatch-boxes.png" alt="Manage Dispatch Box" loading="lazy"></a><figcaption>Manage Dispatch Box</figcaption></figure>
+<p><strong>Columns:</strong> Box Name, Party, Voucher Type, Packets, Date Created, Status</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-manage-dispatch-boxes/dispatch-manage-dispatch-boxes-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h3 id="validate-dispatch-box"><a class="anchor" href="#validate-dispatch-box" aria-hidden="true">#</a>Validate Dispatch Box</h3>
+<p><strong>Menu:</strong> Dispatch → Validate Dispatch Box  ·  <strong>Page:</strong> <code>/dispatch/validate_dispatch_box</code></p>
+<p>Boxes waiting for validation, with Packet Slip and Final Slip prints.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-validate-dispatch-box.png"><img src="../images/dispatch/dispatch-validate-dispatch-box.png" alt="Validate Dispatch Box" loading="lazy"></a><figcaption>Validate Dispatch Box</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box/dispatch-validate-dispatch-box-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box/dispatch-validate-dispatch-box-2.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Sends the item to the Finish Good Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box/dispatch-validate-dispatch-box-3.png" alt="Validate" title="Validate" loading="lazy"></td>
+<td>Validate</td>
+<td>Opens the “Validate” popup, shown below. Validates a packet (with packing materials) or a box (against its packets&#39; weight).</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box/dispatch-validate-dispatch-box-4.png" alt="Packet Slip" title="Packet Slip" loading="lazy"></td>
+<td>Packet Slip</td>
+<td>Prints each packet&#39;s products.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box/dispatch-validate-dispatch-box-5.png" alt="Final Slip" title="Final Slip" loading="lazy"></td>
+<td>Final Slip</td>
+<td>Prints one row per packet.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-validate-1"><a class="anchor" href="#popup-validate-1" aria-hidden="true">#</a>Popup: Validate</h4>
+<p>Validates a packet (with packing materials) or a box (against its packets&#39; weight).</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-validate-dispatch-box__m1.png"><img src="../images/dispatch/dispatch-validate-dispatch-box__m1.png" alt="Validate Dispatch Box — Validate" loading="lazy"></a><figcaption>Validate Dispatch Box — Validate</figcaption></figure>
+<p><strong>Fields:</strong> Empty Box Weight (gm), Other Packing Material (gm), Paper Weight (gm), Total Box Weight (gm)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box-m1/dispatch-validate-dispatch-box-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box-m1/dispatch-validate-dispatch-box-m1-2.png" alt="Print Packet &amp;amp; Final Slip" title="Print Packet &amp;amp; Final Slip" loading="lazy"></td>
+<td>Print Packet &amp; Final Slip</td>
+<td>Prints the page or slip.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box-m1/dispatch-validate-dispatch-box-m1-3.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-validate-dispatch-box-m1/dispatch-validate-dispatch-box-m1-4.png" alt="CONFIRM &amp;amp; VALIDATE" title="CONFIRM &amp;amp; VALIDATE" loading="lazy"></td>
+<td>CONFIRM &amp; VALIDATE</td>
+<td>Confirms and saves: CONFIRM &amp; VALIDATE.</td>
+</tr>
+</tbody></table></div>
+<h3 id="finish-good-locker"><a class="anchor" href="#finish-good-locker" aria-hidden="true">#</a>Finish Good Locker</h3>
+<p><strong>Menu:</strong> Dispatch → Finish Good Locker  ·  <strong>Page:</strong> <code>/finish_good_locker</code></p>
+<p>Validated packets and boxes parked in the Finish Good Locker.</p>
+<figure><a class="zoom" href="../images/dispatch/finish-good-locker.png"><img src="../images/dispatch/finish-good-locker.png" alt="Finish Good Locker" loading="lazy"></a><figcaption>Finish Good Locker</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/finish-good-locker/finish-good-locker-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/finish-good-locker/finish-good-locker-2.png" alt="Send Back" title="Send Back" loading="lazy"></td>
+<td>Send Back</td>
+<td>Returns the item from the Finish Good Locker to where it was.</td>
+</tr>
+</tbody></table></div>
+<h3 id="shipment-dispatch-box"><a class="anchor" href="#shipment-dispatch-box" aria-hidden="true">#</a>Shipment Dispatch Box</h3>
+<p><strong>Menu:</strong> Dispatch → Shipment Dispatch Box  ·  <strong>Page:</strong> <code>/dispatch/shipment_dispatch_box</code></p>
+<p>Boxes ready to ship or already shipped.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-shipment-dispatch-box.png"><img src="../images/dispatch/dispatch-shipment-dispatch-box.png" alt="Shipment Dispatch Box" loading="lazy"></a><figcaption>Shipment Dispatch Box</figcaption></figure>
+<p><strong>Columns:</strong> Customer, Box Name, Voucher Type, Date Created, Packets, Weight (G), Status, Final Courier Wt, Action</p>
+<p><strong>Columns:</strong> Customer, Box Name, Voucher Type, Date Created, Packets, Weight (G), Status, Final Courier Wt, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box/dispatch-shipment-dispatch-box-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box/dispatch-shipment-dispatch-box-2.png" alt="Manage Dispatch Box" title="Manage Dispatch Box" loading="lazy"></td>
+<td>Manage Dispatch Box</td>
+<td>Opens the list of all dispatch boxes.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Buttons on each row (they act on that row only)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box/dispatch-shipment-dispatch-box-3.png" alt="Add" title="Add" loading="lazy"></td>
+<td>Add</td>
+<td>Opens the “Add” popup, shown below. Enter the final courier weight of the box. Users allowed to print shipment labels get the label straight after saving {src:app/Controllers/Dispatch.php:1944}.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box/dispatch-shipment-dispatch-box-4.png" alt="Shipment Detail" title="Shipment Detail" loading="lazy"></td>
+<td>Shipment Detail</td>
+<td>Opens the “Shipment Detail” popup, shown below. Three steps: 1. Box Weight, 2. Invoice, 3. Shipment Details (By Hand or By Courier, with proof of identity).</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-add-on-each-row"><a class="anchor" href="#popup-add-on-each-row" aria-hidden="true">#</a>Popup: Add (on each row)</h4>
+<p>Enter the final courier weight of the box. Users allowed to print shipment labels get the label straight after saving <span class="src" title="app/Controllers/Dispatch.php line 1944">Dispatch.php:1944</span>.</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-shipment-dispatch-box__m1.png"><img src="../images/dispatch/dispatch-shipment-dispatch-box__m1.png" alt="Shipment Dispatch Box — Add (on each row)" loading="lazy"></a><figcaption>Shipment Dispatch Box — Add (on each row)</figcaption></figure>
+<p><strong>Fields:</strong> Final Courier Weight (g)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box-m1/dispatch-shipment-dispatch-box-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box-m1/dispatch-shipment-dispatch-box-m1-2.png" alt="Save Weight" title="Save Weight" loading="lazy"></td>
+<td>Save Weight</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-shipment-detail-on-each-row"><a class="anchor" href="#popup-shipment-detail-on-each-row" aria-hidden="true">#</a>Popup: Shipment Detail (on each row)</h4>
+<p>Three steps: 1. Box Weight, 2. Invoice, 3. Shipment Details (By Hand or By Courier, with proof of identity).</p>
+<figure><a class="zoom" href="../images/dispatch/dispatch-shipment-dispatch-box__m2.png"><img src="../images/dispatch/dispatch-shipment-dispatch-box__m2.png" alt="Shipment Dispatch Box — Shipment Detail (on each row)" loading="lazy"></a><figcaption>Shipment Dispatch Box — Shipment Detail (on each row)</figcaption></figure>
+<p><strong>Fields:</strong> Box Weight (g)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box-m2/dispatch-shipment-dispatch-box-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/dispatch-shipment-dispatch-box-m2/dispatch-shipment-dispatch-box-m2-2.png" alt="Save &amp;amp; Continue" title="Save &amp;amp; Continue" loading="lazy"></td>
+<td>Save &amp; Continue</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/23-stone-category.html">Stone Category</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a>, <a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a>, <a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>92 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invalid Job barcode.</td>
+<td>Checks one scanned job for Scan &amp; Remove Jobs -- must be in this packet. Nothing is saved; Validates one scanned job for the Create New Dispatch Packet modal</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 108">Dispatch.php:108</span>; <span class="src" title="app/Controllers/Dispatch.php line 529">Dispatch.php:529</span></td>
+</tr>
+<tr>
+<td>Purchase Order Detail does not exist for Scanned ID.</td>
+<td>Adds a scanned PO item to the dispatch packet; Validates one scanned job for the Create New Dispatch Packet modal</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 113">Dispatch.php:113</span>; <span class="src" title="app/Controllers/Dispatch.php line 725">Dispatch.php:725</span></td>
+</tr>
+<tr>
+<td>Job … is already in another Dispatch Packet.</td>
+<td>Validates one scanned job for the Create New Dispatch Packet modal</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 116">Dispatch.php:116</span></td>
+</tr>
+<tr>
+<td>Job … is not available for this packet (must be pending in Packing with the same Purchase Order / Collection / Purity).</td>
+<td>Validates one scanned job for the Create New Dispatch Packet modal</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 121">Dispatch.php:121</span></td>
+</tr>
+<tr>
+<td>Mandatory fields (Customer, Collection, Purity) are missing.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 173">Dispatch.php:173</span></td>
+</tr>
+<tr>
+<td>Label Unit Wt / Product Packet Unit Wt are not configured. Please set them in Settings &gt; Packing Settings.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 177">Dispatch.php:177</span></td>
+</tr>
+<tr>
+<td>Packing Wt Variation is not configured. Please set it in Settings &gt; Packing Settings.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 182">Dispatch.php:182</span></td>
+</tr>
+<tr>
+<td>Dispatch Packet Label Wt / Dispatch Packet Wt Variation are not configured. Please set them in Settings &gt; Packing Settings.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 188">Dispatch.php:188</span></td>
+</tr>
+<tr>
+<td>Gross wt with Tags/Theli and Item Count are mandatory.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 194">Dispatch.php:194</span></td>
+</tr>
+<tr>
+<td>Duplicate or invalid Job found in the scanned list.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 204">Dispatch.php:204</span></td>
+</tr>
+<tr>
+<td>Scanned jobs ( … ) do not match Item Count (… ).</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 207">Dispatch.php:207</span></td>
+</tr>
+<tr>
+<td>Wastage is not set for this customer and collection. Please set that first.</td>
+<td>Creates a dispatch packet with party wastage and packing material</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 246">Dispatch.php:246</span></td>
+</tr>
+<tr>
+<td>Failed to create Dispatch Packet.</td>
+<td>Creates a dispatch packet with party wastage and packing material; Creates a metal/CMS dispatch packet from Locker stock; Dispatch/save_ornament_purchase_dispatch_packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 284">Dispatch.php:284</span>; <span class="src" title="app/Controllers/Dispatch.php line 3214">Dispatch.php:3214</span> +1</td>
+</tr>
+<tr>
+<td>Database transaction failed.</td>
+<td>Adds a scanned PO item to the dispatch packet; Creates a dispatch packet with party wastage and packing material; Removes a PO item from the dispatch packet; Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 320">Dispatch.php:320</span>; <span class="src" title="app/Controllers/Dispatch.php line 678">Dispatch.php:678</span> +2</td>
+</tr>
+<tr>
+<td>Invalid Dispatch Packet.</td>
+<td>Adds a scanned PO item to the dispatch packet; Everything the Scan &amp; Add / Scan &amp; Remove Jobs modal and its save need; Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 481">Dispatch.php:481</span>; <span class="src" title="app/Controllers/Dispatch.php line 714">Dispatch.php:714</span> +1</td>
+</tr>
+<tr>
+<td>Label / Product Packet Unit Wt or Packing Wt Variation is not configured. Please set them in Settings &gt; Packing Settings.</td>
+<td>Everything the Scan &amp; Add / Scan &amp; Remove Jobs modal and its save need</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 498">Dispatch.php:498</span></td>
+</tr>
+<tr>
+<td>Job … is not in this packet.</td>
+<td>Checks one scanned job for Scan &amp; Remove Jobs -- must be in this packet. Nothing is saved; Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 545">Dispatch.php:545</span>; <span class="src" title="app/Controllers/Dispatch.php line 604">Dispatch.php:604</span></td>
+</tr>
+<tr>
+<td>Please enter Gross wt with Tags/Theli.</td>
+<td>Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 570">Dispatch.php:570</span></td>
+</tr>
+<tr>
+<td>Please scan at least one valid job (no duplicates).</td>
+<td>Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 582">Dispatch.php:582</span></td>
+</tr>
+<tr>
+<td>Qty to Add ( … ) cannot be below the existing Qty ( … ).</td>
+<td>Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 597">Dispatch.php:597</span></td>
+</tr>
+<tr>
+<td>A packet must keep at least one job.</td>
+<td>Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 609">Dispatch.php:609</span></td>
+</tr>
+<tr>
+<td>New Qty ( … ) does not match the scanned jobs -- expected … .</td>
+<td>Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 616">Dispatch.php:616</span></td>
+</tr>
+<tr>
+<td>Item status inconsistency for Job … .</td>
+<td>Scan &amp; Add / Scan &amp; Remove Jobs save. All scanned jobs go in (or</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 645">Dispatch.php:645</span></td>
+</tr>
+<tr>
+<td>Invalid Scanned ID or Packet ID.</td>
+<td>Adds a scanned PO item to the dispatch packet; Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 708">Dispatch.php:708</span>; <span class="src" title="app/Controllers/Dispatch.php line 823">Dispatch.php:823</span></td>
+</tr>
+<tr>
+<td>Packet is already validated and cannot be modified.</td>
+<td>Adds a scanned PO item to the dispatch packet; Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 718">Dispatch.php:718</span>; <span class="src" title="app/Controllers/Dispatch.php line 833">Dispatch.php:833</span></td>
+</tr>
+<tr>
+<td>Transaction Detail does not exist for Scanned ID.</td>
+<td>Adds a scanned PO item to the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 732">Dispatch.php:732</span></td>
+</tr>
+<tr>
+<td>Scanned PO Item is not compatible with selected Packet (Collection/Purity mismatch).</td>
+<td>Adds a scanned PO item to the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 736">Dispatch.php:736</span></td>
+</tr>
+<tr>
+<td>Gross weight is not matching. Target: … , Current + New Items: … , Material Weight: …</td>
+<td>Adds a scanned PO item to the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 761">Dispatch.php:761</span></td>
+</tr>
+<tr>
+<td>Purchase Order Detail does not exist.</td>
+<td>Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 840">Dispatch.php:840</span></td>
+</tr>
+<tr>
+<td>Transaction Detail does not exist.</td>
+<td>Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 847">Dispatch.php:847</span></td>
+</tr>
+<tr>
+<td>Item is not in this Packet.</td>
+<td>Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 851">Dispatch.php:851</span></td>
+</tr>
+<tr>
+<td>Item status inconsistency.</td>
+<td>Removes a PO item from the dispatch packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 856">Dispatch.php:856</span></td>
+</tr>
+<tr>
+<td>Invalid Box ID.</td>
+<td>Validates a dispatch box and saves its weight aggregates</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1547">Dispatch.php:1547</span>; <span class="src" title="app/Controllers/Dispatch.php line 1553">Dispatch.php:1553</span></td>
+</tr>
+<tr>
+<td>This box is already … .</td>
+<td>Validates a dispatch box and saves its weight aggregates</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1556">Dispatch.php:1556</span></td>
+</tr>
+<tr>
+<td>Weight mismatch! Calculated: … g, Entered: … g, Diff: … g (allowed ± … g).</td>
+<td>Validates a dispatch box and saves its weight aggregates</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1574">Dispatch.php:1574</span></td>
+</tr>
+<tr>
+<td>Failed to update box data in database.</td>
+<td>Validates a dispatch box and saves its weight aggregates</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1594">Dispatch.php:1594</span></td>
+</tr>
+<tr>
+<td>Box not found.</td>
+<td>Label data for the print icon on Shipment Dispatch Box (shown once Final Courier Wt is saved); Saves final courier weight of a box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1893">Dispatch.php:1893</span>; <span class="src" title="app/Controllers/Dispatch.php line 1927">Dispatch.php:1927</span></td>
+</tr>
+<tr>
+<td>Add Final Courier Weight first.</td>
+<td>Label data for the print icon on Shipment Dispatch Box (shown once Final Courier Wt is saved)</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1896">Dispatch.php:1896</span></td>
+</tr>
+<tr>
+<td>Final Courier Weight must be greater than 0.</td>
+<td>Saves final courier weight of a box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1921">Dispatch.php:1921</span></td>
+</tr>
+<tr>
+<td>No active Delivery Address for this party. Add one in Masters &gt; Manage Address first.</td>
+<td>Saves final courier weight of a box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1931">Dispatch.php:1931</span></td>
+</tr>
+<tr>
+<td>Please select a Delivery Address.</td>
+<td>Saves final courier weight of a box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1935">Dispatch.php:1935</span></td>
+</tr>
+<tr>
+<td>DB Update Failed</td>
+<td>Saves final courier weight of a box; Two delivery paths, chosen by the &quot;Delivery Type&quot; radio in</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 1948">Dispatch.php:1948</span>; <span class="src" title="app/Controllers/Dispatch.php line 2375">Dispatch.php:2375</span></td>
+</tr>
+<tr>
+<td>Invalid Box ID</td>
+<td>Step 1 of the Shipment Details modal -- Box Weight, saved on its own; Step 2 of the Shipment Details modal -- Invoice Number + Invoice PDF,; Two delivery paths, chosen by the &quot;Delivery Type&quot; radio in</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2175">Dispatch.php:2175</span>; <span class="src" title="app/Controllers/Dispatch.php line 2208">Dispatch.php:2208</span> +1</td>
+</tr>
+<tr>
+<td>Invoice PDF is required.</td>
+<td>Step 2 of the Shipment Details modal -- Invoice Number + Invoice PDF,</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2225">Dispatch.php:2225</span></td>
+</tr>
+<tr>
+<td>Delivery Type is required.</td>
+<td>Two delivery paths, chosen by the &quot;Delivery Type&quot; radio in</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2261">Dispatch.php:2261</span></td>
+</tr>
+<tr>
+<td>Proof of Identity is required.</td>
+<td>Two delivery paths, chosen by the &quot;Delivery Type&quot; radio in</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2280">Dispatch.php:2280</span>; <span class="src" title="app/Controllers/Dispatch.php line 2353">Dispatch.php:2353</span></td>
+</tr>
+<tr>
+<td>Box Weight must be more than 0. Go back to Step 1 and enter it.</td>
+<td>Two delivery paths, chosen by the &quot;Delivery Type&quot; radio in</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2292">Dispatch.php:2292</span></td>
+</tr>
+<tr>
+<td>Media not found</td>
+<td>Deletes a box media file from S3 and DB</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2462">Dispatch.php:2462</span></td>
+</tr>
+<tr>
+<td>DB Delete Failed</td>
+<td>Deletes a box media file from S3 and DB</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2478">Dispatch.php:2478</span></td>
+</tr>
+<tr>
+<td>Missing scan value.</td>
+<td>Finds a packet by scanned key/name for the dispatch box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2506">Dispatch.php:2506</span></td>
+</tr>
+<tr>
+<td>Packet not found or not ready for boxing.</td>
+<td>Finds a packet by scanned key/name for the dispatch box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2532">Dispatch.php:2532</span></td>
+</tr>
+<tr>
+<td>Item type … is not allowed for … .</td>
+<td>Finds a packet by scanned key/name for the dispatch box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2546">Dispatch.php:2546</span></td>
+</tr>
+<tr>
+<td>Packet … &#39;s party ( … ) is not a … . Not allowed for … .</td>
+<td>Finds a packet by scanned key/name for the dispatch box</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2574">Dispatch.php:2574</span></td>
+</tr>
+<tr>
+<td>Please select at least one packet.</td>
+<td>Creates a dispatch box from selected validated packets</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2600">Dispatch.php:2600</span></td>
+</tr>
+<tr>
+<td>Packet #… not found.</td>
+<td>Creates a dispatch box from selected validated packets</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2613">Dispatch.php:2613</span></td>
+</tr>
+<tr>
+<td>Packet … is not in &#39;validated&#39; status.</td>
+<td>Creates a dispatch box from selected validated packets</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2618">Dispatch.php:2618</span></td>
+</tr>
+<tr>
+<td>Packet … is already assigned to another box.</td>
+<td>Creates a dispatch box from selected validated packets</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2623">Dispatch.php:2623</span></td>
+</tr>
+<tr>
+<td>All packets must belong to the same customer (… ).</td>
+<td>Creates a dispatch box from selected validated packets</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2631">Dispatch.php:2631</span></td>
+</tr>
+<tr>
+<td>Please enter Actual Packet Weight.</td>
+<td>Saves packing materials and marks packet as validated</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2839">Dispatch.php:2839</span></td>
+</tr>
+<tr>
+<td>Gross wt with tags/theli Failed! DB Initial: … g, Calculated: … g. Diff: … g (allowed ± … g).</td>
+<td>Saves packing materials and marks packet as validated</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2850">Dispatch.php:2850</span></td>
+</tr>
+<tr>
+<td>Actual Packet Weight not matching! Expected: … g, Entered: … g. Diff: … g (allowed ± … g).</td>
+<td>Saves packing materials and marks packet as validated</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2858">Dispatch.php:2858</span></td>
+</tr>
+<tr>
+<td>Failed to save packaging details to database.</td>
+<td>Saves packing materials and marks packet as validated</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2898">Dispatch.php:2898</span></td>
+</tr>
+<tr>
+<td>Invalid Packet</td>
+<td>Marks a packet as pre-validated; Marks a packet as printed</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2953">Dispatch.php:2953</span>; <span class="src" title="app/Controllers/Dispatch.php line 3031">Dispatch.php:3031</span></td>
+</tr>
+<tr>
+<td>Weight Verified! Measured: … g matches Initial Target: … g.</td>
+<td>Marks a packet as pre-validated</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2981">Dispatch.php:2981</span></td>
+</tr>
+<tr>
+<td>Error! Weight Mismatch!</td>
+<td>Marks a packet as pre-validated</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 2991">Dispatch.php:2991</span></td>
+</tr>
+<tr>
+<td>Missing Private Key</td>
+<td>Marks a packet as printed</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3025">Dispatch.php:3025</span></td>
+</tr>
+<tr>
+<td>Failed to update status.</td>
+<td>Marks a packet as printed</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3040">Dispatch.php:3040</span></td>
+</tr>
+<tr>
+<td>Insufficient metal balance in Locker. Available: …</td>
+<td>Creates a metal/CMS dispatch packet from Locker stock</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3139">Dispatch.php:3139</span></td>
+</tr>
+<tr>
+<td>CMS stock record not found.</td>
+<td>Creates a metal/CMS dispatch packet from Locker stock</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3147">Dispatch.php:3147</span></td>
+</tr>
+<tr>
+<td>CMS Wastage mapping not found for this customer and material type.</td>
+<td>Creates a metal/CMS dispatch packet from Locker stock</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3160">Dispatch.php:3160</span></td>
+</tr>
+<tr>
+<td>CMS Weight mismatch. Dispatched weight must match exact balance (±0.1g). Balance: …</td>
+<td>Creates a metal/CMS dispatch packet from Locker stock</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3176">Dispatch.php:3176</span></td>
+</tr>
+<tr>
+<td>Item not found or already processed.</td>
+<td>Dispatch/save_ornament_purchase_dispatch_packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3278">Dispatch.php:3278</span></td>
+</tr>
+<tr>
+<td>Failed to save.</td>
+<td>Dispatch/save_ornament_purchase_dispatch_packet</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3329">Dispatch.php:3329</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>Uploads a shipment document file to cloud storage</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3350">Dispatch.php:3350</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>Uploads a shipment document file to cloud storage</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3358">Dispatch.php:3358</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>Uploads a shipment document file to cloud storage</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3367">Dispatch.php:3367</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>Uploads a shipment document file to cloud storage</td>
+<td><span class="src" title="app/Controllers/Dispatch.php line 3396">Dispatch.php:3396</span></td>
+</tr>
+<tr>
+<td>Access Denied</td>
+<td>One section&#39;s Party / Search filters (kind = packet | box) -- applied; Send Back -- the item gets its previous status again (back on Create</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 49">FinishGoodLocker.php:49</span>; <span class="src" title="app/Controllers/FinishGoodLocker.php line 225">FinishGoodLocker.php:225</span> +1</td>
+</tr>
+<tr>
+<td>Packet … not found.</td>
+<td>Dispatch/finish_good_locker_send_packet</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 115">FinishGoodLocker.php:115</span></td>
+</tr>
+<tr>
+<td>Packet … is already in the Finish Good Locker.</td>
+<td>Dispatch/finish_good_locker_send_packet</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 118">FinishGoodLocker.php:118</span></td>
+</tr>
+<tr>
+<td>Only a validated packet that is not in a box can be sent to the locker.</td>
+<td>Dispatch/finish_good_locker_send_packet</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 142">FinishGoodLocker.php:142</span></td>
+</tr>
+<tr>
+<td>Could not send the packet to the locker.</td>
+<td>Dispatch/finish_good_locker_send_packet</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 145">FinishGoodLocker.php:145</span></td>
+</tr>
+<tr>
+<td>Packet … sent to Finish Good Locker.</td>
+<td>Dispatch/finish_good_locker_send_packet</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 152">FinishGoodLocker.php:152</span></td>
+</tr>
+<tr>
+<td>No box found for &quot; … &quot;.</td>
+<td>Dispatch/finish_good_locker_send_box</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 170">FinishGoodLocker.php:170</span></td>
+</tr>
+<tr>
+<td>Box … is not validated (status: … ). Only a validated box can be sent to the locker.</td>
+<td>Dispatch/finish_good_locker_send_box</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 176">FinishGoodLocker.php:176</span></td>
+</tr>
+<tr>
+<td>Only a validated box that is not on a voucher can be sent to the locker.</td>
+<td>Dispatch/finish_good_locker_send_box</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 202">FinishGoodLocker.php:202</span></td>
+</tr>
+<tr>
+<td>Could not send the box to the locker.</td>
+<td>Dispatch/finish_good_locker_send_box</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 205">FinishGoodLocker.php:205</span></td>
+</tr>
+<tr>
+<td>Box sent to Finish Good Locker.</td>
+<td>Dispatch/finish_good_locker_send_box</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 208">FinishGoodLocker.php:208</span></td>
+</tr>
+<tr>
+<td>… not found.</td>
+<td>Send Back -- the item gets its previous status again (back on Create</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 236">FinishGoodLocker.php:236</span></td>
+</tr>
+<tr>
+<td>… is not in the Finish Good Locker.</td>
+<td>Send Back -- the item gets its previous status again (back on Create</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 239">FinishGoodLocker.php:239</span>; <span class="src" title="app/Controllers/FinishGoodLocker.php line 245">FinishGoodLocker.php:245</span></td>
+</tr>
+<tr>
+<td>This item is no longer in the locker.</td>
+<td>Send Back -- the item gets its previous status again (back on Create</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 252">FinishGoodLocker.php:252</span>; <span class="src" title="app/Controllers/FinishGoodLocker.php line 276">FinishGoodLocker.php:276</span></td>
+</tr>
+<tr>
+<td>Could not send the item back.</td>
+<td>Send Back -- the item gets its previous status again (back on Create</td>
+<td><span class="src" title="app/Controllers/FinishGoodLocker.php line 281">FinishGoodLocker.php:281</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="06-bullion.html"><span>Previous</span>1.06 Bullion Department</a>
+    <a class="next" href="08-store-management.html"><span>Next</span>1.08 Store Management</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#scan-dispatch-packet">Scan Dispatch Packet</a><a class="l3" href="#validate-dispatch-packet">Validate Dispatch Packet</a><a class="l3" href="#create-dispatch-box">Create Dispatch Box</a><a class="l3" href="#validate-dispatch-box">Validate Dispatch Box</a><a class="l3" href="#finish-good-locker">Finish Good Locker</a><a class="l3" href="#shipment-dispatch-box">Shipment Dispatch Box</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

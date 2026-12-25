@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.30 Store Items — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group" open><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html" class="active" aria-current="page">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="330-store-items"><a class="anchor" href="#330-store-items" aria-hidden="true">#</a>3.30 Store Items</h1>
+<p><strong>Menu:</strong> Store Master → Items  ·  <strong>Page:</strong> <code>/store/items</code>  ·  <strong>Permission:</strong> <code>store.item.view</code>  ·  <strong>Saved in:</strong> <code>mst_store_item</code>, <code>mst_store_uom</code></p>
+<p>Store goods (tools, polishing material, chemicals) with unit, stock type, minimum stock, reorder level and preferred vendor. Used by Store Management (Stock In, Issue, Locker).</p>
+<figure><a class="zoom" href="../images/store-master/store-items.png"><img src="../images/store-master/store-items.png" alt="Store Items — list page" loading="lazy"></a><figcaption>Store Items — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<p><strong>mst_store_item</strong> (<code>mst_store_item</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Item code</td>
+<td><code>item_code</code></td>
+<td>No</td>
+<td>Store Management (11), Store Mgmt (9), Store (3), Store Master (3)</td>
+<td></td>
+</tr>
+<tr>
+<td>Item Name</td>
+<td><code>item_name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Category</td>
+<td><code>category_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="32-store-department.html">Store Departments</a></td>
+<td>Pick one from the Store Departments master.</td>
+</tr>
+<tr>
+<td>Store Items (set automatically)</td>
+<td><code>uom_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Store Items record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>Stock Type</td>
+<td><code>stock_type</code></td>
+<td>Yes</td>
+<td>Store Management (12), Store Master (4), Store Mgmt (4), Store (3)</td>
+<td>stock or consumable. Consumption Report shows consumable items only.</td>
+</tr>
+<tr>
+<td>Minimum Stock</td>
+<td><code>min_stock_qty</code></td>
+<td>No</td>
+<td>Store (3), Store Management (3), Store Mgmt (2), Store Master (1)</td>
+<td>Alert level, in the item&#39;s unit.</td>
+</tr>
+<tr>
+<td>Reorder Level</td>
+<td><code>reorder_level</code></td>
+<td>No</td>
+<td>Store (3), Store Management (3), Store Mgmt (2), Store Master (1)</td>
+<td>Must be at least the minimum stock.</td>
+</tr>
+<tr>
+<td>Lead Time</td>
+<td><code>lead_time_days</code></td>
+<td>No</td>
+<td>Store (3), Store Master (1), Store Mgmt (1)</td>
+<td>Days a vendor usually takes to deliver the item, 0 to 365 (<span class="src" title="app/Models/StoreModel.php line 446">StoreModel.php:446</span>). Shown in the items list only (<span class="src" title="app/Views/store/item/manage_item.php line 118">manage_item.php:118</span>); no stock alert uses it.</td>
+</tr>
+<tr>
+<td>Preferred vendor</td>
+<td><code>preferred_vendor_id</code></td>
+<td>No</td>
+<td>Link to <a href="31-store-vendor.html">Store Vendors</a></td>
+<td>Pick one from the Store Vendors master.</td>
+</tr>
+<tr>
+<td>Choose file</td>
+<td><code>item_image</code></td>
+<td>No</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_store_uom</strong> (<code>mst_store_uom</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Uom code</td>
+<td><code>uom_code</code></td>
+<td>Yes</td>
+<td>Store Management (12), Store Mgmt (9), Store Master (4), Store (3)</td>
+<td></td>
+</tr>
+<tr>
+<td>Uom name</td>
+<td><code>uom_name</code></td>
+<td>Yes</td>
+<td>Store Master (4), Store (2), Store Management (2), Store Mgmt (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Decimal places</td>
+<td><code>decimal_places</code></td>
+<td>No</td>
+<td>Store Management (12), Store Mgmt (8), Store Master (4), Store (3)</td>
+<td>How many decimals a quantity in this unit may have; 0 means whole numbers only. Items checks Minimum Stock and Reorder Level against it (<span class="src" title="app/Models/StoreModel.php line 431">StoreModel.php:431</span>), Stock In and Issue check the quantity (<span class="src" title="app/Models/StoreStockModel.php line 294">StoreStockModel.php:294</span>), and store pages show quantities with this many decimals (<span class="src" title="app/Controllers/StoreStock.php line 79">StoreStock.php:79</span>). Units are set in the database; no screen edits them.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="items-list-page"><a class="anchor" href="#items-list-page" aria-hidden="true">#</a>Items (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/store-items/store-items-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>page</td>
+<td>Clears the filters or the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/store-items/store-items-2.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/store-master/store-items__row-actions.png"><img src="../images/store-master/store-items__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Item</td>
+<td>View (<code>/store/item_view/{id}</code>), Edit (<code>/store/item_form/{id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+<tr>
+<td>Deactivate</td>
+<td>Deactivate</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/store-master/store-items__add.png"><img src="../images/store-master/store-items__add.png" alt="Store Items — add form" loading="lazy"></a><figcaption>Store Items — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/store-items-add/store-items-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/store-items-add/store-items-add-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/store-items-add/store-items-add-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Create the Department (store category) and, if wanted, the preferred Store Vendor first.</p>
+<p><strong>Needed to create a record</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="32-store-department.html">Store Departments</a></td>
+<td><code>mst_store_item.category_id</code></td>
+<td>Store Master → Departments</td>
+</tr>
+<tr>
+<td><a href="31-store-vendor.html">Store Vendors</a></td>
+<td><code>mst_store_item.preferred_vendor_id</code></td>
+<td>Store Master → Vendors</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Store Management</td>
+<td>24</td>
+<td>Consumption report, Item info, Locker, Locker item, Locker items, Stock in, Stock in form, Stock in qr … +4 more</td>
+</tr>
+<tr>
+<td>Store Master</td>
+<td>20</td>
+<td>Categories, Category form, Category save, Category status, Category view, Item form, Item name check, Item save … +8 more</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_store_in</code></td>
+<td><code>store_item_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_store_issue</code></td>
+<td><code>store_item_id</code></td>
+<td>Yes</td>
+</tr>
+</tbody></table></div>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>There is no Delete; use Inactive. The database has foreign keys here, so a used item cannot be removed by mistake.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_store_item</code></strong></p>
+<ul>
+<li><code>item_code</code>: <span class="src" title="app/Controllers/Store.php line 143">Store.php:143</span> <code>item_save</code>; <span class="src" title="app/Controllers/StoreStock.php line 184">StoreStock.php:184</span> <code>stock_issue_scan</code>; <span class="src" title="app/Models/StoreModel.php line 325">StoreModel.php:325</span> <code>getItems</code>; <span class="src" title="app/Models/StoreModel.php line 488">StoreModel.php:488</span> <code>saveItem</code>; <span class="src" title="app/Models/StoreModel.php line 367">StoreModel.php:367</span> <code>similarItems</code>; <span class="src" title="app/Models/StoreModel.php line 392">StoreModel.php:392</span> <code>validateItem</code>; <span class="src" title="app/Models/StoreStockModel.php line 143">StoreStockModel.php:143</span> <code>entrySelect</code>; <span class="src" title="app/Models/StoreStockModel.php line 240">StoreStockModel.php:240</span> <code>getConsumption</code>; <span class="src" title="app/Models/StoreStockModel.php line 81">StoreStockModel.php:81</span> <code>getLockerItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 132">StoreStockModel.php:132</span> <code>getStockInItems</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 33">add_edit_item.php:33</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 336">add_edit_item.php:336</span> <code>vendorMatcher</code> … +11 more</li>
+<li><code>stock_type</code>: <span class="src" title="app/Controllers/StoreStock.php line 159">StoreStock.php:159</span> <code>stock_issue_form</code>; <span class="src" title="app/Controllers/StoreStock.php line 187">StoreStock.php:187</span> <code>stock_issue_scan</code>; <span class="src" title="app/Models/StoreModel.php line 330">StoreModel.php:330</span> <code>getItems</code>; <span class="src" title="app/Models/StoreModel.php line 318">StoreModel.php:318</span> <code>itemSelect</code>; <span class="src" title="app/Models/StoreModel.php line 406">StoreModel.php:406</span> <code>validateItem</code>; <span class="src" title="app/Models/StoreStockModel.php line 143">StoreStockModel.php:143</span> <code>entrySelect</code>; <span class="src" title="app/Models/StoreStockModel.php line 245">StoreStockModel.php:245</span> <code>getConsumption</code>; <span class="src" title="app/Models/StoreStockModel.php line 81">StoreStockModel.php:81</span> <code>getLockerItems</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 8">add_edit_item.php:8</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 318">add_edit_item.php:318</span> <code>vendorMatcher</code>; <span class="src" title="app/Views/store/item/manage_item.php line 85">manage_item.php:85</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/view_item_modal.php line 13">view_item_modal.php:13</span> <code>(top)</code> … +4 more</li>
+<li><code>min_stock_qty</code>: <span class="src" title="app/Models/StoreModel.php line 423">StoreModel.php:423</span> <code>validateItem</code>; <span class="src" title="app/Models/StoreStockModel.php line 81">StoreStockModel.php:81</span> <code>getLockerItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 58">StoreStockModel.php:58</span> <code>stockStatus</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 118">add_edit_item.php:118</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 403">add_edit_item.php:403</span> <code>vendorMatcher</code>; <span class="src" title="app/Views/store/item/manage_item.php line 86">manage_item.php:86</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/view_item_modal.php line 14">view_item_modal.php:14</span> <code>(top)</code>; <span class="src" title="app/Views/store_mgmt/_item_info.php line 39">_item_info.php:39</span> <code>(top)</code>; <span class="src" title="app/Views/store_mgmt/locker/_item_tiles.php line 35">_item_tiles.php:35</span> <code>(top)</code></li>
+<li><code>reorder_level</code>: <span class="src" title="app/Models/StoreModel.php line 423">StoreModel.php:423</span> <code>validateItem</code>; <span class="src" title="app/Models/StoreStockModel.php line 81">StoreStockModel.php:81</span> <code>getLockerItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 58">StoreStockModel.php:58</span> <code>stockStatus</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 126">add_edit_item.php:126</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 403">add_edit_item.php:403</span> <code>vendorMatcher</code>; <span class="src" title="app/Views/store/item/manage_item.php line 87">manage_item.php:87</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/view_item_modal.php line 15">view_item_modal.php:15</span> <code>(top)</code>; <span class="src" title="app/Views/store_mgmt/_item_info.php line 43">_item_info.php:43</span> <code>(top)</code>; <span class="src" title="app/Views/store_mgmt/locker/_item_tiles.php line 36">_item_tiles.php:36</span> <code>(top)</code></li>
+<li><code>lead_time_days</code>: <span class="src" title="app/Models/StoreModel.php line 446">StoreModel.php:446</span> <code>validateItem</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 134">add_edit_item.php:134</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 412">add_edit_item.php:412</span> <code>vendorMatcher</code>; <span class="src" title="app/Views/store/item/manage_item.php line 118">manage_item.php:118</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/view_item_modal.php line 6">view_item_modal.php:6</span> <code>(top)</code>; <span class="src" title="app/Views/store_mgmt/_item_info.php line 15">_item_info.php:15</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_store_uom</code></strong></p>
+<ul>
+<li><code>uom_code</code>: <span class="src" title="app/Controllers/StoreStock.php line 78">StoreStock.php:78</span> <code>item_info</code>; <span class="src" title="app/Controllers/StoreStock.php line 215">StoreStock.php:215</span> <code>locker</code>; <span class="src" title="app/Controllers/StoreStock.php line 178">StoreStock.php:178</span> <code>stock_issue_scan</code>; <span class="src" title="app/Controllers/StoreStock.php line 59">StoreStock.php:59</span> <code>store_page</code>; <span class="src" title="app/Helpers/store_helper.php line 83">store_helper.php:83</span> <code>store_qty_format</code>; <span class="src" title="app/Models/StoreModel.php line 309">StoreModel.php:309</span> <code>itemSelect</code>; <span class="src" title="app/Models/StoreModel.php line 416">StoreModel.php:416</span> <code>validateItem</code>; <span class="src" title="app/Models/StoreStockModel.php line 143">StoreStockModel.php:143</span> <code>entrySelect</code>; <span class="src" title="app/Models/StoreStockModel.php line 240">StoreStockModel.php:240</span> <code>getConsumption</code>; <span class="src" title="app/Models/StoreStockModel.php line 82">StoreStockModel.php:82</span> <code>getLockerItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 132">StoreStockModel.php:132</span> <code>getStockInItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 281">StoreStockModel.php:281</span> <code>saveEntry</code> … +12 more</li>
+<li><code>uom_name</code>: <span class="src" title="app/Models/StoreModel.php line 309">StoreModel.php:309</span> <code>itemSelect</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 73">add_edit_item.php:73</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/view_item_modal.php line 12">view_item_modal.php:12</span> <code>(top)</code>; <span class="src" title="app/Views/store_mgmt/_item_info.php line 26">_item_info.php:26</span> <code>(top)</code></li>
+<li><code>decimal_places</code>: <span class="src" title="app/Controllers/StoreStock.php line 79">StoreStock.php:79</span> <code>item_info</code>; <span class="src" title="app/Controllers/StoreStock.php line 219">StoreStock.php:219</span> <code>locker</code>; <span class="src" title="app/Controllers/StoreStock.php line 177">StoreStock.php:177</span> <code>stock_issue_scan</code>; <span class="src" title="app/Models/StoreModel.php line 309">StoreModel.php:309</span> <code>itemSelect</code>; <span class="src" title="app/Models/StoreModel.php line 431">StoreModel.php:431</span> <code>validateItem</code>; <span class="src" title="app/Models/StoreStockModel.php line 143">StoreStockModel.php:143</span> <code>entrySelect</code>; <span class="src" title="app/Models/StoreStockModel.php line 240">StoreStockModel.php:240</span> <code>getConsumption</code>; <span class="src" title="app/Models/StoreStockModel.php line 82">StoreStockModel.php:82</span> <code>getLockerItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 132">StoreStockModel.php:132</span> <code>getStockInItems</code>; <span class="src" title="app/Models/StoreStockModel.php line 281">StoreStockModel.php:281</span> <code>saveEntry</code>; <span class="src" title="app/Views/store/item/add_edit_item.php line 13">add_edit_item.php:13</span> <code>(top)</code>; <span class="src" title="app/Views/store/item/manage_item.php line 86">manage_item.php:86</span> <code>(top)</code> … +9 more</li>
+</ul>
+</details>
+
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: Lead Time is saved and shown in the items list, but no stock alert or reorder uses it. Is a use for it planned?</li>
+</ul>
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="29-reasons.html"><span>Previous</span>3.29 Reasons (hidden)</a>
+    <a class="next" href="31-store-vendor.html"><span>Next</span>3.31 Store Vendors</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#items-list-page">Items (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

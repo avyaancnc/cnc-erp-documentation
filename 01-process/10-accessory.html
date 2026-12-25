@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.10 Accessory — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html" class="active" aria-current="page">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="110-accessory"><a class="anchor" href="#110-accessory" aria-hidden="true">#</a>1.10 Accessory</h1>
+<p>The Accessory Locker holds accessory items, metal and casted material in the accessory department. In House Accessory Transaction is the same set of forms as Accessory Transaction, but for in-house accessory vendors.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Outside accessory vendors are handled in <a href="15-accessory-transaction.html">Accessory Transaction</a>. The vendor&#39;s wastage per item comes from Masters → Accessory Item → Map Wastage (Part 2, step D).</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<ul>
+<li><strong>Accessory Locker</strong>: Dispatch makes a dispatch packet from accessory, metal or CMS stock for a party <span class="src" title="app/Controllers/Accessory.php line 246">Accessory.php:246</span>; Transfer moves stock to another department <span class="src" title="app/Controllers/Accessory.php line 370">Accessory.php:370</span>.</li>
+<li><strong>In House Accessory Transaction</strong>: Accessory In, Accessory Out, Metal In, Metal Out, CMS Out and the daily report, for in-house vendors <span class="src" title="app/Controllers/Accessory.php line 116">Accessory.php:116</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="accessory-locker"><a class="anchor" href="#accessory-locker" aria-hidden="true">#</a>Accessory Locker</h3>
+<p><strong>Menu:</strong> Accessory → Accessory Locker  ·  <strong>Page:</strong> <code>/accessory/accessory_locker</code></p>
+<p>Accessory, metal and CMS stock in the accessory department.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-accessory-locker.png"><img src="../images/accessory/accessory-accessory-locker.png" alt="Accessory Locker" loading="lazy"></a><figcaption>Accessory Locker</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-locker/accessory-accessory-locker-1.png" alt="Dispatch" title="Dispatch" loading="lazy"></td>
+<td>Dispatch</td>
+<td>Opens the “Dispatch” popup, shown below. Makes a dispatch packet from this stock.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-locker/accessory-accessory-locker-2.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Opens the “Transfer” popup, shown below. Moves this stock to another department.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-dispatch"><a class="anchor" href="#popup-dispatch" aria-hidden="true">#</a>Popup: Dispatch</h4>
+<p>Makes a dispatch packet from this stock.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-accessory-locker__m1.png"><img src="../images/accessory/accessory-accessory-locker__m1.png" alt="Accessory Locker — Dispatch" loading="lazy"></a><figcaption>Accessory Locker — Dispatch</figcaption></figure>
+<p><strong>Fields:</strong> Item, Gross Wt, Packet Name / Remarks</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-locker-m1/accessory-accessory-locker-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-locker-m1/accessory-accessory-locker-m1-2.png" alt="Create Dispatch Packet" title="Create Dispatch Packet" loading="lazy"></td>
+<td>Create Dispatch Packet</td>
+<td>Confirms and saves: Create Dispatch Packet.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer"><a class="anchor" href="#popup-transfer" aria-hidden="true">#</a>Popup: Transfer</h4>
+<p>Moves this stock to another department.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-accessory-locker__m2.png"><img src="../images/accessory/accessory-accessory-locker__m2.png" alt="Accessory Locker — Transfer" loading="lazy"></a><figcaption>Accessory Locker — Transfer</figcaption></figure>
+<p><strong>Fields:</strong> Item, Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-locker-m2/accessory-accessory-locker-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-accessory-locker-m2/accessory-accessory-locker-m2-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="in-house-accessory-transaction"><a class="anchor" href="#in-house-accessory-transaction" aria-hidden="true">#</a>In House Accessory Transaction</h3>
+<p><strong>Menu:</strong> Accessory → In House Accessory Transaction  ·  <strong>Page:</strong> <code>/accessory/inhouse/manage_transaction</code></p>
+<p>Transactions with in-house accessory vendors. The buttons open each form.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-manage-transaction.png"><img src="../images/accessory/accessory-inhouse-manage-transaction.png" alt="In House Accessory Transaction" loading="lazy"></a><figcaption>In House Accessory Transaction</figcaption></figure>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-2.png" alt="Accessory In" title="Accessory In" loading="lazy"></td>
+<td>Accessory In</td>
+<td>Opens the Accessory In form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-3.png" alt="Accessory Out" title="Accessory Out" loading="lazy"></td>
+<td>Accessory Out</td>
+<td>Opens the Accessory Out / return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-4.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the daily report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-5.png" alt="Metal In" title="Metal In" loading="lazy"></td>
+<td>Metal In</td>
+<td>Opens the Metal In form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-6.png" alt="Metal Out" title="Metal Out" loading="lazy"></td>
+<td>Metal Out</td>
+<td>Opens the Metal Out form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-manage-transaction/accessory-inhouse-manage-transaction-7.png" alt="CMS Out" title="CMS Out" loading="lazy"></td>
+<td>CMS Out</td>
+<td>Opens the CMS Out form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="in-house-accessory-transaction--accessory-in"><a class="anchor" href="#in-house-accessory-transaction--accessory-in" aria-hidden="true">#</a>In House Accessory Transaction → Accessory In</h4>
+<p><strong>Page:</strong> <code>/accessory/inhouse/accessory_in</code></p>
+<p>The <strong>Accessory In</strong> form, opened by the Accessory In button on In House Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-accessory-in.png"><img src="../images/accessory/accessory-inhouse-accessory-in.png" alt="In House Accessory Transaction → Accessory In" loading="lazy"></a><figcaption>In House Accessory Transaction → Accessory In</figcaption></figure>
+<p><strong>Columns:</strong> Accessory Item *, Raw Material, Purity *, Gross Wt *, Stone Wt, Net Wt, Fine Wt, Fine Due, QTY, Item Rem</p>
+<p><strong>Fields:</strong> Reference No, Date, Raw Material, Purity, Gross Wt, Stone Wt, Net Wt, Fine Wt, Fine Due, QTY, Item Rem, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-accessory-in/accessory-inhouse-accessory-in-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-accessory-in/accessory-inhouse-accessory-in-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-accessory-in/accessory-inhouse-accessory-in-3.png" alt="Preview" title="Preview" loading="lazy"></td>
+<td>Preview</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="in-house-accessory-transaction--accessory-out"><a class="anchor" href="#in-house-accessory-transaction--accessory-out" aria-hidden="true">#</a>In House Accessory Transaction → Accessory Out</h4>
+<p><strong>Page:</strong> <code>/accessory/inhouse/accessory_out_return</code></p>
+<p>The <strong>Accessory Out</strong> form, opened by the Accessory Out button on In House Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-accessory-out-return.png"><img src="../images/accessory/accessory-inhouse-accessory-out-return.png" alt="In House Accessory Transaction → Accessory Out" loading="lazy"></a><figcaption>In House Accessory Transaction → Accessory Out</figcaption></figure>
+<p><strong>Columns:</strong> Accessory Item *, Purity *, Gross Wt *, Stone Wt, Net Wt, Fine Wt, Fine Due, QTY, Item Rem</p>
+<p><strong>Fields:</strong> Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-accessory-out-return/accessory-inhouse-accessory-out-return-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-accessory-out-return/accessory-inhouse-accessory-out-return-2.png" alt="Save Return" title="Save Return" loading="lazy"></td>
+<td>Save Return</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="in-house-accessory-transaction--daily-report"><a class="anchor" href="#in-house-accessory-transaction--daily-report" aria-hidden="true">#</a>In House Accessory Transaction → Daily Report</h4>
+<p><strong>Page:</strong> <code>/accessory/inhouse/reports/daily</code></p>
+<p>The daily report: the transactions of one day, or a date range.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-reports-daily.png"><img src="../images/accessory/accessory-inhouse-reports-daily.png" alt="In House Accessory Transaction → Daily Report" loading="lazy"></a><figcaption>In House Accessory Transaction → Daily Report</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Type</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-reports-daily/accessory-inhouse-reports-daily-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-reports-daily/accessory-inhouse-reports-daily-2.png" alt="Go" title="Go" loading="lazy"></td>
+<td>Go</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="in-house-accessory-transaction--metal-in"><a class="anchor" href="#in-house-accessory-transaction--metal-in" aria-hidden="true">#</a>In House Accessory Transaction → Metal In</h4>
+<p><strong>Page:</strong> <code>/accessory/inhouse/metal_in</code></p>
+<p>The <strong>Metal In</strong> form, opened by the Metal In button on In House Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-metal-in.png"><img src="../images/accessory/accessory-inhouse-metal-in.png" alt="In House Accessory Transaction → Metal In" loading="lazy"></a><figcaption>In House Accessory Transaction → Metal In</figcaption></figure>
+<p><strong>Fields:</strong> Reference No, Date, Gross Wt / Net Wt (gms), Fine Weight (gms), Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-metal-in/accessory-inhouse-metal-in-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-metal-in/accessory-inhouse-metal-in-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="in-house-accessory-transaction--metal-out"><a class="anchor" href="#in-house-accessory-transaction--metal-out" aria-hidden="true">#</a>In House Accessory Transaction → Metal Out</h4>
+<p><strong>Page:</strong> <code>/accessory/inhouse/metal_out</code></p>
+<p>The <strong>Metal Out</strong> form, opened by the Metal Out button on In House Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-metal-out.png"><img src="../images/accessory/accessory-inhouse-metal-out.png" alt="In House Accessory Transaction → Metal Out" loading="lazy"></a><figcaption>In House Accessory Transaction → Metal Out</figcaption></figure>
+<p><strong>Fields:</strong> Reference No, Date, Gross Wt / Net Wt (gms), Fine Weight (gms), Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-metal-out/accessory-inhouse-metal-out-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-metal-out/accessory-inhouse-metal-out-2.png" alt="Save Metal Out" title="Save Metal Out" loading="lazy"></td>
+<td>Save Metal Out</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="in-house-accessory-transaction--cms-out"><a class="anchor" href="#in-house-accessory-transaction--cms-out" aria-hidden="true">#</a>In House Accessory Transaction → CMS Out</h4>
+<p><strong>Page:</strong> <code>/accessory/inhouse/cms_out</code></p>
+<p>The <strong>CMS Out</strong> form, opened by the CMS Out button on In House Accessory Transaction.</p>
+<figure><a class="zoom" href="../images/accessory/accessory-inhouse-cms-out.png"><img src="../images/accessory/accessory-inhouse-cms-out.png" alt="In House Accessory Transaction → CMS Out" loading="lazy"></a><figcaption>In House Accessory Transaction → CMS Out</figcaption></figure>
+<p><strong>Fields:</strong> Reference No, Date, Weight to Issue (gms), Purity, Fine Weight (gms), Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-cms-out/accessory-inhouse-cms-out-1.png" alt="Batch" title="Batch" loading="lazy"></td>
+<td>Batch</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/accessory-inhouse-cms-out/accessory-inhouse-cms-out-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a>, <a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>, <a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>46 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invalid item.</td>
+<td>Creates a dispatch packet from accessory locker stock for a customer; Transfers accessory item stock to another department; Transfers accessory item stock to the main Locker</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 259">Accessory.php:259</span>; <span class="src" title="app/Controllers/Accessory.php line 384">Accessory.php:384</span> +1</td>
+</tr>
+<tr>
+<td>Customer is required.</td>
+<td>Creates a dispatch packet from accessory CMS stock; Creates a dispatch packet from accessory locker stock for a customer; Creates a dispatch packet from accessory metal stock</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 262">Accessory.php:262</span>; <span class="src" title="app/Controllers/Accessory.php line 562">Accessory.php:562</span> +1</td>
+</tr>
+<tr>
+<td>Please enter a valid Gross Weight.</td>
+<td>Creates a dispatch packet from accessory CMS stock; Creates a dispatch packet from accessory locker stock for a customer; Creates a dispatch packet from accessory metal stock; Transfers accessory CMS stock to another dep</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 265">Accessory.php:265</span>; <span class="src" title="app/Controllers/Accessory.php line 390">Accessory.php:390</span> +5</td>
+</tr>
+<tr>
+<td>Insufficient Accessory stock. Available: … g</td>
+<td>Creates a dispatch packet from accessory locker stock for a customer</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 279">Accessory.php:279</span></td>
+</tr>
+<tr>
+<td>Failed to create Dispatch Packet.</td>
+<td>Creates a dispatch packet from accessory CMS stock; Creates a dispatch packet from accessory locker stock for a customer; Creates a dispatch packet from accessory metal stock</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 326">Accessory.php:326</span>; <span class="src" title="app/Controllers/Accessory.php line 621">Accessory.php:621</span> +1</td>
+</tr>
+<tr>
+<td>To Department is required.</td>
+<td>Transfers accessory item stock to another department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 387">Accessory.php:387</span></td>
+</tr>
+<tr>
+<td>You can not transfer more than … wt.</td>
+<td>Transfers accessory CMS stock to another department; Transfers accessory item stock to another department; Transfers accessory item stock to the main Locker; Transfers accessory metal stock to another department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 405">Accessory.php:405</span>; <span class="src" title="app/Controllers/Accessory.php line 506">Accessory.php:506</span> +2</td>
+</tr>
+<tr>
+<td>Something Went Wrong, Please check it once</td>
+<td>Transfers accessory CMS stock to another department; Transfers accessory item stock to another department; Transfers accessory item stock to the main Locker; Transfers accessory metal stock to another department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 435">Accessory.php:435</span>; <span class="src" title="app/Controllers/Accessory.php line 521">Accessory.php:521</span> +2</td>
+</tr>
+<tr>
+<td>Invalid purity.</td>
+<td>Creates a dispatch packet from accessory metal stock; Transfers accessory metal stock to another department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 559">Accessory.php:559</span>; <span class="src" title="app/Controllers/Accessory.php line 668">Accessory.php:668</span></td>
+</tr>
+<tr>
+<td>Insufficient Metal stock. Available: … g</td>
+<td>Creates a dispatch packet from accessory metal stock</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 577">Accessory.php:577</span></td>
+</tr>
+<tr>
+<td>Invalid CMS stock.</td>
+<td>Creates a dispatch packet from accessory CMS stock; Transfers accessory CMS stock to another department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 759">Accessory.php:759</span>; <span class="src" title="app/Controllers/Accessory.php line 872">Accessory.php:872</span></td>
+</tr>
+<tr>
+<td>Insufficient CMS stock. Available: … g</td>
+<td>Creates a dispatch packet from accessory CMS stock</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 778">Accessory.php:778</span></td>
+</tr>
+<tr>
+<td>Please enter a valid vendor, weight, rate, GST mode, and TDS percentage.</td>
+<td>Saves an accessory labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 979">Accessory.php:979</span></td>
+</tr>
+<tr>
+<td>Please select a valid Rate Cut Purity.</td>
+<td>Saves an accessory labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 984">Accessory.php:984</span></td>
+</tr>
+<tr>
+<td>Labour voucher not found.</td>
+<td>Saves an accessory labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 1051">Accessory.php:1051</span></td>
+</tr>
+<tr>
+<td>Active Labour Voucher not found.</td>
+<td>Cancels an accessory labour voucher</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 1091">Accessory.php:1091</span></td>
+</tr>
+<tr>
+<td>Please select a valid vendor.</td>
+<td>Recompute the Accessory In rows/totals authoritatively on the server</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 1972">Accessory.php:1972</span></td>
+</tr>
+<tr>
+<td>Please add at least one item.</td>
+<td>Recompute the Accessory In rows/totals authoritatively on the server</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2027">Accessory.php:2027</span></td>
+</tr>
+<tr>
+<td>Invalid transaction.</td>
+<td>/accessory/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2150">Accessory.php:2150</span></td>
+</tr>
+<tr>
+<td>Dispatch transaction not found.</td>
+<td>/accessory/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2155">Accessory.php:2155</span></td>
+</tr>
+<tr>
+<td>Dispatch Details already uploaded for this transaction.</td>
+<td>/accessory/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2158">Accessory.php:2158</span></td>
+</tr>
+<tr>
+<td>Receiver Name and Mobile Number are required for By Hand.</td>
+<td>Parse + validate Dispatch (Delivery) Details from the current POST request</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2194">Accessory.php:2194</span></td>
+</tr>
+<tr>
+<td>Courier and Courier/Tracking Number are required for By Courier.</td>
+<td>Parse + validate Dispatch (Delivery) Details from the current POST request</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2203">Accessory.php:2203</span></td>
+</tr>
+<tr>
+<td>Please select a valid Delivery Type.</td>
+<td>Parse + validate Dispatch (Delivery) Details from the current POST request</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2209">Accessory.php:2209</span></td>
+</tr>
+<tr>
+<td>A document (image/PDF) is required.</td>
+<td>Parse + validate Dispatch (Delivery) Details from the current POST request</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2214">Accessory.php:2214</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>uploadAccessoryDeliveryProof</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2232">Accessory.php:2232</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>uploadAccessoryDeliveryProof</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2238">Accessory.php:2238</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>uploadAccessoryDeliveryProof</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2244">Accessory.php:2244</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>uploadAccessoryDeliveryProof</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2266">Accessory.php:2266</span></td>
+</tr>
+<tr>
+<td>This item is no longer available for transfer.</td>
+<td>Transfers CMS stock into accessory department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2444">Accessory.php:2444</span></td>
+</tr>
+<tr>
+<td>Transfer weight must be between 0 and … .</td>
+<td>Transfers CMS stock into accessory department</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2447">Accessory.php:2447</span></td>
+</tr>
+<tr>
+<td>Dispatch Box is required.</td>
+<td>Common save logic for accessory CMS OUT; Common save logic for accessory metal IN/OUT</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2502">Accessory.php:2502</span>; <span class="src" title="app/Controllers/Accessory.php line 2634">Accessory.php:2634</span></td>
+</tr>
+<tr>
+<td>Raw Material is required.</td>
+<td>Common save logic for accessory metal IN/OUT</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2506">Accessory.php:2506</span></td>
+</tr>
+<tr>
+<td>Weight must be greater than 0.</td>
+<td>Common save logic for accessory metal IN/OUT</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2525">Accessory.php:2525</span></td>
+</tr>
+<tr>
+<td>Purity is required.</td>
+<td>Common save logic for accessory metal IN/OUT</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2530">Accessory.php:2530</span></td>
+</tr>
+<tr>
+<td>Cannot issue more than the available Metal Stock ( … g) for this purity.</td>
+<td>Common save logic for accessory metal IN/OUT</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2557">Accessory.php:2557</span></td>
+</tr>
+<tr>
+<td>Cannot issue more than the available CMS Stock ( … g) for this material.</td>
+<td>Common save logic for accessory CMS OUT</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2669">Accessory.php:2669</span></td>
+</tr>
+<tr>
+<td>Please enter a valid Gross / Stone Weight for every item.</td>
+<td>Common save logic for accessory IN/OUT/return</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2739">Accessory.php:2739</span></td>
+</tr>
+<tr>
+<td>Cannot issue more than the available Accessory Locker stock ( … g) for this item/purity.</td>
+<td>Common save logic for accessory IN/OUT/return</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2784">Accessory.php:2784</span></td>
+</tr>
+<tr>
+<td>Selected Dispatch Box is no longer available.</td>
+<td>Common Internal Executor for Accessory Transactions</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 2951">Accessory.php:2951</span></td>
+</tr>
+<tr>
+<td>Transaction failed in core executor</td>
+<td>Common Internal Executor for Accessory Transactions</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 3002">Accessory.php:3002</span></td>
+</tr>
+<tr>
+<td>Required fields missing</td>
+<td>Sends an accessory transaction to a testing vendor</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 3053">Accessory.php:3053</span></td>
+</tr>
+<tr>
+<td>Invalid Transaction</td>
+<td>Sends an accessory transaction to a testing vendor</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 3060">Accessory.php:3060</span></td>
+</tr>
+<tr>
+<td>Transaction failed</td>
+<td>Sends an accessory transaction to a testing vendor</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 3080">Accessory.php:3080</span></td>
+</tr>
+<tr>
+<td>No balance to settle.</td>
+<td>Settles vendor balance and creates refining lot for the loss</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 3124">Accessory.php:3124</span></td>
+</tr>
+<tr>
+<td>Purity is required for Refining transfer.</td>
+<td>Settles vendor balance and creates refining lot for the loss</td>
+<td><span class="src" title="app/Controllers/Accessory.php line 3150">Accessory.php:3150</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="09-testing.html"><span>Previous</span>1.09 Testing</a>
+    <a class="next" href="11-metal-inward-locker.html"><span>Next</span>1.11 Metal Inward Locker</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#accessory-locker">Accessory Locker</a><a class="l3" href="#in-house-accessory-transaction">In House Accessory Transaction</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

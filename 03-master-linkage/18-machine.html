@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.18 Machine — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html" class="active" aria-current="page">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="318-machine"><a class="anchor" href="#318-machine" aria-hidden="true">#</a>3.18 Machine</h1>
+<p><strong>Menu:</strong> Masters → Machine  ·  <strong>Page:</strong> <code>/master/manage_machine</code>  ·  <strong>Permission:</strong> <code>masters.machine.view</code>  ·  <strong>Saved in:</strong> <code>mst_machine</code>, <code>mst_maintenance_task</code></p>
+<p>Production machines. Each machine belongs to a department and can have a maintenance schedule (every N days or daily) with checklist points; machines that are due appear on Process → Pending Maintenance.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-machine.png"><img src="../images/masters/master-manage-machine.png" alt="Machine — list page" loading="lazy"></a><figcaption>Machine — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<p><strong>mst_machine</strong> (<code>mst_machine</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Machine Name</td>
+<td><code>machine_name</code></td>
+<td>Yes</td>
+<td>Maintenance (26), Process (production) (15)</td>
+<td></td>
+</tr>
+<tr>
+<td>Department</td>
+<td><code>department_id</code></td>
+<td>No</td>
+<td>Link to <a href="33-dept-loss-config.html">Dept Loss Config</a></td>
+<td>Department whose screens list the machine.</td>
+</tr>
+<tr>
+<td>Remarks</td>
+<td><code>remarks</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Maintenance after</td>
+<td><code>maintenance_every_days</code></td>
+<td>No</td>
+<td>Maintenance (4)</td>
+<td>Maintenance is due every this many days.</td>
+</tr>
+<tr>
+<td>Maintenance due date</td>
+<td><code>maintenance_due_date</code></td>
+<td>No</td>
+<td>Maintenance (2)</td>
+<td>The day the machine next shows on Pending Maintenance. Set on save to “Maintenance after N days” working days from today, Sundays not counted (<span class="src" title="app/Controllers/Master.php line 4054">Master.php:4054</span>), and moved forward each time the maintenance is marked done (<span class="src" title="app/Models/MachineMaintenanceModel.php line 604">MachineMaintenanceModel.php:604</span>).</td>
+</tr>
+<tr>
+<td>Daily maintenance</td>
+<td><code>daily_maintenance</code></td>
+<td>No</td>
+<td>Maintenance (3)</td>
+<td>Ticked = daily maintenance.</td>
+</tr>
+<tr>
+<td>Daily maintenance start</td>
+<td><code>daily_maintenance_start</code></td>
+<td>No</td>
+<td>Maintenance (2)</td>
+<td>The day Daily maintenance was turned on; pending days are counted from it (<span class="src" title="app/Controllers/Master.php line 4086">Master.php:4086</span>). Cleared when Daily is turned off.</td>
+</tr>
+<tr>
+<td>Daily maintenance done on</td>
+<td><code>daily_maintenance_done_on</code></td>
+<td>No</td>
+<td>Maintenance (2)</td>
+<td>The last day the daily maintenance was marked done (<span class="src" title="app/Models/MachineMaintenanceModel.php line 599">MachineMaintenanceModel.php:599</span>). The machine is due again on the next working day.</td>
+</tr>
+<tr>
+<td>Maintenance Points</td>
+<td><code>maintenance_points</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Checklist points for the maintenance checklist PDF.</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_maintenance_task</strong> (<code>mst_maintenance_task</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Task name</td>
+<td><code>task_name</code></td>
+<td>Yes</td>
+<td>Maintenance (24)</td>
+<td></td>
+</tr>
+<tr>
+<td>Checklist</td>
+<td><code>checklist</code></td>
+<td>No</td>
+<td>Maintenance (20), Masters (3), Process (production) (1)</td>
+<td>Points of this maintenance task, one per line. The Start and Complete forms of a maintenance show them as tick boxes (<span class="src" title="app/Controllers/MachineMaintenance.php line 83">MachineMaintenance.php:83</span>). These pages belong to the Maintenance menu, which is commented out (<span class="src" title="app/Views/layouts/default.php line 323">default.php:323</span>).</td>
+</tr>
+<tr>
+<td>Default frequency days</td>
+<td><code>default_frequency_days</code></td>
+<td>Yes</td>
+<td>Maintenance (4)</td>
+<td>How often the task is due, in days (1 to 3650). Picking the task in a machine&#39;s Maintenance Plan fills the plan&#39;s “Every (days)” with it, which can still be changed (<span class="src" title="app/Views/machine_maintenance/plan.php line 125">plan.php:125</span>).</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Machine name must be unique (<span class="src" title="app/Controllers/Master.php line 4058">Master.php:4058</span>).</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="machine-list-page"><a class="anchor" href="#machine-list-page" aria-hidden="true">#</a>Machine (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-machine/master-manage-machine-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-machine__row-actions.png"><img src="../images/masters/master-manage-machine__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maintenance History</td>
+<td>history (<code>/machine_maintenance_history/{id}</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Machine</td>
+<td>View (<code>/master/view_machine_modal/{id}</code>), Edit (<code>/master/machine_modal?form_type=edit&amp;machine_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-machine__add.png"><img src="../images/masters/master-manage-machine__add.png" alt="Machine — add form" loading="lazy"></a><figcaption>Machine — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-machine-add/master-manage-machine-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-machine-add/master-manage-machine-add-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Departments come from a fixed list (Dept Loss Config).</p>
+<p><strong>Needed to create a record</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="33-dept-loss-config.html">Dept Loss Config</a></td>
+<td><code>mst_machine.department_id</code></td>
+<td>Settings → Dept Loss Config</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Maintenance</td>
+<td>35</td>
+<td>Cancel, Checklist pdf, Complete, Complete form, History, Index, Machine, Machine history … +15 more</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>10</td>
+<td>Batch blanking, Batch blanking machine jobs, Batch cutting, Batch cutting machine jobs, Blanking, Blanking machine jobs, Cutting, Cutting machine jobs … +2 more</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_machine_maintenance_done</code></td>
+<td><code>machine_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_machine_maintenance_log</code></td>
+<td><code>machine_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_machine_maintenance_plan</code></td>
+<td><code>machine_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_transaction</code></td>
+<td><code>machine_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>2 of these 4 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>There is no Delete; use Inactive.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_machine</code></strong></p>
+<ul>
+<li><code>machine_name</code>: <span class="src" title="app/Controllers/MachineMaintenance.php line 223">MachineMaintenance.php:223</span> <code>cancel</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 545">MachineMaintenance.php:545</span> <code>checklist_pdf</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 302">MachineMaintenance.php:302</span> <code>complete</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 598">MachineMaintenance.php:598</span> <code>planProblem</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 454">MachineMaintenance.php:454</span> <code>plan_remove</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 442">MachineMaintenance.php:442</span> <code>plan_save</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 109">MachineMaintenance.php:109</span> <code>start</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 165">MachineMaintenance.php:165</span> <code>startManual</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 206">MachineMaintenance.php:206</span> <code>time_save</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 101">MachineMaintenanceModel.php:101</span> <code>assignBlockReason</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 894">MachineMaintenanceModel.php:894</span> <code>getActiveMachines</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 84">MachineMaintenanceModel.php:84</span> <code>getAssignableMachines</code> … +36 more</li>
+<li><code>maintenance_every_days</code>: <span class="src" title="app/Controllers/MachineMaintenance.php line 527">MachineMaintenance.php:527</span> <code>checklist_pdf</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 18">MachineMaintenanceModel.php:18</span> <code>(top)</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 540">MachineMaintenanceModel.php:540</span> <code>getPendingMachines</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 408">MachineMaintenanceModel.php:408</span> <code>machineDue</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 587">MachineMaintenanceModel.php:587</span> <code>markMachineDone</code>; <span class="src" title="app/Views/machine_maintenance/pending_machines.php line 51">pending_machines.php:51</span> <code>(top)</code>; <span class="src" title="app/Views/master/machine/add_edit_machine.php line 89">add_edit_machine.php:89</span> <code>(top)</code>; <span class="src" title="app/Views/master/machine/view_machine_modal.php line 17">view_machine_modal.php:17</span> <code>(top)</code></li>
+<li><code>maintenance_due_date</code>: <span class="src" title="app/Models/MachineMaintenanceModel.php line 19">MachineMaintenanceModel.php:19</span> <code>(top)</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 540">MachineMaintenanceModel.php:540</span> <code>getPendingMachines</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 408">MachineMaintenanceModel.php:408</span> <code>machineDue</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 589">MachineMaintenanceModel.php:589</span> <code>markMachineDone</code></li>
+<li><code>daily_maintenance</code>: <span class="src" title="app/Controllers/MachineMaintenance.php line 524">MachineMaintenance.php:524</span> <code>checklist_pdf</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 21">MachineMaintenanceModel.php:21</span> <code>(top)</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 541">MachineMaintenanceModel.php:541</span> <code>getPendingMachines</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 463">MachineMaintenanceModel.php:463</span> <code>machineDaily</code>; <span class="src" title="app/Views/master/machine/add_edit_machine.php line 66">add_edit_machine.php:66</span> <code>(top)</code></li>
+<li><code>daily_maintenance_start</code>: <span class="src" title="app/Models/MachineMaintenanceModel.php line 489">MachineMaintenanceModel.php:489</span> <code>dailySince</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 541">MachineMaintenanceModel.php:541</span> <code>getPendingMachines</code></li>
+<li><code>daily_maintenance_done_on</code>: <span class="src" title="app/Models/MachineMaintenanceModel.php line 490">MachineMaintenanceModel.php:490</span> <code>dailySince</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 541">MachineMaintenanceModel.php:541</span> <code>getPendingMachines</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 469">MachineMaintenanceModel.php:469</span> <code>machineDaily</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 583">MachineMaintenanceModel.php:583</span> <code>markMachineDone</code></li>
+<li><code>maintenance_points</code>: <span class="src" title="app/Models/MachineMaintenanceModel.php line 23">MachineMaintenanceModel.php:23</span> <code>(top)</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 451">MachineMaintenanceModel.php:451</span> <code>machinePoints</code>; <span class="src" title="app/Views/master/machine/add_edit_machine.php line 113">add_edit_machine.php:113</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_maintenance_task</code></strong></p>
+<ul>
+<li><code>task_name</code>: <span class="src" title="app/Controllers/MachineMaintenance.php line 300">MachineMaintenance.php:300</span> <code>complete</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 595">MachineMaintenance.php:595</span> <code>planProblem</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 454">MachineMaintenance.php:454</span> <code>plan_remove</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 442">MachineMaintenance.php:442</span> <code>plan_save</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 109">MachineMaintenance.php:109</span> <code>start</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 165">MachineMaintenance.php:165</span> <code>startManual</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 373">MachineMaintenance.php:373</span> <code>task_save</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 257">MachineMaintenanceModel.php:257</span> <code>getDuePlans</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 209">MachineMaintenanceModel.php:209</span> <code>getPlan</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 195">MachineMaintenanceModel.php:195</span> <code>getPlans</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 147">MachineMaintenanceModel.php:147</span> <code>getTasks</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 160">MachineMaintenanceModel.php:160</span> <code>isTaskNameTaken</code> … +11 more</li>
+<li><code>checklist</code>: <span class="src" title="app/Controllers/MachineMaintenance.php line 15">MachineMaintenance.php:15</span> <code>(top)</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 553">MachineMaintenance.php:553</span> <code>checklist_pdf</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 254">MachineMaintenance.php:254</span> <code>complete</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 240">MachineMaintenance.php:240</span> <code>complete_form</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 83">MachineMaintenance.php:83</span> <code>start_form</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 386">MachineMaintenance.php:386</span> <code>task_save</code>; <span class="src" title="app/Controllers/MachineMaintenance.php line 315">MachineMaintenance.php:315</span> <code>view_log</code>; <span class="src" title="app/Controllers/Master.php line 4435">Master.php:4435</span> <code>design_approval</code>; <span class="src" title="app/Controllers/Master.php line 4591">Master.php:4591</span> <code>design_submit</code>; <span class="src" title="app/Controllers/Master.php line 4379">Master.php:4379</span> <code>view_design_modal</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 24">MachineMaintenanceModel.php:24</span> <code>(top)</code>; <span class="src" title="app/Models/MachineMaintenanceModel.php line 183">MachineMaintenanceModel.php:183</span> <code>checklistItems</code> … +10 more</li>
+<li><code>default_frequency_days</code>: <span class="src" title="app/Controllers/MachineMaintenance.php line 381">MachineMaintenance.php:381</span> <code>task_save</code>; <span class="src" title="app/Views/machine_maintenance/plan.php line 84">plan.php:84</span> <code>(top)</code>; <span class="src" title="app/Views/machine_maintenance/task_form.php line 13">task_form.php:13</span> <code>(top)</code>; <span class="src" title="app/Views/machine_maintenance/tasks.php line 44">tasks.php:44</span> <code>(top)</code></li>
+</ul>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="17-width.html"><span>Previous</span>3.17 Width</a>
+    <a class="next" href="19-raw-material.html"><span>Next</span>3.19 Raw Material</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#machine-list-page">Machine (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

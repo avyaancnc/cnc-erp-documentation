@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. SOP: setting up a new party — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="01-process/00-overview.html">Overview &amp; main flow</a><a href="01-process/01-dashboard.html">Dashboard</a><a href="01-process/02-purchase-order.html">Purchase Order</a><a href="01-process/03-app-manage.html">App Manage</a><a href="01-process/04-process.html">Process (production)</a><a href="01-process/05-loss.html">Loss</a><a href="01-process/06-bullion.html">Bullion Department</a><a href="01-process/07-dispatch.html">Dispatch</a><a href="01-process/08-store-management.html">Store Management</a><a href="01-process/09-testing.html">Testing</a><a href="01-process/10-accessory.html">Accessory</a><a href="01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="01-process/12-job-work.html">Job Work</a><a href="01-process/13-customer-transactions.html">Customer Transactions</a><a href="01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="01-process/16-samples.html">Samples / Approval</a><a href="01-process/17-customer-repair.html">Customer Repair</a><a href="01-process/18-banking.html">Banking Module</a><a href="01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="02-sop-new-party.html" class="active" aria-current="page">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="03-master-linkage/01-party.html">Party</a><a href="03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="03-master-linkage/03-banking.html">Banking Master</a><a href="03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="03-master-linkage/06-design.html">Design</a><a href="03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="03-master-linkage/08-purity.html">Purity</a><a href="03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="03-master-linkage/13-size.html">Size</a><a href="03-master-linkage/14-wastage.html">Wastage</a><a href="03-master-linkage/15-item.html">Item</a><a href="03-master-linkage/16-collection.html">Collection</a><a href="03-master-linkage/17-width.html">Width</a><a href="03-master-linkage/18-machine.html">Machine</a><a href="03-master-linkage/19-raw-material.html">Raw Material</a><a href="03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="03-master-linkage/21-stone-color.html">Stone Color</a><a href="03-master-linkage/22-stone-type.html">Stone Type</a><a href="03-master-linkage/23-stone-category.html">Stone Category</a><a href="03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="03-master-linkage/30-store-item.html">Store Items</a><a href="03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="03-master-linkage/38-financial-year.html">Financial Year</a><a href="03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="03-master-linkage/41-users.html">Users</a><a href="03-master-linkage/42-roles.html">Roles</a><a href="03-master-linkage/43-terminals.html">Terminals</a><a href="03-master-linkage/44-app-users.html">App Users</a><a href="03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="index.html">Home</a></div>
+  <article class="doc">
+<h1 id="2-sop-setting-up-a-new-party"><a class="anchor" href="#2-sop-setting-up-a-new-party" aria-hidden="true">#</a>2. SOP: setting up a new party</h1>
+<p>This is the step-by-step procedure to follow whenever a new customer, supplier, vendor or courier starts working with us. Follow the parts in order: each part needs the one before it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What you do</th>
+<th>Who it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#21-pick-the-right-party-type">2.1</a></td>
+<td>Pick the right party type</td>
+<td>Every new party</td>
+</tr>
+<tr>
+<td><a href="#22-check-the-masters-the-wizard-needs">2.2</a></td>
+<td>Check that the masters the wizard needs exist</td>
+<td>Customers and Suppliers</td>
+</tr>
+<tr>
+<td><a href="#23-run-the-party-setup-wizard">2.3</a></td>
+<td>Run the 6-step Party setup wizard</td>
+<td>Every new party (Customers and Suppliers do all 6 steps)</td>
+</tr>
+<tr>
+<td><a href="#24-mappings-to-do-after-the-wizard">2.4</a></td>
+<td>Do the mappings that live outside the wizard</td>
+<td>Depends on the party type</td>
+</tr>
+<tr>
+<td><a href="#25-checklist-by-party-type">2.5</a></td>
+<td>Tick the checklist for the party type</td>
+<td>Every new party</td>
+</tr>
+<tr>
+<td><a href="#26-if-something-goes-wrong">2.6</a></td>
+<td>Fix errors that come from a missed step</td>
+<td>When a screen shows an error</td>
+</tr>
+<tr>
+<td><a href="#27-changing-a-party-later">2.7</a></td>
+<td>Change a party safely later</td>
+<td>Existing parties</td>
+</tr>
+</tbody></table></div>
+<blockquote class="note">
+<p><strong>The one rule to remember:</strong> a new party is saved as <strong>Inactive</strong> with status <strong>Pending</strong>. It does not appear in any voucher dropdown until every step its type needs is saved. Then it becomes <strong>Active</strong> by itself (<span class="src" title="app/Models/MasterModel.php line 3753">MasterModel.php:3753</span>).</p>
+</blockquote>
+<h2 id="21-pick-the-right-party-type"><a class="anchor" href="#21-pick-the-right-party-type" aria-hidden="true">#</a>2.1 Pick the right party type</h2>
+<p>The Party form offers 9 types (<span class="src" title="app/Views/master/party/add_edit_party.php line 16–24">add_edit_party.php:16-24</span>). The type decides two things: how many setup steps the party needs, and which screens list it. A party in the wrong type will not show up where you expect it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>The party…</th>
+<th>Create it as</th>
+<th>Setup steps needed</th>
+<th>Then it appears in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Buys ornaments from us, sends Purchase Orders, or uses our mobile app</td>
+<td><strong>Customer</strong></td>
+<td>All 6</td>
+<td>Customer Transactions (Ornament Sale, Sales Return, Metal Receipt, Metal Receipt Return, Party Ledger), Upload Purchase Order, Rate Fixing, Dispatch, Manage App Users, mobile app orders</td>
+</tr>
+<tr>
+<td>Gives us metal for <strong>job work</strong></td>
+<td><strong>Customer</strong>, with <strong>Allowed Job Work Wastage? = Yes</strong></td>
+<td>All 6</td>
+<td>Job Work (Metal In, Metal Out, Ornament Issue, Ornament Return), plus everything a Customer gets</td>
+</tr>
+<tr>
+<td>Sells ornaments or metal to us</td>
+<td><strong>Supplier</strong></td>
+<td>All 6</td>
+<td>Supplier Transaction (Ornament Sale, Ornament Return, Metal Receipt, Metal Receipt Return, Party Ledger), Rate Fixing, Dispatch, Banking statement matching</td>
+</tr>
+<tr>
+<td>Sells or buys bullion</td>
+<td><strong>Bullion Vendor</strong></td>
+<td>2 (Add Party, Delivery Address)</td>
+<td>Bullion Transaction (Purchase, Sale, Purchase Return, Sale Return, Metal Trade), Bullion party ledger, Metal Inward Locker, Dispatch</td>
+</tr>
+<tr>
+<td>Tests metal purity for us</td>
+<td><strong>Testing Vendor</strong></td>
+<td>2</td>
+<td>The “Send for Testing” popups in Process, Metal Voucher and Accessory</td>
+</tr>
+<tr>
+<td>Does hallmarking</td>
+<td><strong>Hallmark Vendor</strong></td>
+<td>2</td>
+<td>Process → Tagging, Hallmarking and Packing</td>
+</tr>
+<tr>
+<td>Supplies or makes accessories (findings, parts)</td>
+<td><strong>Accessory Vendor</strong> (tick <strong>Is In-house Vendor?</strong> for our own unit)</td>
+<td>2</td>
+<td>Accessory Transaction and Accessory Locker (outside vendors), In House Accessory Transaction (in-house), Dispatch</td>
+</tr>
+<tr>
+<td>Does assembly work</td>
+<td><strong>Assembly Vendor</strong> (tick <strong>Is In-house Vendor?</strong> for our own unit)</td>
+<td>2</td>
+<td>Assembly Batch (Issue, Receive), assembly labour voucher (outside vendors only)</td>
+</tr>
+<tr>
+<td>Delivers parcels</td>
+<td><strong>Courier</strong></td>
+<td>2</td>
+<td>The courier dropdown in Dispatch, Job Work, Customer and Supplier Transactions, Bullion, Accessory, Assembly, Samples, Approval Metal and Customer Repair</td>
+</tr>
+</tbody></table></div>
+<p>Sources: steps per type <span class="src" title="app/Models/MasterModel.php line 3725–3743">MasterModel.php:3725-3743</span>; Customer screens <span class="src" title="app/Controllers/CustomerTransaction.php line 990">CustomerTransaction.php:990</span>, <span class="src" title="app/Controllers/Purchase_order.php line 34">Purchase_order.php:34</span>, <span class="src" title="app/Controllers/Setting.php line 679">Setting.php:679</span>; Job Work <span class="src" title="app/Controllers/JobWork.php line 562">JobWork.php:562</span>, <span class="src" title="app/Controllers/JobWork.php line 591">JobWork.php:591</span>; Supplier <span class="src" title="app/Controllers/SupplierTransaction.php line 760">SupplierTransaction.php:760</span>; Rate Fixing <span class="src" title="app/Controllers/Bullion.php line 99">Bullion.php:99</span>; Bullion Vendor <span class="src" title="app/Controllers/Bullion.php line 995">Bullion.php:995</span>; Testing Vendor <span class="src" title="app/Controllers/Process.php line 641">Process.php:641</span>, <span class="src" title="app/Controllers/Metal_voucher.php line 168">Metal_voucher.php:168</span>, <span class="src" title="app/Controllers/Accessory.php line 3037">Accessory.php:3037</span>; Hallmark Vendor <span class="src" title="app/Controllers/Process.php line 4518">Process.php:4518</span>; Accessory Vendor <span class="src" title="app/Controllers/Accessory.php line 240">Accessory.php:240</span>, <span class="src" title="app/Controllers/Accessory.php line 2059">Accessory.php:2059</span>; Assembly Vendor <span class="src" title="app/Controllers/AssemblyBatch.php line 602">AssemblyBatch.php:602</span>, <span class="src" title="app/Controllers/AssemblyBatch.php line 2553">AssemblyBatch.php:2553</span>; Courier <span class="src" title="app/Models/MasterModel.php line 3244">MasterModel.php:3244</span>.</p>
+<blockquote class="note">
+<p><strong>Job work clients are Customers.</strong> Every Job Work voucher lists only main Customers whose <strong>Allowed Job Work Wastage?</strong> is Yes (<span class="src" title="app/Controllers/JobWork.php line 562">JobWork.php:562</span>, <span class="src" title="app/Controllers/JobWork.php line 591">JobWork.php:591</span>). A party saved with the type <strong>Job Work</strong> does not appear in Job Work vouchers. The only screen that lists the Job Work type is the party filter of Metal Inward Locker (<span class="src" title="app/Controllers/JobWork.php line 512">JobWork.php:512</span>).</p>
+</blockquote>
+<p><strong>Branches.</strong> If the party is a branch of a party that already exists, create it with the same type and pick the main party in <strong>Parent Party</strong>. Customer Transactions and Job Work list only main parties; the branch is chosen in the voucher&#39;s Branch field (<span class="src" title="app/Controllers/CustomerTransaction.php line 990">CustomerTransaction.php:990</span>, <span class="src" title="app/Models/MasterModel.php line 1713">MasterModel.php:1713</span>). A branch Customer still goes through all 6 steps, because the steps depend only on the type.</p>
+<h2 id="22-check-the-masters-the-wizard-needs"><a class="anchor" href="#22-check-the-masters-the-wizard-needs" aria-hidden="true">#</a>2.2 Check the masters the wizard needs</h2>
+<p>Customers and Suppliers pick values from these masters during the wizard. Check them <strong>before</strong> you start. If one is missing, its dropdown in the wizard is empty and you cannot finish the step.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed in</th>
+<th>What to check</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="03-master-linkage/16-collection.html">Collection</a></td>
+<td>Step 4 Map Collection, Step 5 Set Wastage</td>
+<td>The collections the party deals in exist, are Active, and have the <strong>same party type</strong> as the party (a Customer sees only Customer collections, a Supplier only Supplier collections) (<span class="src" title="app/Controllers/Master.php line 3715">Master.php:3715</span>)</td>
+<td>Masters → Collection</td>
+</tr>
+<tr>
+<td><a href="03-master-linkage/14-wastage.html">Wastage</a></td>
+<td>Step 5 Set Wastage</td>
+<td>The wastage % you agreed with the party exists and is Active. If not, create a new one; do not change the % of one already in use</td>
+<td>Masters → Wastage</td>
+</tr>
+<tr>
+<td><a href="03-master-linkage/25-casted-material-type.html">Casted Material Type</a></td>
+<td>Step 5 Set Wastage (CMS rows)</td>
+<td>Only if the party will take casted material: the types exist</td>
+<td>Masters → Casted Material Type</td>
+</tr>
+<tr>
+<td><a href="03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a></td>
+<td>Step 6 Ledger Configuration</td>
+<td>A ledger format exists for the party&#39;s type: RTGS, Metal to Metal, or Metal and Labour (RTGS)</td>
+<td>Masters → Ledger Configuration</td>
+</tr>
+</tbody></table></div>
+<p>The State in Step 1 comes from a fixed list, so there is nothing to create for it. The <a href="03-master-linkage/00-dependency-map.html#dependency-diagram">dependency diagram</a> in Part 3 shows how every master depends on the others.</p>
+<blockquote class="note">
+<p><strong>Do not rename the Customer ledger formats.</strong> The Customer party ledger finds its format by the exact names “RTGS Ledger”, “Metal to Metal Ledger” and “Metal and Labour (RTGS) Ledger” (<span class="src" title="app/Controllers/CustomerTransaction.php line 3149–3172">CustomerTransaction.php:3149-3172</span>). A renamed format shows no ledger.</p>
+</blockquote>
+<h2 id="23-run-the-party-setup-wizard"><a class="anchor" href="#23-run-the-party-setup-wizard" aria-hidden="true">#</a>2.3 Run the party setup wizard</h2>
+<p>Open <strong>Masters → Party</strong> and click <strong>Create New</strong>. The wizard opens at Step 1 and moves to the next step each time you click <strong>Save &amp; Next</strong>.</p>
+<p><img class="btn-img" src="images/buttons/master-manage-party/master-manage-party-1.png" alt="Create New" title="Create New" loading="lazy"></p>
+<figure><a class="zoom" href="images/masters/master-manage-party.png"><img src="images/masters/master-manage-party.png" alt="Masters → Party: the party list, with the Status column" loading="lazy"></a><figcaption>Masters → Party: the party list, with the Status column</figcaption></figure>
+<p>The <strong>Status</strong> column shows <strong>Pending</strong> until setup is complete. Click <strong>Pending</strong> to reopen the wizard; hover over it to see which steps are still missing (<span class="src" title="app/Views/master/party/manage_party.php line 80">manage_party.php:80</span>).</p>
+<p><strong>Buttons in every step</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="images/buttons/step-1-add-party/step-1-add-party-3.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="images/buttons/step-1-add-party/step-1-add-party-2.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Opens the next step <strong>without saving</strong>. A skipped required step keeps the party Pending and Inactive.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="images/buttons/step-6-ledger-configuration/step-6-ledger-configuration-2.png" alt="Save &amp;amp; Finish" title="Save &amp;amp; Finish" loading="lazy"></td>
+<td>On the last step: saves it and finishes.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-1--add-party-every-type"><a class="anchor" href="#step-1--add-party-every-type" aria-hidden="true">#</a>Step 1 — Add Party (every type)</h3>
+<figure><a class="zoom" href="images/party-setup/step-1-add-party.png"><img src="images/party-setup/step-1-add-party.png" alt="Step 1 — Add Party" loading="lazy"></a><figcaption>Step 1 — Add Party</figcaption></figure>
+<ol>
+<li>Pick <strong>Party Type</strong> (see <a href="#21-pick-the-right-party-type">2.1</a>).</li>
+<li>Fill <strong>Party Name</strong>. It must be unique: a second party with the same name is refused with “Party Name already exists!” (<span class="src" title="app/Controllers/Master.php line 3194–3196">Master.php:3194-3196</span>).</li>
+<li>For a branch, pick the main party in <strong>Parent Party</strong> and fill <strong>Branch Name</strong>. Otherwise leave Parent Party as None.</li>
+<li>Fill Address Line1, Address Line2, State, Mobile, Email ID, PAN No. and GST No.</li>
+<li>Set the Yes/No options. They only show for the types they apply to:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Shown for</th>
+<th>Set Yes when</th>
+<th>What Yes does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Allowed Job Work Wastage?</td>
+<td>Customer</td>
+<td>The customer gives us job work</td>
+<td>Lists the party in Job Work vouchers and adds a Job Work Wastage column to Step 5 (<span class="src" title="app/Controllers/JobWork.php line 591">JobWork.php:591</span>)</td>
+</tr>
+<tr>
+<td>Allowed Dispatch CMS?</td>
+<td>Customer, Supplier</td>
+<td>We will dispatch casted material (CMS) to the party</td>
+<td>Adds the CMS table to Step 5 and lists the party for CMS dispatch (<span class="src" title="app/Controllers/Dispatch.php line 3067">Dispatch.php:3067</span>)</td>
+</tr>
+<tr>
+<td>Is In-house Vendor?</td>
+<td>Accessory Vendor, Assembly Vendor</td>
+<td>The vendor is our own in-house unit</td>
+<td>Moves the vendor from the outside-vendor screens to the in-house screens (<span class="src" title="app/Controllers/Accessory.php line 2059">Accessory.php:2059</span>)</td>
+</tr>
+<tr>
+<td>Allowed Own Sample In/Out?</td>
+<td>All</td>
+<td>We send our own samples to the party</td>
+<td>Lists the party in Own Sample In/Out (<span class="src" title="app/Controllers/OwnSamples.php line 270">OwnSamples.php:270</span>)</td>
+</tr>
+<tr>
+<td>Allowed TPS In/Out?</td>
+<td>All</td>
+<td>The party sends us third-party samples</td>
+<td>Lists the party in Third Party Sample In/Out (<span class="src" title="app/Controllers/ThirdPartySamples.php line 69">ThirdPartySamples.php:69</span>)</td>
+</tr>
+<tr>
+<td>Allowed Approval Metal In/Out?</td>
+<td>All</td>
+<td>Metal goes to or comes from the party on approval</td>
+<td>Lists the party in Approval Metal In/Out (<span class="src" title="app/Controllers/MetalApprovals.php line 96">MetalApprovals.php:96</span>)</td>
+</tr>
+</tbody></table></div>
+<p>The Status shows <strong>Pending</strong> and cannot be changed yet: a new party is always saved Inactive (<span class="src" title="app/Views/master/party/add_edit_party.php line 190">add_edit_party.php:190</span>). Click <strong>Save &amp; Next</strong>.</p>
+<h3 id="step-2--delivery-address-every-type"><a class="anchor" href="#step-2--delivery-address-every-type" aria-hidden="true">#</a>Step 2 — Delivery Address (every type)</h3>
+<figure><a class="zoom" href="images/party-setup/step-2-delivery-address.png"><img src="images/party-setup/step-2-delivery-address.png" alt="Step 2 — Delivery Address" loading="lazy"></a><figcaption>Step 2 — Delivery Address</figcaption></figure>
+<ol>
+<li>Add at least one delivery address: Delivery Address 1, 2 and 3, Refer Name and Short Code. Each address line must be 3 to 28 characters.</li>
+<li>Mark one address as the default. The default address is pre-selected for app orders and dispatch.</li>
+<li>Click <strong>Save &amp; Next</strong>.</li>
+</ol>
+<p>For every type <strong>other than Customer and Supplier, setup is now complete</strong> and the party becomes Active. Go to <a href="#24-mappings-to-do-after-the-wizard">2.4</a> for the mappings your type needs.</p>
+<h3 id="step-3--hm-setting-customer-and-supplier"><a class="anchor" href="#step-3--hm-setting-customer-and-supplier" aria-hidden="true">#</a>Step 3 — HM Setting (Customer and Supplier)</h3>
+<figure><a class="zoom" href="images/party-setup/step-3-hm-setting.png"><img src="images/party-setup/step-3-hm-setting.png" alt="Step 3 — HM Setting" loading="lazy"></a><figcaption>Step 3 — HM Setting</figcaption></figure>
+<ol>
+<li>Fill <strong>HM Charges Per Pc</strong>: the hallmarking charge per piece used in Ornament Sale and Purchase.</li>
+<li>Choose whether <strong>HM Charges</strong> and <strong>Stone Charges</strong> are inclusive or exclusive in this party&#39;s vouchers.</li>
+<li>Click <strong>Save &amp; Next</strong>.</li>
+</ol>
+<h3 id="step-4--map-collection-customer-and-supplier"><a class="anchor" href="#step-4--map-collection-customer-and-supplier" aria-hidden="true">#</a>Step 4 — Map Collection (Customer and Supplier)</h3>
+<figure><a class="zoom" href="images/party-setup/step-4-map-collection.png"><img src="images/party-setup/step-4-map-collection.png" alt="Step 4 — Map Collection" loading="lazy"></a><figcaption>Step 4 — Map Collection</figcaption></figure>
+<ol>
+<li>Tick every collection the party deals in. Only collections of the party&#39;s own type are listed (<span class="src" title="app/Controllers/Master.php line 3715">Master.php:3715</span>).</li>
+<li>Click <strong>Save &amp; Next</strong>. Step 5 lists only the collections you tick here (<span class="src" title="app/Controllers/Master.php line 3504">Master.php:3504</span>).</li>
+</ol>
+<h3 id="step-5--set-wastage-customer-and-supplier"><a class="anchor" href="#step-5--set-wastage-customer-and-supplier" aria-hidden="true">#</a>Step 5 — Set Wastage (Customer and Supplier)</h3>
+<figure><a class="zoom" href="images/party-setup/step-5-set-wastage.png"><img src="images/party-setup/step-5-set-wastage.png" alt="Step 5 — Set Wastage" loading="lazy"></a><figcaption>Step 5 — Set Wastage</figcaption></figure>
+<p>For each mapped collection:</p>
+<ol>
+<li>Pick <strong>Select Wastage</strong>: the wastage % for Customer and Supplier vouchers. Dispatch refuses a packet for a customer and collection that has no wastage here (<span class="src" title="app/Controllers/Dispatch.php line 245">Dispatch.php:245</span>).</li>
+<li>Pick <strong>Select Job Work Wastage</strong> (shown only if Allowed Job Work Wastage? is Yes) (<span class="src" title="app/Controllers/Master.php line 3612">Master.php:3612</span>).</li>
+<li>Fill <strong>Labour Per Gm</strong>. Leave it <strong>empty</strong> if the party will use a metal-only ledger (Metal to Metal). Step 6 refuses a metal-only ledger while any Labour Per Gm is set (<span class="src" title="app/Controllers/Master.php line 6421">Master.php:6421</span>).</li>
+</ol>
+<p>If Allowed Dispatch CMS? is Yes, a second table lists the Casted Material Types: tick the ones the party takes and fill them the same way (<span class="src" title="app/Controllers/Master.php line 3621">Master.php:3621</span>).</p>
+<p>Click <strong>Save &amp; Next</strong>.</p>
+<h3 id="step-6--ledger-configuration-customer-and-supplier"><a class="anchor" href="#step-6--ledger-configuration-customer-and-supplier" aria-hidden="true">#</a>Step 6 — Ledger Configuration (Customer and Supplier)</h3>
+<figure><a class="zoom" href="images/party-setup/step-6-ledger-configuration.png"><img src="images/party-setup/step-6-ledger-configuration.png" alt="Step 6 — Ledger Configuration" loading="lazy"></a><figcaption>Step 6 — Ledger Configuration</figcaption></figure>
+<ol>
+<li>Pick the ledger format: RTGS Ledger, Metal to Metal Ledger, or Metal and Labour (RTGS) Ledger.</li>
+<li>Click <strong>Save &amp; Finish</strong>.</li>
+</ol>
+<p>If you picked a metal-only format and Step 5 has Labour Per Gm, the save is refused with “… requires zero Labour Per Gm for this party. Please clear the Labour Per Gm mapping in Party Wastage Mapping first.” (<span class="src" title="app/Controllers/Master.php line 6422">Master.php:6422</span>). Go back to Step 5, clear Labour Per Gm, then save Step 6 again.</p>
+<p>When Step 6 is saved, setup is complete and the party becomes <strong>Active</strong> by itself (<span class="src" title="app/Models/MasterModel.php line 3753–3774">MasterModel.php:3753-3774</span>).</p>
+<h2 id="24-mappings-to-do-after-the-wizard"><a class="anchor" href="#24-mappings-to-do-after-the-wizard" aria-hidden="true">#</a>2.4 Mappings to do after the wizard</h2>
+<p>These mappings are not part of the wizard, but transactions need them. <strong>Do them after the wizard is finished:</strong> each of these pages lists only <strong>Active</strong> parties, so a Pending party is not there yet (<span class="src" title="app/Controllers/Master.php line 2486–2491">Master.php:2486-2491</span>, <span class="src" title="app/Controllers/Master.php line 1785–1789">Master.php:1785-1789</span>).</p>
+<h3 id="a-customer-design-codes-customers-that-send-purchase-orders"><a class="anchor" href="#a-customer-design-codes-customers-that-send-purchase-orders" aria-hidden="true">#</a>A. Customer design codes (Customers that send Purchase Orders)</h3>
+<p>Needed only if the customer writes <strong>its own design codes</strong> on its Purchase Orders. A PO row that uses our CNC design code is accepted without any mapping (<span class="src" title="app/Controllers/Purchase_order.php line 631">Purchase_order.php:631</span>).</p>
+<p>A new customer does <strong>not</strong> get its design codes when its setup finishes. The automatic fill runs only when a main Customer that is already Active is saved, and a new party is still Inactive when Step 1 is saved (<span class="src" title="app/Models/MasterModel.php line 2611">MasterModel.php:2611</span>, <span class="src" title="app/Controllers/Master.php line 3226">Master.php:3226</span>). Use one of these:</p>
+<ol>
+<li><strong>Quickest:</strong> after Step 6, open the party again (☰ → Party → Edit) and click <strong>Save &amp; Next</strong> on Step 1 without changing anything. This fills a code “design ref-item suffix” for every design whose item has a suffix and that has a design ref (<span class="src" title="app/Controllers/Master.php line 3288">Master.php:3288</span>, <span class="src" title="app/Models/MasterModel.php line 2605–2629">MasterModel.php:2605-2629</span>). Main customers only, not branches.</li>
+<li><strong>For the customer&#39;s own codes:</strong> Masters → Design → <strong>Bulk Design Code Mapping</strong>: pick the customer, <strong>Export Excel</strong>, fill the codes, <strong>Import</strong>.</li>
+<li><strong>One design at a time:</strong> Masters → Design → ☰ on the design tile → <strong>Design Mapping</strong> → Edit.</li>
+</ol>
+<p><img class="btn-img" src="images/buttons/master-manage-design/master-manage-design-3.png" alt="Bulk Design Code Mapping" title="Bulk Design Code Mapping" loading="lazy"></p>
+<figure><a class="zoom" href="images/master-mappings/master-bulk-design-mapping.png"><img src="images/master-mappings/master-bulk-design-mapping.png" alt="Masters → Design → Bulk Design Code Mapping" loading="lazy"></a><figcaption>Masters → Design → Bulk Design Code Mapping</figcaption></figure>
+<p>If this is missed, the PO upload refuses the row: “Row n: DESIGN CODE mapping Data not found.” (<span class="src" title="app/Controllers/Purchase_order.php line 322">Purchase_order.php:322</span>).</p>
+<h3 id="b-calculation-purity-customers-and-suppliers"><a class="anchor" href="#b-calculation-purity-customers-and-suppliers" aria-hidden="true">#</a>B. Calculation purity (Customers and Suppliers)</h3>
+<p>Masters → Purity → ☰ on each purity → <strong>Map Calculation Purity</strong> → Edit. The page lists every Active Customer and Supplier. Fill the party&#39;s <strong>Calculation Purity</strong> and, for job work clients, its <strong>Job Work Calculation Purity</strong>, then <strong>Submit</strong>. <strong>Bulk Calculation Purity Mapping</strong> on the Purity page does several at once.</p>
+<figure><a class="zoom" href="images/master-mappings/master-calculation-purity-mapping-1.png"><img src="images/master-mappings/master-calculation-purity-mapping-1.png" alt="Map Calculation Purity for one purity" loading="lazy"></a><figcaption>Map Calculation Purity for one purity</figcaption></figure>
+<p>If this is missed:</p>
+<ul>
+<li>Ornament Sale, Sales Return, Job Work and Dispatch quietly use the purity&#39;s own value instead (<span class="src" title="app/Controllers/CustomerTransaction.php line 1110–1115">CustomerTransaction.php:1110-1115</span>, <span class="src" title="app/Controllers/Dispatch.php line 1680–1683">Dispatch.php:1680-1683</span>). No error is shown, so check this mapping.</li>
+<li>Customer Repair, Own Sample In/Out and Third Party Sample In/Out refuse the entry: “Purity mapping is not configured for the selected party.” (<span class="src" title="app/Helpers/general_helper.php line 1446">general_helper.php:1446</span>).</li>
+</ul>
+<p>When a new purity is created later, it is filled in automatically for every Active main Customer, using the purity&#39;s own value (<span class="src" title="app/Controllers/Master.php line 2596–2606">Master.php:2596-2606</span>). Change it there if the party&#39;s agreed value is different.</p>
+<h3 id="c-stone-rate-and-less--customers-and-suppliers-with-studded-designs"><a class="anchor" href="#c-stone-rate-and-less--customers-and-suppliers-with-studded-designs" aria-hidden="true">#</a>C. Stone rate and less % (Customers and Suppliers with studded designs)</h3>
+<ol>
+<li>Masters → Stone Type → ☰ on each stone type → <strong>Less Percentage Mapping</strong> → Edit: fill the party&#39;s less % and stone rate, then <strong>Submit</strong>.</li>
+<li>Masters → Stone Category → ☰ on each category → <strong>Stone Rate Mapping</strong> → Edit: fill the party&#39;s stone rate, then <strong>Submit</strong>.</li>
+</ol>
+<figure><a class="zoom" href="images/master-mappings/master-stone-type-less-percentage-mapping-1.png"><img src="images/master-mappings/master-stone-type-less-percentage-mapping-1.png" alt="Stone Type → Less Percentage Mapping" loading="lazy"></a><figcaption>Stone Type → Less Percentage Mapping</figcaption></figure>
+<p>If the less % is missed, the PO upload refuses studded designs: “Missing less percentage config for stone_type_id(s): …” (<span class="src" title="app/Models/PurchaseOrderModel.php line 451">PurchaseOrderModel.php:451</span>).</p>
+<h3 id="d-accessory-vendor-wastage-accessory-vendors"><a class="anchor" href="#d-accessory-vendor-wastage-accessory-vendors" aria-hidden="true">#</a>D. Accessory vendor wastage (Accessory Vendors)</h3>
+<p>Masters → Accessory Item → ☰ on each item the vendor handles → <strong>Map Wastage</strong> → Edit: pick the vendor&#39;s wastage (and calculation purity), then <strong>Submit</strong>.</p>
+<figure><a class="zoom" href="images/master-mappings/master-accessory-party-wastage-mapping-1.png"><img src="images/master-mappings/master-accessory-party-wastage-mapping-1.png" alt="Accessory Item → Map Wastage" loading="lazy"></a><figcaption>Accessory Item → Map Wastage</figcaption></figure>
+<p>If this is missed, the Accessory screens use <strong>0% wastage</strong> with no warning (<span class="src" title="app/Models/MasterModel.php line 3547–3556">MasterModel.php:3547-3556</span>).</p>
+<h3 id="e-assembly-vendor-wastage-assembly-vendors"><a class="anchor" href="#e-assembly-vendor-wastage-assembly-vendors" aria-hidden="true">#</a>E. Assembly vendor wastage (Assembly Vendors)</h3>
+<p>Masters → Assembly Type → ☰ on each assembly type → <strong>Map Wastage</strong> → Edit: pick the vendor&#39;s Issue and Receipt wastage (and calculation purity), then <strong>Submit</strong>.</p>
+<figure><a class="zoom" href="images/master-mappings/master-assembly-party-wastage-mapping-2.png"><img src="images/master-mappings/master-assembly-party-wastage-mapping-2.png" alt="Assembly Type → Map Wastage" loading="lazy"></a><figcaption>Assembly Type → Map Wastage</figcaption></figure>
+<p>If this is missed, Assembly Batch uses <strong>0% wastage</strong> with no warning (<span class="src" title="app/Controllers/AssemblyBatch.php line 519–532">AssemblyBatch.php:519-532</span>).</p>
+<h3 id="f-mobile-app-login-customers-that-use-the-app"><a class="anchor" href="#f-mobile-app-login-customers-that-use-the-app" aria-hidden="true">#</a>F. Mobile app login (Customers that use the app)</h3>
+<p>User Management → Manage App Users → add a user for the party. Only Active Customers are listed (<span class="src" title="app/Controllers/Setting.php line 679">Setting.php:679</span>). The app refuses orders for a party that is not an Active Customer (<span class="src" title="app/Controllers/Api/V1/Order.php line 291">Api/V1/Order.php:291</span>).</p>
+<h2 id="25-checklist-by-party-type"><a class="anchor" href="#25-checklist-by-party-type" aria-hidden="true">#</a>2.5 Checklist by party type</h2>
+<p>Tick every row for the party&#39;s type. ● = required, ○ = only if it applies, — = not needed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Customer</th>
+<th>Job work client (Customer)</th>
+<th>Supplier</th>
+<th>Bullion Vendor</th>
+<th>Testing / Hallmark Vendor</th>
+<th>Accessory Vendor</th>
+<th>Assembly Vendor</th>
+<th>Courier</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2.2 Masters checked (Collection, Wastage, Ledger Configuration)</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Step 1 Add Party</td>
+<td>●</td>
+<td>● (Allowed Job Work Wastage? = Yes)</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>Step 2 Delivery Address</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>Step 3 HM Setting</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Step 4 Map Collection</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Step 5 Set Wastage</td>
+<td>●</td>
+<td>● (with Job Work Wastage)</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Step 6 Ledger Configuration</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Party shows <strong>Active</strong> in Masters → Party</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>A. Customer design codes</td>
+<td>○ (sends POs with own codes)</td>
+<td>○</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B. Calculation purity</td>
+<td>●</td>
+<td>● (Job Work Calculation Purity too)</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C. Stone rate and less %</td>
+<td>○ (studded designs)</td>
+<td>○</td>
+<td>○</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D. Accessory vendor wastage</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>●</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>E. Assembly vendor wastage</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>●</td>
+<td>—</td>
+</tr>
+<tr>
+<td>F. Mobile app login</td>
+<td>○ (uses the app)</td>
+<td>○</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="26-if-something-goes-wrong"><a class="anchor" href="#26-if-something-goes-wrong" aria-hidden="true">#</a>2.6 If something goes wrong</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Where</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The party is missing from a voucher&#39;s party dropdown</td>
+<td>Any transaction</td>
+<td>Setup is Pending, so the party is Inactive</td>
+<td>Masters → Party → click <strong>Pending</strong> and save the missing step</td>
+</tr>
+<tr>
+<td>A customer is missing from Job Work</td>
+<td>Job Work</td>
+<td>Allowed Job Work Wastage? is No, or the party is a branch, or it was created with type Job Work</td>
+<td>Edit Step 1 and set Allowed Job Work Wastage? = Yes; job work clients must be Customers</td>
+</tr>
+<tr>
+<td>A party is missing from CMS dispatch</td>
+<td>Dispatch</td>
+<td>Allowed Dispatch CMS? is No</td>
+<td>Edit Step 1, set it to Yes, then fill the CMS rows in Step 5</td>
+</tr>
+<tr>
+<td>A party is missing from Own Sample, Third Party Sample or Approval Metal</td>
+<td>Samples / Approval</td>
+<td>The matching Allowed … In/Out? option is No</td>
+<td>Edit Step 1 and set it to Yes</td>
+</tr>
+<tr>
+<td>A collection is missing in Step 4</td>
+<td>Party setup</td>
+<td>The collection is of the other party type, or Inactive</td>
+<td>Masters → Collection: check its party type and status</td>
+</tr>
+<tr>
+<td>“Party Name already exists!”</td>
+<td>Step 1</td>
+<td>Another party has the same name</td>
+<td>Use a different name, or add the branch as a branch of the existing party</td>
+</tr>
+<tr>
+<td>“… requires zero Labour Per Gm for this party …”</td>
+<td>Step 6</td>
+<td>A metal-only ledger was picked while Step 5 has Labour Per Gm</td>
+<td>Clear Labour Per Gm in Step 5, then save Step 6</td>
+</tr>
+<tr>
+<td>“No ledger configuration is mapped for the selected party.”</td>
+<td>Party Ledger</td>
+<td>Step 6 was skipped</td>
+<td>Save Step 6 (<span class="src" title="app/Controllers/CustomerTransaction.php line 3197">CustomerTransaction.php:3197</span>)</td>
+</tr>
+<tr>
+<td>“Wastage is not set for this customer and collection. Please set that first.”</td>
+<td>Dispatch</td>
+<td>Step 5 has no row for that collection</td>
+<td>Map the collection in Step 4, then set its wastage in Step 5 (<span class="src" title="app/Controllers/Dispatch.php line 245">Dispatch.php:245</span>)</td>
+</tr>
+<tr>
+<td>“Purity mapping is not configured for the selected party.”</td>
+<td>Customer Repair, Own Sample, Third Party Sample</td>
+<td>No calculation purity for this party and purity</td>
+<td>Do <a href="#b-calculation-purity-customers-and-suppliers">B</a></td>
+</tr>
+<tr>
+<td>“Row n: DESIGN CODE mapping Data not found.”</td>
+<td>Upload Purchase Order</td>
+<td>The customer&#39;s design code is not mapped</td>
+<td>Do <a href="#a-customer-design-codes-customers-that-send-purchase-orders">A</a></td>
+</tr>
+<tr>
+<td>“Missing less percentage config for stone_type_id(s): …”</td>
+<td>Upload Purchase Order</td>
+<td>No less % for this customer and stone type</td>
+<td>Do <a href="#c-stone-rate-and-less--customers-and-suppliers-with-studded-designs">C</a></td>
+</tr>
+<tr>
+<td>“No stone type mapping found for design &#39;…&#39;.”</td>
+<td>Upload Purchase Order</td>
+<td>The design itself has no stone mapping (not a party problem)</td>
+<td>Masters → Design → Stone Mapping for that design (<span class="src" title="app/Models/PurchaseOrderModel.php line 429">PurchaseOrderModel.php:429</span>)</td>
+</tr>
+<tr>
+<td>“Size mapping Data not found.”</td>
+<td>Upload Purchase Order</td>
+<td>The PO size is in neither the design&#39;s size mapping nor Global Size Mapping (not a party problem)</td>
+<td>Masters → Global Size Mapping (<span class="src" title="app/Controllers/Purchase_order.php line 357">Purchase_order.php:357</span>)</td>
+</tr>
+<tr>
+<td>Accessory or assembly wastage shows 0</td>
+<td>Accessory, Assembly Batch</td>
+<td>The vendor&#39;s wastage is not mapped</td>
+<td>Do <a href="#d-accessory-vendor-wastage-accessory-vendors">D</a> or <a href="#e-assembly-vendor-wastage-assembly-vendors">E</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="27-changing-a-party-later"><a class="anchor" href="#27-changing-a-party-later" aria-hidden="true">#</a>2.7 Changing a party later</h2>
+<ul>
+<li><strong>Do not delete the only delivery address.</strong> Deleting an address re-checks the setup (<span class="src" title="app/Controllers/Master.php line 3469">Master.php:3469</span>). With no address left, the party goes back to <strong>Pending</strong> and becomes <strong>Inactive</strong> at once.</li>
+<li><strong>Saving a step can make a party Pending again</strong> if that step&#39;s data is now empty. Every step save re-checks the setup (<span class="src" title="app/Controllers/Master.php line 3635">Master.php:3635</span>, <span class="src" title="app/Controllers/Master.php line 3675">3675</span>, <span class="src" title="app/Controllers/Master.php line 3754">3754</span>, <span class="src" title="app/Controllers/Master.php line 6437">6437</span>).</li>
+<li><strong>A manual Inactive is kept.</strong> Once setup is complete you can set the party Inactive in Step 1. Later step saves do not switch it back on (<span class="src" title="app/Models/MasterModel.php line 3758">MasterModel.php:3758</span>).</li>
+<li><strong>To change a party&#39;s wastage %, pick a different Wastage in Step 5.</strong> Do not edit the % in Masters → Wastage: old ledgers read the current % and would change too (see <a href="03-master-linkage/14-wastage.html#if-you-edit-deactivate-or-delete">Wastage</a>).</li>
+<li><strong>Changing the ledger format changes the whole Party Ledger.</strong> The ledger is built in the party&#39;s current format every time it is opened (<span class="src" title="app/Controllers/CustomerTransaction.php line 3149">CustomerTransaction.php:3149</span>).</li>
+</ul>
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: what is the <strong>Job Work</strong> party type for? Job Work vouchers list only Customers, so a party of this type appears only in the Metal Inward Locker filter.</li>
+<li>Needs confirmation: should finishing the setup fill the new customer&#39;s design codes automatically? Today the party has to be saved once more after Step 6.</li>
+<li>Needs confirmation: does a branch Customer need its own wastage, calculation purity and stone mapping, or should it use its main party&#39;s? Upload Purchase Order lists branches as customers, so a PO for a branch is checked against the branch&#39;s own mappings.</li>
+<li>Needs confirmation: Bullion Vendors have Ledger Configurations of their own type, but their setup needs only a Delivery Address. Should they also pick a ledger?</li>
+</ul>
+<p><a href="index.html">← Back to the guide</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="01-process/19-assembly.html"><span>Previous</span>1.19 Assembly</a>
+    <a class="next" href="03-master-linkage/00-dependency-map.html"><span>Next</span>3. Master linkage register</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#21-pick-the-right-party-type">2.1 Pick the right party type</a><a class="l2" href="#22-check-the-masters-the-wizard-needs">2.2 Check the masters the wizard needs</a><a class="l2" href="#23-run-the-party-setup-wizard">2.3 Run the party setup wizard</a><a class="l3" href="#step-1--add-party-every-type">Step 1 — Add Party (every type)</a><a class="l3" href="#step-2--delivery-address-every-type">Step 2 — Delivery Address (every type)</a><a class="l3" href="#step-3--hm-setting-customer-and-supplier">Step 3 — HM Setting (Customer and Supplier)</a><a class="l3" href="#step-4--map-collection-customer-and-supplier">Step 4 — Map Collection (Customer and Supplier)</a><a class="l3" href="#step-5--set-wastage-customer-and-supplier">Step 5 — Set Wastage (Customer and Supplier)</a><a class="l3" href="#step-6--ledger-configuration-customer-and-supplier">Step 6 — Ledger Configuration (Customer and Supplier)</a><a class="l2" href="#24-mappings-to-do-after-the-wizard">2.4 Mappings to do after the wizard</a><a class="l3" href="#a-customer-design-codes-customers-that-send-purchase-orders">A. Customer design codes (Customers that send Purchase Orders)</a><a class="l3" href="#b-calculation-purity-customers-and-suppliers">B. Calculation purity (Customers and Suppliers)</a><a class="l3" href="#c-stone-rate-and-less--customers-and-suppliers-with-studded-designs">C. Stone rate and less % (Customers and Suppliers with studded designs)</a><a class="l3" href="#d-accessory-vendor-wastage-accessory-vendors">D. Accessory vendor wastage (Accessory Vendors)</a><a class="l3" href="#e-assembly-vendor-wastage-assembly-vendors">E. Assembly vendor wastage (Assembly Vendors)</a><a class="l3" href="#f-mobile-app-login-customers-that-use-the-app">F. Mobile app login (Customers that use the app)</a><a class="l2" href="#25-checklist-by-party-type">2.5 Checklist by party type</a><a class="l2" href="#26-if-something-goes-wrong">2.6 If something goes wrong</a><a class="l2" href="#27-changing-a-party-later">2.7 Changing a party later</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

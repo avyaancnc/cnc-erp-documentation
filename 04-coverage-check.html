@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Coverage check (Phase 5) — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="01-process/00-overview.html">Overview &amp; main flow</a><a href="01-process/01-dashboard.html">Dashboard</a><a href="01-process/02-purchase-order.html">Purchase Order</a><a href="01-process/03-app-manage.html">App Manage</a><a href="01-process/04-process.html">Process (production)</a><a href="01-process/05-loss.html">Loss</a><a href="01-process/06-bullion.html">Bullion Department</a><a href="01-process/07-dispatch.html">Dispatch</a><a href="01-process/08-store-management.html">Store Management</a><a href="01-process/09-testing.html">Testing</a><a href="01-process/10-accessory.html">Accessory</a><a href="01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="01-process/12-job-work.html">Job Work</a><a href="01-process/13-customer-transactions.html">Customer Transactions</a><a href="01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="01-process/16-samples.html">Samples / Approval</a><a href="01-process/17-customer-repair.html">Customer Repair</a><a href="01-process/18-banking.html">Banking Module</a><a href="01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="03-master-linkage/01-party.html">Party</a><a href="03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="03-master-linkage/03-banking.html">Banking Master</a><a href="03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="03-master-linkage/06-design.html">Design</a><a href="03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="03-master-linkage/08-purity.html">Purity</a><a href="03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="03-master-linkage/13-size.html">Size</a><a href="03-master-linkage/14-wastage.html">Wastage</a><a href="03-master-linkage/15-item.html">Item</a><a href="03-master-linkage/16-collection.html">Collection</a><a href="03-master-linkage/17-width.html">Width</a><a href="03-master-linkage/18-machine.html">Machine</a><a href="03-master-linkage/19-raw-material.html">Raw Material</a><a href="03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="03-master-linkage/21-stone-color.html">Stone Color</a><a href="03-master-linkage/22-stone-type.html">Stone Type</a><a href="03-master-linkage/23-stone-category.html">Stone Category</a><a href="03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="03-master-linkage/30-store-item.html">Store Items</a><a href="03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="03-master-linkage/38-financial-year.html">Financial Year</a><a href="03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="03-master-linkage/41-users.html">Users</a><a href="03-master-linkage/42-roles.html">Roles</a><a href="03-master-linkage/43-terminals.html">Terminals</a><a href="03-master-linkage/44-app-users.html">App Users</a><a href="03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="04-coverage-check.html" class="active" aria-current="page">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="index.html">Home</a></div>
+  <article class="doc">
+<h1 id="4-coverage-check-phase-5"><a class="anchor" href="#4-coverage-check-phase-5" aria-hidden="true">#</a>4. Coverage check (Phase 5)</h1>
+<p>This page records the final check of the guide, done on 2026-12-25 against branch <code>cnc-mobile-app</code> and the local database. It says what the guide covers, what it does not, and what was fixed during the check.</p>
+<h2 id="summary"><a class="anchor" href="#summary" aria-hidden="true">#</a>Summary</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sidebar menu</td>
+<td>Every menu link a user can see is in the guide: 105 links (99 from the menu list, 5 under User Management, and the Dashboard).</td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>191 screens, each with its screenshot: 119 menu and master pages, and 72 forms, reports and lists opened from their buttons.</td>
+</tr>
+<tr>
+<td>Popups</td>
+<td>98 popups, each with its screenshot: Create New forms, popups opened by page buttons, and popups opened by row buttons.</td>
+</tr>
+<tr>
+<td>Buttons</td>
+<td>Every button in the guide has its picture and a description.</td>
+</tr>
+<tr>
+<td>Row menus</td>
+<td>The ☰ menu of 37 lists is shown as a picture with the names of its actions.</td>
+</tr>
+<tr>
+<td>Master fields</td>
+<td>45 masters with 305 fields (common columns left out: Active/Inactive, created and updated dates, record ids). Every field is in its master&#39;s field table, with the modules that use it.</td>
+</tr>
+<tr>
+<td>Master tables</td>
+<td>70 master tables. 64 are on a master page; the other 6 have no screen and are listed in <a href="index.html#25-master-tables-with-no-screen-of-their-own">the index, 2.5</a>.</td>
+</tr>
+<tr>
+<td>Error messages</td>
+<td>635 messages, listed under the module that shows them (Part 1).</td>
+</tr>
+<tr>
+<td>Code links</td>
+<td>2,361 links to the code, all to a file and line that exist. The 360 hand-written references were read line by line; 8 pointed one or more lines off and were corrected.</td>
+</tr>
+<tr>
+<td>Website</td>
+<td>70 pages; every link, anchor and image works.</td>
+</tr>
+<tr>
+<td>Word copies</td>
+<td>Part 1 (209 pages), Part 2 (15 pages) and Part 3 (194 pages), with their tables of contents filled in by Word.</td>
+</tr>
+</tbody></table></div>
+<h2 id="what-the-guide-does-not-cover"><a class="anchor" href="#what-the-guide-does-not-cover" aria-hidden="true">#</a>What the guide does not cover</h2>
+<ol>
+<li><strong>Menu entries that no user can see.</strong> Two groups are written in the menu list but no sidebar code shows them, so they are not documented:<ul>
+<li><strong>voucher</strong>: Inward, Approval, Third Party Sample (<span class="src" title="app/Views/layouts/default.php line 222">default.php:222</span>). The Inward page has a route.</li>
+<li><strong>material_in_out</strong>: Material Inward, Manage Material In Out, Tounch report (<span class="src" title="app/Views/layouts/default.php line 278">default.php:278</span>). Material Inward and Manage Material In Out have no route, so these links lead nowhere.</li>
+<li>The <strong>Maintenance</strong> menu is commented out (<span class="src" title="app/Views/layouts/default.php line 323">default.php:323</span>). Its Pending Maintenance page is still under Process and is documented there.</li>
+</ul>
+</li>
+<li><strong>Printed and downloaded output.</strong> The buttons are documented, but the printouts and files they make are not shown: packet slip, final slip, box slips, tags, labels, challans, PDFs and Excel downloads.</li>
+<li><strong>Popups with several steps show their first step only.</strong> For example Shipment Detail (1. Box Weight, 2. Invoice, 3. Shipment Details) and Validate packet (Next).</li>
+<li><strong>Edit forms opened from the ☰ row menu.</strong> They are the same forms as Create New, so they are not shown again.</li>
+<li><strong>Popups that need certain data to open.</strong> At capture time the Batch Cutting machine had no batch, so its process popup could not be opened. The partial “Send To Locker” popup opens only for a purchased ornament, and the row on screen was not one.</li>
+<li><strong>Very wide tables are cut on the right</strong> in their screenshots (for example View statement). In the ERP these tables scroll sideways.</li>
+<li><strong>The data in the screenshots</strong> is the local database as it was on 2026-12-25, shown as it is.</li>
+</ol>
+<h2 id="fixed-during-this-check"><a class="anchor" href="#fixed-during-this-check" aria-hidden="true">#</a>Fixed during this check</h2>
+<ul>
+<li><strong>Buttons on each row.</strong> Lists whose rows have their own buttons now have a “Buttons on each row” table: Production Locker, Refining, Shipment Dispatch Box, Metal Inward Locker, Rate Fixing and Manage Banking Statement.</li>
+<li><strong>7 popups opened by row buttons</strong> were added: Dispatch and Transfer of one casted material piece, Refining Recovery, Net Loss, final courier weight, Shipment Detail and Send To Dispatch.</li>
+<li><strong>9 screens were added:</strong> the news post form, the Job Work Metal In list, the three labour voucher forms and three labour party ledgers (Job Work, Accessory, Assembly), and View statement (Banking).</li>
+<li><strong>Buttons that had no description</strong> were described: Preview, the bin icon, View Jobs, and Generate and Copy on the App User form.</li>
+<li><strong>Purity Mapping</strong> fields now use the descriptions written for Purity, since both screens save into the same table.</li>
+<li><strong>43 fields whose names do not explain them now have a description</strong>, read from the code, with links to the lines that use them. They are in 14 masters: Design, Assembly Type, Machine, Casted Material Type, Voucher Item Mapping, Store Items, Dept Loss Config, Tax Configuration, Other GST Percentage, Job Work TDS, Packing Settings, Users, Roles and Terminals. The 78 fields still without a description are the ones whose name says it all, for example Item Name.</li>
+<li><strong>4 code references were corrected:</strong> two Loss messages (<span class="src" title="app/Controllers/Loss.php line 390">Loss.php:390</span>, <span class="src" title="app/Controllers/Loss.php line 397">Loss.php:397</span>), new purity seeding (<span class="src" title="app/Controllers/Master.php line 2597">Master.php:2597</span>) and the branch list (<span class="src" title="app/Models/MasterModel.php line 1713">MasterModel.php:1713</span>).</li>
+</ul>
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<p>All 20 open questions are listed in one place: <a href="index.html#5-open-questions-so-far">index → Open questions</a>.</p>
+<p><a href="index.html">← Back to the guide</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="03-master-linkage/99-reverse-index.html"><span>Previous</span>3.99 Reverse index: which masters each module reads</a>
+    <span></span>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#summary">Summary</a><a class="l2" href="#what-the-guide-does-not-cover">What the guide does not cover</a><a class="l2" href="#fixed-during-this-check">Fixed during this check</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

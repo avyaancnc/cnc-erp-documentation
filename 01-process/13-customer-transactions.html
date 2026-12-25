@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.13 Customer Transactions — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html" class="active" aria-current="page">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="113-customer-transactions"><a class="anchor" href="#113-customer-transactions" aria-hidden="true">#</a>1.13 Customer Transactions</h1>
+<p>Billing for customers: Ornament Sale (made against a dispatch box, with charges, GST, TDS and bullion entries), Ornament Sales Return, Metal Receipt (metal the customer gives us) and Metal Receipt Return. The Party Ledger shows the customer&#39;s balance in the format chosen in its Ledger Configuration.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> The customer must be Active with all 6 setup steps (Part 2). Ornament Sale uses a validated dispatch box from <a href="07-dispatch.html">Dispatch</a>. Metal Receipt goes to the <a href="11-metal-inward-locker.html">Metal Inward Locker</a>.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Voucher</th>
+<th>What it records</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ornament Sale</td>
+<td>Ornaments sold, with wastage, labour, HM and stone charges, GST and TDS <span class="src" title="app/Controllers/CustomerTransaction.php line 1062">CustomerTransaction.php:1062</span></td>
+<td>A validated dispatch box</td>
+</tr>
+<tr>
+<td>Ornament Sales Return</td>
+<td>Ornaments the customer returns <span class="src" title="app/Controllers/CustomerTransaction.php line 2534">CustomerTransaction.php:2534</span></td>
+<td>An Ornament Sale</td>
+</tr>
+<tr>
+<td>Metal Receipt</td>
+<td>Metal received from the customer (MR-YYYY-NNNNN) <span class="src" title="app/Controllers/CustomerTransaction.php line 4472">CustomerTransaction.php:4472</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Metal Receipt Return</td>
+<td>Metal returned to the customer <span class="src" title="app/Controllers/CustomerTransaction.php line 4899">CustomerTransaction.php:4899</span></td>
+<td>A validated dispatch box</td>
+</tr>
+</tbody></table></div>
+<h2 id="read-the-party-ledger"><a class="anchor" href="#read-the-party-ledger" aria-hidden="true">#</a>Read the party ledger</h2>
+<ol>
+<li>Click <strong>Party Ledger</strong>, pick the customer and dates.</li>
+<li>The ledger is built in the customer&#39;s ledger format: RTGS, Metal to Metal, or Metal and Labour (RTGS) <span class="src" title="app/Controllers/CustomerTransaction.php line 3149">CustomerTransaction.php:3149</span>.</li>
+</ol>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Only main, Active Customers are listed <span class="src" title="app/Controllers/CustomerTransaction.php line 990">CustomerTransaction.php:990</span>.</li>
+<li>Each item&#39;s calculation purity is saved with the voucher; with no mapping, the purity&#39;s own value is used <span class="src" title="app/Controllers/CustomerTransaction.php line 1110">CustomerTransaction.php:1110</span>.</li>
+<li>The ledger reads the wastage % live from Masters → Wastage, so editing a wastage value changes old ledgers (see Part 3, Wastage).</li>
+<li>A customer with no Ledger Configuration has no ledger: “No ledger configuration is mapped for the selected party.” <span class="src" title="app/Controllers/CustomerTransaction.php line 3197">CustomerTransaction.php:3197</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="customer-transactions"><a class="anchor" href="#customer-transactions" aria-hidden="true">#</a>Customer Transactions</h3>
+<p><strong>Menu:</strong> Metal Inward / Outward → Customer Transactions  ·  <strong>Page:</strong> <code>/customer_transaction</code></p>
+<p>Every customer voucher in the date range. The buttons open each voucher form and the Party Ledger.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/customer-transaction.png"><img src="../images/metal-inward-outward/customer-transaction.png" alt="Customer Transactions" loading="lazy"></a><figcaption>Customer Transactions</figcaption></figure>
+<p><strong>Columns:</strong> Voucher Type, Voucher No., Date, Party, Gross Wt, Stone Wt, Net Wt</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction/customer-transaction-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction/customer-transaction-2.png" alt="Ornament Sale" title="Ornament Sale" loading="lazy"></td>
+<td>Ornament Sale</td>
+<td>Opens the Ornament Sale form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction/customer-transaction-3.png" alt="Ornament Sales Return" title="Ornament Sales Return" loading="lazy"></td>
+<td>Ornament Sales Return</td>
+<td>Opens the Ornament Sales Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction/customer-transaction-4.png" alt="Metal Receipt" title="Metal Receipt" loading="lazy"></td>
+<td>Metal Receipt</td>
+<td>Opens the Metal Receipt form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction/customer-transaction-5.png" alt="Metal Receipt Return" title="Metal Receipt Return" loading="lazy"></td>
+<td>Metal Receipt Return</td>
+<td>Opens the Metal Receipt Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction/customer-transaction-6.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+</tbody></table></div>
+<h4 id="ornament-sale"><a class="anchor" href="#ornament-sale" aria-hidden="true">#</a>Ornament Sale</h4>
+<p><strong>Page:</strong> <code>/customer_transaction/add_edit_ornament_sale</code></p>
+<p>The <strong>Ornament Sale</strong> form, opened by the Ornament Sale button on Customer Transactions.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/customer-transaction-add-edit-ornament-sale.png"><img src="../images/metal-inward-outward/customer-transaction-add-edit-ornament-sale.png" alt="Ornament Sale" loading="lazy"></a><figcaption>Ornament Sale</figcaption></figure>
+<p><strong>Columns:</strong> Packet Name, Item Type, Collection, Purity, Calc Purity, QTY, Gross Wt, Stone Wt, Net Wt, Wastage, Labour Per Gm, Hallmark Qty, Hallmark Charges, Stone Type, Stone Wt, Stone Category, Stone Rate, Stone Charges</p>
+<p><strong>Fields:</strong> Voucher Number, Date, Rate, Rate Fine Metal without GST, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-add-edit-ornament-sale/customer-transaction-add-edit-ornament-sale-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-add-edit-ornament-sale/customer-transaction-add-edit-ornament-sale-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-add-edit-ornament-sale/customer-transaction-add-edit-ornament-sale-3.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="ornament-sales-return"><a class="anchor" href="#ornament-sales-return" aria-hidden="true">#</a>Ornament Sales Return</h4>
+<p><strong>Page:</strong> <code>/customer_transaction/add_edit_ornament_sales_return</code></p>
+<p>The <strong>Ornament Sales Return</strong> form, opened by the Ornament Sales Return button on Customer Transactions.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/customer-transaction-add-edit-ornament-sales-return.png"><img src="../images/metal-inward-outward/customer-transaction-add-edit-ornament-sales-return.png" alt="Ornament Sales Return" loading="lazy"></a><figcaption>Ornament Sales Return</figcaption></figure>
+<p><strong>Fields:</strong> Customer Voucher Number, Voucher Number, Date, Rate, Rate Fine Metal without GST, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-add-edit-ornament-sales-return/customer-transaction-add-edit-ornament-sales-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-add-edit-ornament-sales-return/customer-transaction-add-edit-ornament-sales-return-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-add-edit-ornament-sales-return/customer-transaction-add-edit-ornament-sales-return-3.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="metal-receipt"><a class="anchor" href="#metal-receipt" aria-hidden="true">#</a>Metal Receipt</h4>
+<p><strong>Page:</strong> <code>/customer_transaction/metal_receipt</code></p>
+<p>The <strong>Metal Receipt</strong> form, opened by the Metal Receipt button on Customer Transactions.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/customer-transaction-metal-receipt.png"><img src="../images/metal-inward-outward/customer-transaction-metal-receipt.png" alt="Metal Receipt" loading="lazy"></a><figcaption>Metal Receipt</figcaption></figure>
+<p><strong>Fields:</strong> Customer Voucher No, Voucher Number, Date, Rate, Rate Fine Metal without GST, Calc Purity, Gross Wt, Net Wt, Remark, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt/customer-transaction-metal-receipt-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt/customer-transaction-metal-receipt-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt/customer-transaction-metal-receipt-3.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt/customer-transaction-metal-receipt-4.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="metal-receipt-return"><a class="anchor" href="#metal-receipt-return" aria-hidden="true">#</a>Metal Receipt Return</h4>
+<p><strong>Page:</strong> <code>/customer_transaction/metal_receipt_return</code></p>
+<p>The <strong>Metal Receipt Return</strong> form, opened by the Metal Receipt Return button on Customer Transactions.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/customer-transaction-metal-receipt-return.png"><img src="../images/metal-inward-outward/customer-transaction-metal-receipt-return.png" alt="Metal Receipt Return" loading="lazy"></a><figcaption>Metal Receipt Return</figcaption></figure>
+<p><strong>Columns:</strong> Packet Name, Item Type, Purity, Calc Purity, Net Wt</p>
+<p><strong>Fields:</strong> Voucher Number, Date, Raw Material, Gross Weight (gms), Net Weight (gms), Rate, Rate Fine Metal without GST, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt-return/customer-transaction-metal-receipt-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt-return/customer-transaction-metal-receipt-return-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-metal-receipt-return/customer-transaction-metal-receipt-return-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="customer-transactions--party-ledger"><a class="anchor" href="#customer-transactions--party-ledger" aria-hidden="true">#</a>Customer Transactions → Party Ledger</h4>
+<p><strong>Page:</strong> <code>/customer_transaction/party_ledger</code></p>
+<p>The party ledger: pick the party and the dates to see every transaction and the running balance.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/customer-transaction-party-ledger.png"><img src="../images/metal-inward-outward/customer-transaction-party-ledger.png" alt="Customer Transactions → Party Ledger" loading="lazy"></a><figcaption>Customer Transactions → Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Voucher No</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-party-ledger/customer-transaction-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/customer-transaction-party-ledger/customer-transaction-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a>, <a href="../03-master-linkage/03-banking.html">Banking Master</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/22-stone-type.html">Stone Type</a>, <a href="../03-master-linkage/23-stone-category.html">Stone Category</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a>, <a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>43 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Receiver Name and Mobile Number are required for By Hand.</td>
+<td>CaptureOrnamentSaleReturnDeliveryDetails; Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 446">CustomerTransaction.php:446</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4394">CustomerTransaction.php:4394</span></td>
+</tr>
+<tr>
+<td>Courier and Courier/Tracking Number are required for By Courier.</td>
+<td>CaptureOrnamentSaleReturnDeliveryDetails; Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 455">CustomerTransaction.php:455</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4403">CustomerTransaction.php:4403</span></td>
+</tr>
+<tr>
+<td>Please select a valid Delivery Type.</td>
+<td>CaptureOrnamentSaleReturnDeliveryDetails; Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 461">CustomerTransaction.php:461</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4409">CustomerTransaction.php:4409</span></td>
+</tr>
+<tr>
+<td>A Proof document (image/PDF) is required.</td>
+<td>CaptureOrnamentSaleReturnDeliveryDetails; Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 466">CustomerTransaction.php:466</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4414">CustomerTransaction.php:4414</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>UploadMetalReceiptDeliveryProof; Uploads Ornament Sales Return&#39;s Delivery Details proof (image/PDF) to</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 489">CustomerTransaction.php:489</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4433">CustomerTransaction.php:4433</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>UploadMetalReceiptDeliveryProof; Uploads Ornament Sales Return&#39;s Delivery Details proof (image/PDF) to</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 495">CustomerTransaction.php:495</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4439">CustomerTransaction.php:4439</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>UploadMetalReceiptDeliveryProof; Uploads Ornament Sales Return&#39;s Delivery Details proof (image/PDF) to</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 501">CustomerTransaction.php:501</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4445">CustomerTransaction.php:4445</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>UploadMetalReceiptDeliveryProof; Uploads Ornament Sales Return&#39;s Delivery Details proof (image/PDF) to</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 523">CustomerTransaction.php:523</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4467">CustomerTransaction.php:4467</span></td>
+</tr>
+<tr>
+<td>Dispatch Box is required.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box; Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1071">CustomerTransaction.php:1071</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4908">CustomerTransaction.php:4908</span></td>
+</tr>
+<tr>
+<td>Remarks is required.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box; Saves a Metal Receipt voucher from the customer; Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries); Saves an Orna</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1075">CustomerTransaction.php:1075</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2555">CustomerTransaction.php:2555</span> +2</td>
+</tr>
+<tr>
+<td>Dispatch Box not found.</td>
+<td>Returns dispatch box details with customer/parent party; Saves a Metal Receipt Return voucher against a dispatch box; Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1081">CustomerTransaction.php:1081</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1697">CustomerTransaction.php:1697</span> +1</td>
+</tr>
+<tr>
+<td>This Dispatch Box has no packets to issue.</td>
+<td>Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1097">CustomerTransaction.php:1097</span></td>
+</tr>
+<tr>
+<td>Labour Per Gm is not mapped for this Party against Collection &#39;… &#39;. Please configure it before proceeding.</td>
+<td>Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1147">CustomerTransaction.php:1147</span></td>
+</tr>
+<tr>
+<td>Rate is required when Rate is Fixed.</td>
+<td>Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries); Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1309">CustomerTransaction.php:1309</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2580">CustomerTransaction.php:2580</span></td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required when Rate is Fixed.</td>
+<td>Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries); Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1313">CustomerTransaction.php:1313</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2583">CustomerTransaction.php:2583</span></td>
+</tr>
+<tr>
+<td>Invalid Rate Cut Purity selected.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box; Saves a Metal Receipt voucher from the customer; Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries); Saves an Orna</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1330">CustomerTransaction.php:1330</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2599">CustomerTransaction.php:2599</span> +2</td>
+</tr>
+<tr>
+<td>This Dispatch Box has already been used in another Ornament Sale voucher.</td>
+<td>Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1544">CustomerTransaction.php:1544</span></td>
+</tr>
+<tr>
+<td>Ornament Sale voucher not found.</td>
+<td>/customer_transaction/get_sale_voucher_items_ajax/(:num); Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1552">CustomerTransaction.php:1552</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2326">CustomerTransaction.php:2326</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Sale.</td>
+<td>Saves an Ornament Sale voucher against a dispatch box (with charges, GST, TDS, bullion entries)</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1649">CustomerTransaction.php:1649</span></td>
+</tr>
+<tr>
+<td>Party and Collection are required.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Collection</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1872">CustomerTransaction.php:1872</span></td>
+</tr>
+<tr>
+<td>Wastage is not mapped for this Collection. Please map it first in Party Wastage Mapping.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Collection</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1878">CustomerTransaction.php:1878</span></td>
+</tr>
+<tr>
+<td>Party and Purity are required.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Purity</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1896">CustomerTransaction.php:1896</span></td>
+</tr>
+<tr>
+<td>Calculation Purity is not mapped for this Purity. Please map it first in Calculation Purity Mapping.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Purity</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 1906">CustomerTransaction.php:1906</span></td>
+</tr>
+<tr>
+<td>Party is required.</td>
+<td>Saves a Metal Receipt voucher from the customer; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2543">CustomerTransaction.php:2543</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4481">CustomerTransaction.php:4481</span></td>
+</tr>
+<tr>
+<td>Ornament Sale Voucher is required.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2547">CustomerTransaction.php:2547</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4912">CustomerTransaction.php:4912</span></td>
+</tr>
+<tr>
+<td>Customer Voucher Number is required.</td>
+<td>Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2551">CustomerTransaction.php:2551</span></td>
+</tr>
+<tr>
+<td>Please add at least one item.</td>
+<td>Saves a Metal Receipt voucher from the customer; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2567">CustomerTransaction.php:2567</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4501">CustomerTransaction.php:4501</span></td>
+</tr>
+<tr>
+<td>Collection is required for all items.</td>
+<td>Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2663">CustomerTransaction.php:2663</span></td>
+</tr>
+<tr>
+<td>Purity is required for all items.</td>
+<td>Saves a Metal Receipt voucher from the customer; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2667">CustomerTransaction.php:2667</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4592">CustomerTransaction.php:4592</span></td>
+</tr>
+<tr>
+<td>Remark is required for all items.</td>
+<td>Saves a Metal Receipt voucher from the customer; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2671">CustomerTransaction.php:2671</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4596">CustomerTransaction.php:4596</span></td>
+</tr>
+<tr>
+<td>Please add at least one valid item (Raw Material and Gross Weight are required).</td>
+<td>Saves a Metal Receipt voucher from the customer; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2790">CustomerTransaction.php:2790</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4630">CustomerTransaction.php:4630</span></td>
+</tr>
+<tr>
+<td>Ornament Sales Return voucher not found.</td>
+<td>Cancels an Ornament Sales Return voucher; Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 2987">CustomerTransaction.php:2987</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 3085">CustomerTransaction.php:3085</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Sales Return.</td>
+<td>Saves an Ornament Sales Return voucher against an Ornament Sale</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 3070">CustomerTransaction.php:3070</span></td>
+</tr>
+<tr>
+<td>Customer Voucher No is required.</td>
+<td>Saves a Metal Receipt voucher from the customer</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4485">CustomerTransaction.php:4485</span></td>
+</tr>
+<tr>
+<td>A valid Rate is required.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box; Saves a Metal Receipt voucher from the customer</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4543">CustomerTransaction.php:4543</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4960">CustomerTransaction.php:4960</span></td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box; Saves a Metal Receipt voucher from the customer</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4546">CustomerTransaction.php:4546</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4964">CustomerTransaction.php:4964</span></td>
+</tr>
+<tr>
+<td>Metal Receipt voucher not found.</td>
+<td>Cancels a Metal Receipt voucher; Saves a Metal Receipt voucher from the customer</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4675">CustomerTransaction.php:4675</span>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4729">CustomerTransaction.php:4729</span></td>
+</tr>
+<tr>
+<td>Failed to save Metal Receipt.</td>
+<td>Saves a Metal Receipt voucher from the customer</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4714">CustomerTransaction.php:4714</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box has already been used in a Metal Receipt Return voucher.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4928">CustomerTransaction.php:4928</span></td>
+</tr>
+<tr>
+<td>This Ornament Sale Voucher has already been used in a Metal Receipt Return voucher.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 4940">CustomerTransaction.php:4940</span></td>
+</tr>
+<tr>
+<td>Failed to save Metal Receipt Return.</td>
+<td>Saves a Metal Receipt Return voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 5092">CustomerTransaction.php:5092</span></td>
+</tr>
+<tr>
+<td>Metal Receipt Return voucher not found.</td>
+<td>Cancels a Metal Receipt Return voucher</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 5107">CustomerTransaction.php:5107</span></td>
+</tr>
+<tr>
+<td>Failed to cancel Metal Receipt Return.</td>
+<td>Cancels a Metal Receipt Return voucher</td>
+<td><span class="src" title="app/Controllers/CustomerTransaction.php line 5132">CustomerTransaction.php:5132</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="12-job-work.html"><span>Previous</span>1.12 Job Work</a>
+    <a class="next" href="14-supplier-transactions.html"><span>Next</span>1.14 Supplier Transaction</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#read-the-party-ledger">Read the party ledger</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#customer-transactions">Customer Transactions</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.03 Banking Master — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html" class="active" aria-current="page">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="303-banking-master"><a class="anchor" href="#303-banking-master" aria-hidden="true">#</a>3.03 Banking Master</h1>
+<p><strong>Menu:</strong> Masters → Banking Master  ·  <strong>Page:</strong> <code>/master/manage_banking</code>  ·  <strong>Permission:</strong> <code>masters.banking.view</code>  ·  <strong>Saved in:</strong> <code>mst_banking</code></p>
+<p>The company&#39;s own bank accounts. Bank statements are uploaded against one of these accounts in Banking Module, and banking entries appear in party ledgers.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-banking.png"><img src="../images/masters/master-manage-banking.png" alt="Banking Master — list page" loading="lazy"></a><figcaption>Banking Master — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bank Name</td>
+<td><code>bank_name</code></td>
+<td>Yes</td>
+<td>Banking Module (4), Bullion Department (4), Customer Transactions (4), Supplier Transaction (4), Banking Statement (3)</td>
+<td>Shown in Banking Module and in party ledgers.</td>
+</tr>
+<tr>
+<td>Account Name</td>
+<td><code>account_name</code></td>
+<td>Yes</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+<tr>
+<td>Account Type</td>
+<td><code>account_type</code></td>
+<td>Yes</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+<tr>
+<td>IFSC Code</td>
+<td><code>ifsc_code</code></td>
+<td>Yes</td>
+<td>Banking Module (2)</td>
+<td>Checked for the IFSC format.</td>
+</tr>
+<tr>
+<td>MICR Code</td>
+<td><code>micr_code</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+<tr>
+<td>Account Number</td>
+<td><code>account_number</code></td>
+<td>Yes</td>
+<td>Banking Module (3), Banking Statement (3)</td>
+<td>9 to 18 digits. Shown in Banking Module.</td>
+</tr>
+<tr>
+<td>Branch Name</td>
+<td><code>branch_name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Bank Registration No. / CRN</td>
+<td><code>registration_no</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+<tr>
+<td>Opening Balance</td>
+<td><code>opening_balance</code></td>
+<td>Yes</td>
+<td>Banking Module (1), Banking Statement (1)</td>
+<td>Starting balance for the statement running balance.</td>
+</tr>
+<tr>
+<td>Financial Year</td>
+<td><code>financial_year</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Format like 2026-27.</td>
+</tr>
+<tr>
+<td>Last transaction balance</td>
+<td><code>last_transaction_balance</code></td>
+<td>No</td>
+<td>Banking Module (3), Banking Statement (2)</td>
+<td>Set by the system from the last uploaded statement.</td>
+</tr>
+<tr>
+<td>Cancelled cheque key</td>
+<td><code>cancelled_cheque_key</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Uploaded cancelled cheque (file).</td>
+</tr>
+<tr>
+<td>Cancelled cheque name</td>
+<td><code>cancelled_cheque_name</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>All required fields must be filled; opening balance must be a number; financial year like 2026-27; IFSC must be valid; account number 9 to 18 digits (<span class="src" title="app/Controllers/Master.php line 658">Master.php:658</span>).</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="banking-master-list-page"><a class="anchor" href="#banking-master-list-page" aria-hidden="true">#</a>Banking Master (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-banking/master-manage-banking-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-banking__row-actions.png"><img src="../images/masters/master-manage-banking__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Banking Master</td>
+<td>View (<code>/master/banking_modal?form_type=view&amp;banking_id={id}</code>), Edit (<code>/master/banking_modal?form_type=edit&amp;banking_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-banking__add.png"><img src="../images/masters/master-manage-banking__add.png" alt="Banking Master — add form" loading="lazy"></a><figcaption>Banking Master — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-banking-add/master-manage-banking-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-banking-add/master-manage-banking-add-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Nothing: this master does not point to any other master.</p>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Banking Module</td>
+<td>5</td>
+<td>Manage banking statement, Review banking statement (save), Upload banking statement, Upload banking statement (save), View banking statement</td>
+</tr>
+<tr>
+<td>Customer Transactions</td>
+<td>2</td>
+<td>Build metal labour RTGS ledger data, Build metal to metal ledger data</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>2</td>
+<td>Build metal labour RTGS ledger data, Build metal to metal ledger data</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>1</td>
+<td>Bullion party ledger view data</td>
+</tr>
+<tr>
+<td>Masters</td>
+<td>1</td>
+<td>Raw material (save)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_banking_memory</code></td>
+<td><code>banking_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_banking_statement</code></td>
+<td><code>banking_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_banking_statement_txn</code></td>
+<td><code>banking_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>3 of these 3 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>Banking Master has a Delete. Deleting an account that already has uploaded statements leaves those statements pointing at nothing (no foreign key). Prefer Inactive.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_banking</code></strong></p>
+<ul>
+<li><code>bank_name</code>: <span class="src" title="app/Controllers/BankingStatement.php line 42">BankingStatement.php:42</span> <code>upload_banking_statement</code>; <span class="src" title="app/Controllers/BankingStatement.php line 64">BankingStatement.php:64</span> <code>validateBankMatch</code>; <span class="src" title="app/Helpers/general_helper.php line 1781">general_helper.php:1781</span> <code>bullionPartyLedgerExcel</code>; <span class="src" title="app/Models/BankingStatementModel.php line 203">BankingStatementModel.php:203</span> <code>getStatementById</code>; <span class="src" title="app/Models/BankingStatementModel.php line 188">BankingStatementModel.php:188</span> <code>getStatementList</code>; <span class="src" title="app/Models/BullionModel.php line 679">BullionModel.php:679</span> <code>getBankingEntriesByBullionVoucher</code>; <span class="src" title="app/Models/CustomerTransactionModel.php line 552">CustomerTransactionModel.php:552</span> <code>getMetalLabourRtgsLedgerReceipts</code>; <span class="src" title="app/Models/CustomerTransactionModel.php line 650">CustomerTransactionModel.php:650</span> <code>getMetalToMetalLedgerReceipts</code>; <span class="src" title="app/Models/SupplierTransactionModel.php line 627">SupplierTransactionModel.php:627</span> <code>getMetalLabourRtgsLedgerReceipts</code>; <span class="src" title="app/Models/SupplierTransactionModel.php line 735">SupplierTransactionModel.php:735</span> <code>getMetalToMetalLedgerReceipts</code>; <span class="src" title="app/Views/banking_statement/manage_banking_statement.php line 31">manage_banking_statement.php:31</span> <code>(top)</code>; <span class="src" title="app/Views/banking_statement/upload_banking_statement.php line 22">upload_banking_statement.php:22</span> <code>(top)</code> … +11 more</li>
+<li><code>account_name</code>: <span class="src" title="app/Views/master/banking/add_edit_banking.php line 20">add_edit_banking.php:20</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/banking_print.php line 69">banking_print.php:69</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/manage_banking.php line 46">manage_banking.php:46</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 4">view_banking.php:4</span> <code>(top)</code></li>
+<li><code>account_type</code>: <span class="src" title="app/Views/master/banking/add_edit_banking.php line 29">add_edit_banking.php:29</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/banking_print.php line 70">banking_print.php:70</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/manage_banking.php line 47">manage_banking.php:47</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 5">view_banking.php:5</span> <code>(top)</code></li>
+<li><code>ifsc_code</code>: <span class="src" title="app/Controllers/BankingStatement.php line 54">BankingStatement.php:54</span> <code>upload_banking_statement</code>; <span class="src" title="app/Controllers/BankingStatement.php line 63">BankingStatement.php:63</span> <code>validateBankMatch</code>; <span class="src" title="app/Views/master/banking/add_edit_banking.php line 48">add_edit_banking.php:48</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/banking_print.php line 72">banking_print.php:72</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/manage_banking.php line 49">manage_banking.php:49</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 7">view_banking.php:7</span> <code>(top)</code></li>
+<li><code>micr_code</code>: <span class="src" title="app/Views/master/banking/add_edit_banking.php line 53">add_edit_banking.php:53</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/banking_print.php line 73">banking_print.php:73</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 8">view_banking.php:8</span> <code>(top)</code></li>
+<li><code>account_number</code>: <span class="src" title="app/Controllers/BankingStatement.php line 65">BankingStatement.php:65</span> <code>validateBankMatch</code>; <span class="src" title="app/Models/BankingStatementModel.php line 203">BankingStatementModel.php:203</span> <code>getStatementById</code>; <span class="src" title="app/Models/BankingStatementModel.php line 188">BankingStatementModel.php:188</span> <code>getStatementList</code>; <span class="src" title="app/Views/banking_statement/manage_banking_statement.php line 32">manage_banking_statement.php:32</span> <code>(top)</code>; <span class="src" title="app/Views/banking_statement/upload_banking_statement.php line 22">upload_banking_statement.php:22</span> <code>(top)</code>; <span class="src" title="app/Views/banking_statement/view_banking_statement.php line 30">view_banking_statement.php:30</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/add_edit_banking.php line 38">add_edit_banking.php:38</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/banking_print.php line 71">banking_print.php:71</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/manage_banking.php line 48">manage_banking.php:48</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 6">view_banking.php:6</span> <code>(top)</code></li>
+<li><code>registration_no</code>: <span class="src" title="app/Views/master/banking/add_edit_banking.php line 86">add_edit_banking.php:86</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/banking_print.php line 75">banking_print.php:75</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/manage_banking.php line 51">manage_banking.php:51</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 10">view_banking.php:10</span> <code>(top)</code></li>
+<li><code>opening_balance</code>: <span class="src" title="app/Controllers/BankingStatement.php line 729">BankingStatement.php:729</span> <code>review_banking_statement_submit</code>; <span class="src" title="app/Models/BankingStatementModel.php line 90">BankingStatementModel.php:90</span> <code>getExistingSignatures</code>; <span class="src" title="app/Models/BankingStatementModel.php line 126">BankingStatementModel.php:126</span> <code>getExistingTotals</code>; <span class="src" title="app/Models/BankingStatementModel.php line 96">BankingStatementModel.php:96</span> <code>getOpeningInfo</code>; <span class="src" title="app/Models/BankingStatementModel.php line 135">BankingStatementModel.php:135</span> <code>rollForwardBalance</code>; <span class="src" title="app/Views/banking_statement/review_banking_statement.php line 107">review_banking_statement.php:107</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/add_edit_banking.php line 62">add_edit_banking.php:62</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 11">view_banking.php:11</span> <code>(top)</code></li>
+<li><code>last_transaction_balance</code>: <span class="src" title="app/Controllers/BankingStatement.php line 730">BankingStatement.php:730</span> <code>review_banking_statement_submit</code>; <span class="src" title="app/Models/BankingStatementModel.php line 127">BankingStatementModel.php:127</span> <code>getExistingTotals</code>; <span class="src" title="app/Models/BankingStatementModel.php line 154">BankingStatementModel.php:154</span> <code>getLastTransactionBalance</code>; <span class="src" title="app/Models/BankingStatementModel.php line 188">BankingStatementModel.php:188</span> <code>getStatementList</code>; <span class="src" title="app/Models/BankingStatementModel.php line 136">BankingStatementModel.php:136</span> <code>rollForwardBalance</code>; <span class="src" title="app/Views/banking_statement/manage_banking_statement.php line 34">manage_banking_statement.php:34</span> <code>(top)</code>; <span class="src" title="app/Views/banking_statement/review_banking_statement.php line 104">review_banking_statement.php:104</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/add_edit_banking.php line 72">add_edit_banking.php:72</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 13">view_banking.php:13</span> <code>(top)</code></li>
+<li><code>cancelled_cheque_key</code>: <span class="src" title="app/Views/master/banking/add_edit_banking.php line 96">add_edit_banking.php:96</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 17">view_banking.php:17</span> <code>(top)</code></li>
+<li><code>cancelled_cheque_name</code>: <span class="src" title="app/Views/master/banking/add_edit_banking.php line 100">add_edit_banking.php:100</span> <code>(top)</code>; <span class="src" title="app/Views/master/banking/view_banking.php line 22">view_banking.php:22</span> <code>(top)</code></li>
+</ul>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="02-ledger-configuration.html"><span>Previous</span>3.02 Ledger Configuration</a>
+    <a class="next" href="04-banking-transaction-tag.html"><span>Next</span>3.04 Banking Transaction Tag</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#banking-master-list-page">Banking Master (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

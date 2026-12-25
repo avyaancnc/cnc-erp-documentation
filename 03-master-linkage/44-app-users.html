@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.44 App Users — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group" open><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html" class="active" aria-current="page">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="344-app-users"><a class="anchor" href="#344-app-users" aria-hidden="true">#</a>3.44 App Users</h1>
+<p><strong>Menu:</strong> User Management → Manage App Users  ·  <strong>Page:</strong> <code>/setting/manage_app_users</code>  ·  <strong>Permission:</strong> <code>masters.app_user.view</code>  ·  <strong>Saved in:</strong> <code>mst_app_users</code></p>
+<p>Logins for the customer mobile app. Each app user belongs to a party and has an app user role.</p>
+<figure><a class="zoom" href="../images/user-management/setting-manage-app-users.png"><img src="../images/user-management/setting-manage-app-users.png" alt="App Users — list page" loading="lazy"></a><figcaption>App Users — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App user code</td>
+<td><code>app_user_code</code></td>
+<td>Yes</td>
+<td>Setting (3), Settings (3), AppUserRole (1), Mobile App (API) (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>User Name</td>
+<td><code>user_name</code></td>
+<td>Yes</td>
+<td>Assembly Batch (13), Setting (3), Settings (3), App Orders (2), Mobile App (API) (2), App Customer Experience (1) +4 more</td>
+<td></td>
+</tr>
+<tr>
+<td>Mobile Number</td>
+<td><code>mobile_number</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (3), Settings (3), App Customer Experience (1), App Orders (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Email ID</td>
+<td><code>email_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>System Password</td>
+<td><code>password</code></td>
+<td>Yes</td>
+<td>Settings (3), Masters (1), Mobile App (API) (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Reset otp hash</td>
+<td><code>reset_otp_hash</code></td>
+<td>No</td>
+<td>Mobile App (API) (2)</td>
+<td>The one-time code mailed by Forgot Password in the app, stored hashed (<span class="src" title="app/Controllers/Api/V1/Auth.php line 174">Auth.php:174</span>). Cleared when the password is reset (<span class="src" title="app/Controllers/Api/V1/Auth.php line 236">Auth.php:236</span>).</td>
+</tr>
+<tr>
+<td>Reset otp sent at</td>
+<td><code>reset_otp_sent_at</code></td>
+<td>No</td>
+<td>Mobile App (API) (2)</td>
+<td>When that code was mailed.</td>
+</tr>
+<tr>
+<td>Reset otp expires at</td>
+<td><code>reset_otp_expires_at</code></td>
+<td>No</td>
+<td>Mobile App (API) (2)</td>
+<td>The code works for 10 minutes (<span class="src" title="app/Controllers/Api/V1/Auth.php line 26">Auth.php:26</span>).</td>
+</tr>
+<tr>
+<td>Reset otp attempts</td>
+<td><code>reset_otp_attempts</code></td>
+<td>No</td>
+<td>Mobile App (API) (2)</td>
+<td>Wrong tries with the code; after 5 it stops working (<span class="src" title="app/Controllers/Api/V1/Auth.php line 28">Auth.php:28</span>).</td>
+</tr>
+<tr>
+<td>Party</td>
+<td><code>party_id</code></td>
+<td>No</td>
+<td>Link to <a href="01-party.html">Party</a></td>
+<td>Pick one from the Party master.</td>
+</tr>
+<tr>
+<td>App user role</td>
+<td><code>app_user_role_id</code></td>
+<td>No</td>
+<td>Link to <a href="45-app-user-roles.html">App User Roles</a></td>
+<td>Pick one from the App User Roles master.</td>
+</tr>
+<tr>
+<td>Deletion requested at</td>
+<td><code>deletion_requested_at</code></td>
+<td>No</td>
+<td>Settings (2)</td>
+<td>When the user asked in the app for the account to be deleted. The list shows a “Deletion requested” badge (<span class="src" title="app/Views/setting/app_user/manage_app_users.php line 63">manage_app_users.php:63</span>); saving the user as Active clears it (<span class="src" title="app/Controllers/Setting.php line 774">Setting.php:774</span>).</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="manage-app-users-list-page"><a class="anchor" href="#manage-app-users-list-page" aria-hidden="true">#</a>Manage App Users (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-app-users/setting-manage-app-users-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/user-management/setting-manage-app-users__row-actions.png"><img src="../images/user-management/setting-manage-app-users__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>App User</td>
+<td>View (<code>/setting/app_user_modal?form_type=view&amp;app_user_id={id}</code>), Edit (<code>/setting/app_user_modal?form_type=edit&amp;app_user_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/user-management/setting-manage-app-users__add.png"><img src="../images/user-management/setting-manage-app-users__add.png" alt="App Users — add form" loading="lazy"></a><figcaption>App Users — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-app-users-add/setting-manage-app-users-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-app-users-add/setting-manage-app-users-add-2.png" alt="Generate" title="Generate" loading="lazy"></td>
+<td>Generate</td>
+<td>popup</td>
+<td>Fills in a random password.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-app-users-add/setting-manage-app-users-add-3.png" alt="Copy" title="Copy" loading="lazy"></td>
+<td>Copy</td>
+<td>popup</td>
+<td>Copies the password. Copy it before you save: it is stored securely and cannot be seen later.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-app-users-add/setting-manage-app-users-add-4.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Create the Party (customer) and the App User Role first.</p>
+<p><strong>Needed to create a record</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="01-party.html">Party</a></td>
+<td><code>mst_app_users.party_id</code></td>
+<td>Masters → Party</td>
+</tr>
+<tr>
+<td><a href="45-app-user-roles.html">App User Roles</a></td>
+<td><code>mst_app_users.app_user_role_id</code></td>
+<td>User Management → Manage App User Roles</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mobile App (API)</td>
+<td>4</td>
+<td>Change password, Forgot password, Login, Reset password</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>3</td>
+<td>App user (popup), App user (save), Manage app users</td>
+</tr>
+<tr>
+<td>App Orders</td>
+<td>2</td>
+<td>Orders page, View</td>
+</tr>
+<tr>
+<td>App Customer Experience</td>
+<td>1</td>
+<td>Experiences page</td>
+</tr>
+<tr>
+<td>AppUserRole</td>
+<td>1</td>
+<td>Delete app user role</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_app_device</code></td>
+<td><code>app_user_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_app_experience</code></td>
+<td><code>app_user_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_app_notification</code></td>
+<td><code>app_user_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_app_order</code></td>
+<td><code>app_user_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_app_wishlist</code></td>
+<td><code>app_user_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_purchase_order</code></td>
+<td><code>app_user_id</code></td>
+<td>Yes</td>
+</tr>
+</tbody></table></div>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>There is no Delete. Set the user Inactive to stop it: the app refuses the login (<span class="src" title="app/Controllers/Api/V1/Auth.php line 60">Auth.php:60</span>) and every request with an old token (<span class="src" title="app/Filters/ApiAuthGuard.php line 50">ApiAuthGuard.php:50</span>). Saving the user as Active again clears a deletion request.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_app_users</code></strong></p>
+<ul>
+<li><code>app_user_code</code>: <span class="src" title="app/Controllers/Api/V1/Auth.php line 83">Auth.php:83</span> <code>login</code>; <span class="src" title="app/Controllers/Setting.php line 786">Setting.php:786</span> <code>app_user_submit</code>; <span class="src" title="app/Models/MasterModel.php line 1505">MasterModel.php:1505</span> <code>countAppUserData</code>; <span class="src" title="app/Models/MasterModel.php line 1437">MasterModel.php:1437</span> <code>getAppUserData</code>; <span class="src" title="app/Views/setting/app_user/add_edit_app_user.php line 12">add_edit_app_user.php:12</span> <code>(top)</code>; <span class="src" title="app/Views/setting/app_user/manage_app_users.php line 51">manage_app_users.php:51</span> <code>(top)</code>; <span class="src" title="app/Views/setting/app_user/view_app_user.php line 3">view_app_user.php:3</span> <code>(top)</code></li>
+<li><code>user_name</code>: <span class="src" title="app/Controllers/Api/V1/Auth.php line 180">Auth.php:180</span> <code>forgotPassword</code>; <span class="src" title="app/Controllers/Api/V1/Auth.php line 84">Auth.php:84</span> <code>login</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 314">AssemblyBatch.php:314</span> <code>splitVendorLedger</code>; <span class="src" title="app/Controllers/Setting.php line 710">Setting.php:710</span> <code>app_user_submit</code>; <span class="src" title="app/Models/AccessoryModel.php line 1048">AccessoryModel.php:1048</span> <code>getAccessoryTransactionHistoryForItem</code>; <span class="src" title="app/Models/AppExperienceModel.php line 46">AppExperienceModel.php:46</span> <code>getPage</code>; <span class="src" title="app/Models/AppOrderModel.php line 482">AppOrderModel.php:482</span> <code>getErpOrders</code>; <span class="src" title="app/Models/AppOrderModel.php line 597">AppOrderModel.php:597</span> <code>getOrderForMail</code>; <span class="src" title="app/Models/AssemblyBatchModel.php line 233">AssemblyBatchModel.php:233</span> <code>getAssemblyDailyTransactions</code>; <span class="src" title="app/Models/AssemblyBatchModel.php line 379">AssemblyBatchModel.php:379</span> <code>getAssemblyReportVendors</code>; <span class="src" title="app/Models/AssemblyBatchModel.php line 722">AssemblyBatchModel.php:722</span> <code>getAssemblyTransactionsByRefNo</code>; <span class="src" title="app/Models/AssemblyBatchModel.php line 415">AssemblyBatchModel.php:415</span> <code>getAssemblyVendorLedger</code> … +11 more</li>
+<li><code>mobile_number</code>: <span class="src" title="app/Models/AppExperienceModel.php line 46">AppExperienceModel.php:46</span> <code>getPage</code>; <span class="src" title="app/Models/AppOrderModel.php line 597">AppOrderModel.php:597</span> <code>getOrderForMail</code>; <span class="src" title="app/Models/MasterModel.php line 1437">MasterModel.php:1437</span> <code>getAppUserData</code>; <span class="src" title="app/Models/MasterModel.php line 1456">MasterModel.php:1456</span> <code>getAppUserLoginData</code></li>
+<li><code>password</code>: <span class="src" title="app/Models/MasterModel.php line 1455">MasterModel.php:1455</span> <code>getAppUserData</code>; <span class="src" title="app/Models/MasterModel.php line 1484">MasterModel.php:1484</span> <code>getAppUserDeletionRequests</code>; <span class="src" title="app/Models/MasterModel.php line 1488">MasterModel.php:1488</span> <code>getAppUserPasswordHash</code>; <span class="src" title="app/Models/MasterModel.php line 1433">MasterModel.php:1433</span> <code>updateSizeData</code></li>
+<li><code>reset_otp_hash</code>: <span class="src" title="app/Controllers/Api/V1/Auth.php line 174">Auth.php:174</span> <code>forgotPassword</code>; <span class="src" title="app/Controllers/Api/V1/Auth.php line 220">Auth.php:220</span> <code>resetPassword</code></li>
+<li><code>reset_otp_sent_at</code>: <span class="src" title="app/Controllers/Api/V1/Auth.php line 168">Auth.php:168</span> <code>forgotPassword</code>; <span class="src" title="app/Controllers/Api/V1/Auth.php line 235">Auth.php:235</span> <code>resetPassword</code></li>
+<li><code>reset_otp_expires_at</code>: <span class="src" title="app/Controllers/Api/V1/Auth.php line 176">Auth.php:176</span> <code>forgotPassword</code>; <span class="src" title="app/Controllers/Api/V1/Auth.php line 221">Auth.php:221</span> <code>resetPassword</code></li>
+<li><code>reset_otp_attempts</code>: <span class="src" title="app/Controllers/Api/V1/Auth.php line 177">Auth.php:177</span> <code>forgotPassword</code>; <span class="src" title="app/Controllers/Api/V1/Auth.php line 223">Auth.php:223</span> <code>resetPassword</code></li>
+<li><code>deletion_requested_at</code>: <span class="src" title="app/Controllers/Setting.php line 775">Setting.php:775</span> <code>app_user_submit</code>; <span class="src" title="app/Models/MasterModel.php line 1475">MasterModel.php:1475</span> <code>getAppUserDeletionRequests</code></li>
+</ul>
+</details>
+
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: The route auth/deleteaccount points to Auth::deleteAccount (<span class="src" title="app/Config/Routes.php line 1180">Routes.php:1180</span>), but app/Controllers/Api/V1/Auth.php has no such method, and no code sets deletion_requested_at. The API docs describe it (<span class="src" title="app/Controllers/Api/V1/Docs.php line 158">Docs.php:158</span>). Is the delete-account code still to be added?</li>
+</ul>
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="43-terminals.html"><span>Previous</span>3.43 Terminals</a>
+    <a class="next" href="45-app-user-roles.html"><span>Next</span>3.45 App User Roles</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#manage-app-users-list-page">Manage App Users (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

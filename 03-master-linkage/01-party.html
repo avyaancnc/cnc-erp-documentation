@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.01 Party — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html" class="active" aria-current="page">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="301-party"><a class="anchor" href="#301-party" aria-hidden="true">#</a>3.01 Party</h1>
+<p><strong>Menu:</strong> Masters → Party  ·  <strong>Page:</strong> <code>/master/manage_party</code>  ·  <strong>Permission:</strong> <code>masters.party.view</code>  ·  <strong>Saved in:</strong> <code>mst_party</code>, <code>mst_party_delivery_address</code>, <code>mst_party_hm_setting</code>, <code>mst_party_collection_mapping</code>, <code>mst_party_wastage</code>, <code>mst_party_ledger_setting</code></p>
+<p>Every outside business the ERP deals with is a Party: customers, suppliers, job workers, bullion vendors, testing and hallmark vendors, accessory and assembly vendors, and couriers. A party is set up in up to 6 steps (Add Party, Delivery Address, HM Setting, Map Collection, Set Wastage, Ledger Configuration). Customers and Suppliers need all 6; every other type needs only Add Party and Delivery Address (<span class="src" title="app/Models/MasterModel.php line 3725">MasterModel.php:3725</span>).</p>
+<p>A new party is saved as <strong>Inactive</strong> with setup <strong>Pending</strong>. It becomes Active by itself when the last required step is saved, and goes back to Pending and Inactive if a required step&#39;s data is removed (<span class="src" title="app/Models/MasterModel.php line 3753">MasterModel.php:3753</span>). Inactive parties do not appear in voucher dropdowns.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-party.png"><img src="../images/masters/master-manage-party.png" alt="Party — list page" loading="lazy"></a><figcaption>Party — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<p><strong>Step 1 — Add Party</strong> (<code>mst_party</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party Name</td>
+<td><code>party_name</code></td>
+<td>Yes</td>
+<td>Job Work (70), Accessory (53), Dispatch (46), Customer Transactions (45), Supplier Transaction (42), Bullion Department (41) +26 more</td>
+<td>Must be unique (<span class="src" title="app/Controllers/Master.php line 3194">Master.php:3194</span>).</td>
+</tr>
+<tr>
+<td>Party Type</td>
+<td><code>party_type</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Decides which setup steps are needed and which screens list the party. One of 9 types.</td>
+</tr>
+<tr>
+<td>Is In-house Vendor?</td>
+<td><code>is_inhouse_vendor</code></td>
+<td>No</td>
+<td>Accessory (36), Assembly Batch (15), Assembly Dispatch (3), Job Work (1), Masters (1)</td>
+<td>Shown only for Accessory Vendor and Assembly Vendor. Separates in-house from outside vendors in Accessory and Assembly screens.</td>
+</tr>
+<tr>
+<td>Allowed Job Work Wastage?</td>
+<td><code>is_job_work_wastage_allowed</code></td>
+<td>No</td>
+<td>Job Work (7), Masters (2)</td>
+<td>Shown only for Customer. Yes = Set Wastage shows a Job Work Wastage column, and the party is offered in Job Work (<span class="src" title="app/Controllers/JobWork.php line 591">JobWork.php:591</span>).</td>
+</tr>
+<tr>
+<td>Allowed Dispatch CMS?</td>
+<td><code>is_dispatch_cms_allowed</code></td>
+<td>No</td>
+<td>Dispatch (1)</td>
+<td>Shown only for Customer and Supplier. Yes = Set Wastage shows the Casted Material (CMS) table, and the party is offered for CMS dispatch (<span class="src" title="app/Controllers/Dispatch.php line 3067">Dispatch.php:3067</span>).</td>
+</tr>
+<tr>
+<td>Allowed Own Sample In/Out?</td>
+<td><code>is_own_sample_in_out_allowed</code></td>
+<td>No</td>
+<td>Own Sample In/Out (4)</td>
+<td>Yes = the party can be chosen as vendor in Own Sample In/Out (<span class="src" title="app/Controllers/OwnSamples.php line 270">OwnSamples.php:270</span>).</td>
+</tr>
+<tr>
+<td>Allowed TPS In/Out?</td>
+<td><code>is_tps_in_out_allowed</code></td>
+<td>No</td>
+<td>Third Party Sample In/Out (5)</td>
+<td>Yes = the party is listed in Third Party Sample In/Out (<span class="src" title="app/Controllers/ThirdPartySamples.php line 69">ThirdPartySamples.php:69</span>).</td>
+</tr>
+<tr>
+<td>Allowed Approval Metal In/Out?</td>
+<td><code>is_approval_metal_in_out_allowed</code></td>
+<td>No</td>
+<td>Approval Metal In/Out (5)</td>
+<td>Yes = the party is listed in Approval Metal In/Out (<span class="src" title="app/Controllers/MetalApprovals.php line 96">MetalApprovals.php:96</span>).</td>
+</tr>
+<tr>
+<td>Parent Party</td>
+<td><code>parent_party_id</code></td>
+<td>No</td>
+<td>Job Work (8), Masters (7), Customer Transactions (6), Vouchers (Inward / Approval / TP Sample) (6), Customer Repair (5), Approval Metal In/Out (4) +3 more</td>
+<td>Makes this party a branch of another party. Many dropdowns (Third Party Sample, Approval Metal, Customer Repair) list only main parties, not branches.</td>
+</tr>
+<tr>
+<td>Branch Name</td>
+<td><code>branch_name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Branch name shown next to the party name in Job Work and Customer/Supplier screens.</td>
+</tr>
+<tr>
+<td>Address Line1</td>
+<td><code>address_line1</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>Address Line2</td>
+<td><code>address_line2</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>State</td>
+<td><code>state_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td><code>mobile</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Email ID</td>
+<td><code>email_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>PAN No.</td>
+<td><code>pan_number</code></td>
+<td>Yes</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+<tr>
+<td>GST No.</td>
+<td><code>gst_number</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Delivery details</td>
+<td><code>delivery_details</code></td>
+<td>No</td>
+<td>Customer Transactions (2), Job Work (2), Mobile App (API) (2), Supplier Transaction (2)</td>
+<td>Old field, saved empty for new parties.</td>
+</tr>
+<tr>
+<td>Setup status</td>
+<td><code>setup_status</code></td>
+<td>No</td>
+<td>Customer Transactions (2), Mobile App (API) (2), Supplier Transaction (2)</td>
+<td>Set by the system: pending or complete. Not typed by the user.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 2 — Delivery Address</strong> (<code>mst_party_delivery_address</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party (set automatically)</td>
+<td><code>party_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Party record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>Delivery Address 1</td>
+<td><code>address_line_1</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (4), Dispatch (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>Delivery Address 2</td>
+<td><code>address_line_2</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (3), Dispatch (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>Delivery Address 3</td>
+<td><code>address_line_3</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (4), Dispatch (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>Refer Name</td>
+<td><code>refer_name</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (4), Dispatch (2), App Order (1), Email (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Short Code</td>
+<td><code>short_code</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (4), Dispatch (2)</td>
+<td></td>
+</tr>
+<tr>
+<td>Delivery address</td>
+<td><code>delivery_address</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (7), Dispatch (3), App Order (1), App Orders (1), Email (1)</td>
+<td>Each address line must be 3 to 28 characters. Used for app orders and dispatch.</td>
+</tr>
+<tr>
+<td>Is default</td>
+<td><code>is_default</code></td>
+<td>No</td>
+<td>Mobile App (API) (7), Dispatch (3)</td>
+<td>The default address is pre-selected for app orders and dispatch.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 3 — HM Setting</strong> (<code>mst_party_hm_setting</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party (set automatically)</td>
+<td><code>party_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Party record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>HM Charges Per Pc</td>
+<td><code>hm_charges_per_pc</code></td>
+<td>Yes</td>
+<td>Supplier Transaction (7), Customer Transactions (5), Dispatch (1), Job Work (1)</td>
+<td>Hallmarking charge per piece, used in Ornament Sale / Purchase.</td>
+</tr>
+<tr>
+<td>HM Charges</td>
+<td><code>hm_charges_type</code></td>
+<td>No</td>
+<td>Supplier Transaction (8), Customer Transactions (7)</td>
+<td>Whether HM charges are inclusive or exclusive in Customer/Supplier vouchers.</td>
+</tr>
+<tr>
+<td>Stone Charges</td>
+<td><code>stone_charges_type</code></td>
+<td>No</td>
+<td>Supplier Transaction (8), Customer Transactions (7)</td>
+<td>Whether stone charges are inclusive or exclusive in Customer/Supplier vouchers.</td>
+</tr>
+<tr>
+<td>HM Applicable for Job Work</td>
+<td><code>hm_applicable_for_jobwork</code></td>
+<td>No</td>
+<td>Job Work (2)</td>
+<td>Saved, but no screen outside Masters reads it yet.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 4 — Map Collection</strong> (<code>mst_party_collection_mapping</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party (set automatically)</td>
+<td><code>party_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Party record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td><code>collection_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="16-collection.html">Collection</a></td>
+<td>Which collections the party deals in. Set Wastage lists only these.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 5 — Set Wastage</strong> (<code>mst_party_wastage</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party (set automatically)</td>
+<td><code>party_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Party record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td><code>collection_id</code></td>
+<td>No</td>
+<td>Link to <a href="16-collection.html">Collection</a></td>
+<td>The collection this wastage row is for. Empty on Casted Material (CMS) rows.</td>
+</tr>
+<tr>
+<td>Casted material type</td>
+<td><code>casted_material_type_id</code></td>
+<td>No</td>
+<td>Link to <a href="25-casted-material-type.html">Casted Material Type</a></td>
+<td>For Casted Material (CMS) rows instead of collection rows.</td>
+</tr>
+<tr>
+<td>Wastage</td>
+<td><code>wastage_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="14-wastage.html">Wastage</a></td>
+<td>Main wastage % for this collection. Used in Customer/Supplier vouchers and checked when a dispatch packet is made.</td>
+</tr>
+<tr>
+<td>Job work wastage</td>
+<td><code>job_work_wastage_id</code></td>
+<td>No</td>
+<td>Link to <a href="14-wastage.html">Wastage</a></td>
+<td>Wastage % for Job Work vouchers (only if Job Work Wastage is allowed).</td>
+</tr>
+<tr>
+<td>Labour per gm</td>
+<td><code>labour_per_gm</code></td>
+<td>No</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Labour charge per gram in Customer/Supplier vouchers. Must be empty when the party uses a metal-only ledger format.</td>
+</tr>
+<tr>
+<td>Sale purchase wastage</td>
+<td><code>sale_purchase_wastage_id</code></td>
+<td>No</td>
+<td>Link to <a href="14-wastage.html">Wastage</a></td>
+<td>Saved and loaded with the mapping; no calculation that uses it was found.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Step 6 — Ledger Configuration</strong> (<code>mst_party_ledger_setting</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party (set automatically)</td>
+<td><code>party_id</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Party record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>Ledger configuration</td>
+<td><code>ledger_configuration_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="02-ledger-configuration.html">Ledger Configuration</a></td>
+<td>Which ledger format the party ledger uses.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Party name must be unique (<span class="src" title="app/Controllers/Master.php line 3194">Master.php:3194</span>).</li>
+<li>Map Collection: a Customer or Supplier sees only Collections whose own Party Type is the same (<span class="src" title="app/Controllers/Master.php line 3715">Master.php:3715</span>).</li>
+<li>Set Wastage lists only the Collections mapped in Map Collection (<span class="src" title="app/Controllers/Master.php line 3504">Master.php:3504</span>), so Map Collection must be done first.</li>
+<li>Ledger Configuration lists only configurations of the party&#39;s own type (<span class="src" title="app/Controllers/Master.php line 6398">Master.php:6398</span>).</li>
+<li>“Metal to Metal Ledger”, “Test Ledger” and “METAL TO METAL - SUPPLIER” need Labour Per Gm to be empty. Saving one of these is refused while Set Wastage has a Labour Per Gm value (<span class="src" title="app/Controllers/Master.php line 6421">Master.php:6421</span>).</li>
+<li>Dispatch refuses a packet when the customer has no wastage for the packet&#39;s collection: “Wastage is not set for this customer and collection.” (<span class="src" title="app/Controllers/Dispatch.php line 245">Dispatch.php:245</span>).</li>
+<li>Customer Repair, Own Sample and Third Party Sample refuse a party with no Calculation Purity for the metal&#39;s purity: “Purity mapping is not configured for the selected party.” (<span class="src" title="app/Helpers/general_helper.php line 1446">general_helper.php:1446</span>).</li>
+<li>Default Customer Design Codes (“<design ref>-<item suffix>”) are filled only for <strong>active</strong> main Customers (<span class="src" title="app/Models/MasterModel.php line 2611">MasterModel.php:2611</span>). On Add the party is still Inactive, so nothing is filled; and completing the setup does not fill them either. After the setup is complete, open the party, Edit and Save once — or enter the codes on Customer Design Mapping / Bulk Design Mapping. Without them the customer&#39;s Purchase Orders are refused.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="party-list-page"><a class="anchor" href="#party-list-page" aria-hidden="true">#</a>Party (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-party/master-manage-party-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the Add Party page (Step 1 of the setup wizard).</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-party__row-actions.png"><img src="../images/masters/master-manage-party__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Party</td>
+<td>View (<code>/master/view_party_modal/{id}</code>), Edit (<code>/master/party_modal?form_type=edit&amp;party_id={id}</code>)</td>
+<td>View or edit the party (Step 1).</td>
+</tr>
+<tr>
+<td>Delivery Address</td>
+<td>Manage Address (<code>/master/manage_address?party_id={id}</code>)</td>
+<td>Step 2: add or edit delivery addresses.</td>
+</tr>
+<tr>
+<td>HM Setting</td>
+<td>View (<code>/master/view_hm_setting/{id}</code>), Edit (<code>/master/hm_setting/{id}</code>)</td>
+<td>Step 3: view or edit HM and stone charge settings.</td>
+</tr>
+<tr>
+<td>Map Collection</td>
+<td>View (<code>/master/view_party_collection_mapping/{id}</code>), Edit (<code>/master/party_collection_mapping/{id}</code>)</td>
+<td>Step 4: tick the collections this party deals in.</td>
+</tr>
+<tr>
+<td>Set Wastage</td>
+<td>View (<code>/master/view_party_wastage_mapping/{id}</code>), Edit (<code>/master/party_wastage_mapping/{id}</code>)</td>
+<td>Step 5: wastage and labour per collection.</td>
+</tr>
+<tr>
+<td>Ledger Configuration</td>
+<td>View (<code>/master/view_party_ledger_configuration/{id}</code>), Edit (<code>/master/party_ledger_configuration/{id}</code>)</td>
+<td>Step 6: choose the ledger format.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-party__add.png"><img src="../images/masters/master-manage-party__add.png" alt="Party — add form" loading="lazy"></a><figcaption>Party — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-party-add/master-manage-party-add-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>page</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-party-add/master-manage-party-add-2.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-party-add/master-manage-party-add-3.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Save &amp; Next</td>
+<td>page</td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-1--add-party"><a class="anchor" href="#step-1--add-party" aria-hidden="true">#</a>Step 1 — Add Party</h3>
+<p>Page: <code>/master/add_party</code></p>
+<figure><a class="zoom" href="../images/party-setup/step-1-add-party.png"><img src="../images/party-setup/step-1-add-party.png" alt="Step 1 — Add Party" loading="lazy"></a><figcaption>Step 1 — Add Party</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/step-1-add-party/step-1-add-party-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>page</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-1-add-party/step-1-add-party-2.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-1-add-party/step-1-add-party-3.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Save &amp; Next</td>
+<td>page</td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-2--delivery-address"><a class="anchor" href="#step-2--delivery-address" aria-hidden="true">#</a>Step 2 — Delivery Address</h3>
+<p>Page: <code>/master/manage_address?party_id=1&amp;wizard=1</code></p>
+<figure><a class="zoom" href="../images/party-setup/step-2-delivery-address.png"><img src="../images/party-setup/step-2-delivery-address.png" alt="Step 2 — Delivery Address" loading="lazy"></a><figcaption>Step 2 — Delivery Address</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/step-2-delivery-address/step-2-delivery-address-1.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-2-delivery-address/step-2-delivery-address-2.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Save &amp; Next</td>
+<td>page</td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-3--hm-setting"><a class="anchor" href="#step-3--hm-setting" aria-hidden="true">#</a>Step 3 — HM Setting</h3>
+<p>Page: <code>/master/hm_setting/1?wizard=1</code></p>
+<figure><a class="zoom" href="../images/party-setup/step-3-hm-setting.png"><img src="../images/party-setup/step-3-hm-setting.png" alt="Step 3 — HM Setting" loading="lazy"></a><figcaption>Step 3 — HM Setting</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/step-3-hm-setting/step-3-hm-setting-1.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-3-hm-setting/step-3-hm-setting-2.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Save &amp; Next</td>
+<td>page</td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-4--map-collection"><a class="anchor" href="#step-4--map-collection" aria-hidden="true">#</a>Step 4 — Map Collection</h3>
+<p>Page: <code>/master/party_collection_mapping/1?wizard=1</code></p>
+<figure><a class="zoom" href="../images/party-setup/step-4-map-collection.png"><img src="../images/party-setup/step-4-map-collection.png" alt="Step 4 — Map Collection" loading="lazy"></a><figcaption>Step 4 — Map Collection</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/step-4-map-collection/step-4-map-collection-1.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-4-map-collection/step-4-map-collection-2.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Save &amp; Next</td>
+<td>page</td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-5--set-wastage"><a class="anchor" href="#step-5--set-wastage" aria-hidden="true">#</a>Step 5 — Set Wastage</h3>
+<p>Page: <code>/master/party_wastage_mapping/1?wizard=1</code></p>
+<figure><a class="zoom" href="../images/party-setup/step-5-set-wastage.png"><img src="../images/party-setup/step-5-set-wastage.png" alt="Step 5 — Set Wastage" loading="lazy"></a><figcaption>Step 5 — Set Wastage</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/step-5-set-wastage/step-5-set-wastage-1.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-5-set-wastage/step-5-set-wastage-2.png" alt="Save &amp;amp; Next" title="Save &amp;amp; Next" loading="lazy"></td>
+<td>Save &amp; Next</td>
+<td>page</td>
+<td>Saves this step and opens the next one.</td>
+</tr>
+</tbody></table></div>
+<h3 id="step-6--ledger-configuration"><a class="anchor" href="#step-6--ledger-configuration" aria-hidden="true">#</a>Step 6 — Ledger Configuration</h3>
+<p>Page: <code>/master/party_ledger_configuration/1?wizard=1</code></p>
+<figure><a class="zoom" href="../images/party-setup/step-6-ledger-configuration.png"><img src="../images/party-setup/step-6-ledger-configuration.png" alt="Step 6 — Ledger Configuration" loading="lazy"></a><figcaption>Step 6 — Ledger Configuration</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/step-6-ledger-configuration/step-6-ledger-configuration-1.png" alt="Skip" title="Skip" loading="lazy"></td>
+<td>Skip</td>
+<td>page</td>
+<td>Opens the next step without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/step-6-ledger-configuration/step-6-ledger-configuration-2.png" alt="Save &amp;amp; Finish" title="Save &amp;amp; Finish" loading="lazy"></td>
+<td>Save &amp; Finish</td>
+<td>page</td>
+<td>Saves this step and finishes the setup.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Before Step 1 nothing else is needed (State comes from a fixed list). The later steps need these masters to exist: <strong>Collection</strong> (Steps 4 and 5), <strong>Wastage</strong> (Step 5), <strong>Casted Material Type</strong> (Step 5, CMS rows), <strong>Ledger Configuration</strong> (Step 6). See <a href="../02-sop-new-party.html">Part 2: SOP</a> for the order.</p>
+<p><strong>Needed for the setup steps</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="16-collection.html">Collection</a></td>
+<td><code>mst_party_collection_mapping.collection_id</code></td>
+<td>Masters → Collection</td>
+</tr>
+<tr>
+<td><a href="25-casted-material-type.html">Casted Material Type</a></td>
+<td><code>mst_party_wastage.casted_material_type_id</code></td>
+<td>Masters → Casted Material Type</td>
+</tr>
+<tr>
+<td><a href="14-wastage.html">Wastage</a></td>
+<td><code>mst_party_wastage.wastage_id</code></td>
+<td>Masters → Wastage</td>
+</tr>
+<tr>
+<td><a href="14-wastage.html">Wastage</a></td>
+<td><code>mst_party_wastage.job_work_wastage_id</code></td>
+<td>Masters → Wastage</td>
+</tr>
+<tr>
+<td><a href="14-wastage.html">Wastage</a></td>
+<td><code>mst_party_wastage.sale_purchase_wastage_id</code></td>
+<td>Masters → Wastage</td>
+</tr>
+<tr>
+<td><a href="02-ledger-configuration.html">Ledger Configuration</a></td>
+<td><code>mst_party_ledger_setting.ledger_configuration_id</code></td>
+<td>Masters → Ledger Configuration</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p>Party is the most used master: 30 transaction tables store a party id. Every voucher, sample, repair, dispatch, job work, bullion and accessory entry belongs to a party.</p>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Customer Transactions</td>
+<td>67</td>
+<td>Add edit ornament sale, Add edit ornament sales return, Build RTGS ledger data, Build metal labour RTGS ledger data, Build metal to metal ledger data, Check collection wastage (live lookup), Delete metal receipt, Delete metal receipt return … +35 more</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>67</td>
+<td>Add edit ornament return, Add edit ornament sale, Build RTGS ledger data, Build metal labour RTGS ledger data, Build metal to metal ledger data, Check collection wastage (live lookup), Delete metal receipt, Delete metal receipt return … +32 more</td>
+</tr>
+<tr>
+<td>Job Work</td>
+<td>60</td>
+<td>Add edit labour voucher, Add edit metal in, Add edit metal out, Add edit ornament issue, Add edit ornament return, Build job work entries, Build job work ledger rows, Check collection job work wastage (live lookup) … +41 more</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>51</td>
+<td>Accessory effective purity, Accessory in, Accessory in inhouse, Accessory in preview, Accessory item fine, Accessory labour voucher (save), Accessory locker, Accessory out return … +38 more</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>49</td>
+<td>Add PO item in dispatch packet, Add final courier weight (popup), Add shipment detail (popup), Create dispatch box, Create dispatch packet (popup), Create metal CMS packet (popup), Create new dispatch packet, Create ornament purchase packet (popup) … +36 more</td>
+</tr>
+<tr>
+<td>Assembly Batch</td>
+<td>37</td>
+<td>Accessory txn history (live lookup), Add edit labour voucher, Batch document, Build vendor ledger, Daily report, Daily report data, Daily report export, Daily report print … +24 more</td>
+</tr>
+<tr>
+<td>Own Sample In/Out</td>
+<td>33</td>
+<td>Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload (popup), Dispatch upload data, Get batch details (live lookup) … +25 more</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>27</td>
+<td>Build bullion module data, Build fix rate table data, Bullion party ledger, Bullion party ledger view data, Bullion purchase, Bullion purchase (save), Bullion purchase metal trades, Bullion purchase return … +19 more</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>23</td>
+<td>Assmebly deparment, Batch blanking, Batch blanking machine jobs, Batch cutting, Batch cutting machine jobs, Blanking, Blanking machine jobs, Cutting … +15 more</td>
+</tr>
+<tr>
+<td>Customer Repair</td>
+<td>21</td>
+<td>Add in, Add out, Build weight diff data, Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload … +13 more</td>
+</tr>
+<tr>
+<td>Approval Metal In/Out</td>
+<td>19</td>
+<td>Add in, Add out, Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload (popup) … +11 more</td>
+</tr>
+<tr>
+<td>Mobile App (API)</td>
+<td>19</td>
+<td>Add edit address, Collections, Delete address, Find address, Find party address, Forgot password, Get all address, Get order details by order id … +5 more</td>
+</tr>
+<tr>
+<td>Third Party Sample In/Out</td>
+<td>18</td>
+<td>Add in, Add out, Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload (popup) … +10 more</td>
+</tr>
+<tr>
+<td>Masters</td>
+<td>17</td>
+<td>Accessory purity mapping by purity, Bulk calc purity parties, Bulk design mapping, Bulk design mapping export, Bulk design mapping import, Calculation purity mapping, Customer design mapping, Design (save) … +9 more</td>
+</tr>
+<tr>
+<td>Vouchers (Inward / Approval / TP Sample)</td>
+<td>9</td>
+<td>Add approval metal in, Add approval metal out, Add inward voucher, Add inward voucher item, Add tp sample in, Add tp sample out, Generate voucher items from box with input, Get dispatch box packets (live lookup) … +1 more</td>
+</tr>
+<tr>
+<td>App Orders</td>
+<td>4</td>
+<td>Index, Orders page, View</td>
+</tr>
+<tr>
+<td>Calculation Slip</td>
+<td>4</td>
+<td>Create new calculationslip, Manage calculation slip, Print calculation slip, View calculation slip</td>
+</tr>
+<tr>
+<td>Assembly Dispatch</td>
+<td>3</td>
+<td>Confirm (popup), Index, Save dispatch upload</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>3</td>
+<td>App user (popup), App user (save), Manage app users</td>
+</tr>
+<tr>
+<td>Banking Module</td>
+<td>2</td>
+<td>Get sub categories, View banking statement</td>
+</tr>
+<tr>
+<td>Finish Good Locker</td>
+<td>2</td>
+<td>Get locker boxes, Get locker packets</td>
+</tr>
+<tr>
+<td>Metal Voucher</td>
+<td>2</td>
+<td>Add metal purchase, Send metal for testing (popup)</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>2</td>
+<td>Manage PO item batch report, Upload purchase order</td>
+</tr>
+<tr>
+<td>App Customer Experience</td>
+<td>1</td>
+<td>Experiences page</td>
+</tr>
+<tr>
+<td>Shared page parts</td>
+<td>1</td>
+<td>page template</td>
+</tr>
+</tbody></table></div>
+<p><strong>Other masters that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mst_accessory_item_party_mapping</code> (<a href="10-accessory-item.html">Accessory Item</a>)</td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_accessory_purity_mapping</code> (<a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a>)</td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_app_users</code> (<a href="44-app-users.html">App Users</a>)</td>
+<td><code>party_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>mst_assembly_item_party_mapping</code> (<a href="12-assembly-type.html">Assembly Type</a>)</td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_calculation_purity_mapping</code> (<a href="08-purity.html">Purity</a>)</td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_customer_design_mapping</code> (<a href="06-design.html">Design</a>)</td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_stone_category_rate_mapping</code> (<a href="23-stone-category.html">Stone Category</a>)</td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_stone_type_less_percentage</code> (<a href="22-stone-type.html">Stone Type</a>)</td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_stone_wt_charges</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>users</code> (<a href="41-users.html">Users</a>)</td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>purchase_order_view</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_accessory_labour_voucher</code></td>
+<td><code>accessory_vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_accessory_labour_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_accessory_transaction</code></td>
+<td><code>accessory_vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_accessory_transaction</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_app_order</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_issue</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_issue</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_receipt</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_labour_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_banking_memory</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_banking_statement_txn</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_banking_suggestion</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_metal_trade</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_rate_fixing</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_transactions</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_bullion_transactions</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_calculation_slip</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_repair</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_repair</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_repair</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_transaction_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_transaction_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_transaction_voucher</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_box</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_box</code></td>
+<td><code>courier_vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_packet</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_packet</code></td>
+<td><code>po_customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_hallmark_lot</code></td>
+<td><code>vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_internal_testing_transaction</code></td>
+<td><code>vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_labour_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_labour_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_metal_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_metal_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_metal_voucher</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_approval</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_approval</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_approval</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_metal_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_purchase_order</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_sample_tracking</code></td>
+<td><code>vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_sample_transaction</code></td>
+<td><code>customer_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_sample_transaction</code></td>
+<td><code>vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_sample_transaction</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_transaction_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_transaction_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_transaction_voucher</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_testing</code></td>
+<td><code>vendor_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_third_party_sample</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_third_party_sample</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_third_party_sample</code></td>
+<td><code>delivery_courier_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_voucher</code></td>
+<td><code>party_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_voucher</code></td>
+<td><code>party_branch_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>63 of these 64 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<ul>
+<li>There is no Delete for a party. Make it <strong>Inactive</strong> instead: it disappears from new vouchers and stays on old ones.</li>
+<li>Changing <strong>Party Type</strong> changes which setup steps are required; the status is recalculated on the next step save.</li>
+<li>Removing a required step&#39;s data (for example unticking every collection) sets the party back to Pending and Inactive (<span class="src" title="app/Models/MasterModel.php line 3753">MasterModel.php:3753</span>).</li>
+<li>Renaming a party also changes the name shown on old vouchers and prints that look the name up from this master.</li>
+</ul>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_party</code></strong></p>
+<ul>
+<li><code>party_name</code>: <span class="src" title="app/Controllers/Accessory.php line 1210">Accessory.php:1210</span> <code>_accessoryVendorName</code>; <span class="src" title="app/Controllers/Accessory.php line 1499">Accessory.php:1499</span> <code>_buildAccessoryPartyLedgerData</code>; <span class="src" title="app/Controllers/Accessory.php line 1348">Accessory.php:1348</span> <code>_exportAccessoryDailyReport</code>; <span class="src" title="app/Controllers/Accessory.php line 2032">Accessory.php:2032</span> <code>accessory_in_preview</code>; <span class="src" title="app/Controllers/Accessory.php line 957">Accessory.php:957</span> <code>add_edit_accessory_labour_voucher</code>; <span class="src" title="app/Controllers/Accessory.php line 240">Accessory.php:240</span> <code>create_accessory_packet_modal</code>; <span class="src" title="app/Controllers/Accessory.php line 741">Accessory.php:741</span> <code>create_cms_packet_modal</code>; <span class="src" title="app/Controllers/Accessory.php line 541">Accessory.php:541</span> <code>create_metal_packet_modal</code>; <span class="src" title="app/Controllers/Accessory.php line 3176">Accessory.php:3176</span> <code>settle_vendor_balance_submit</code>; <span class="src" title="app/Controllers/Api/V1/Auth.php line 88">Auth.php:88</span> <code>login</code>; <span class="src" title="app/Controllers/Api/V1/Docs.php line 153">Docs.php:153</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Order.php line 936">Order.php:936</span> <code>formatParty</code> … +431 more</li>
+<li><code>is_inhouse_vendor</code>: <span class="src" title="app/Controllers/Accessory.php line 1408">Accessory.php:1408</span> <code>_accessoryEffectivePurity</code>; <span class="src" title="app/Controllers/Accessory.php line 1194">Accessory.php:1194</span> <code>_accessoryReportVendors</code>; <span class="src" title="app/Controllers/Accessory.php line 1214">Accessory.php:1214</span> <code>_accessoryVendorName</code>; <span class="src" title="app/Controllers/Accessory.php line 1223">Accessory.php:1223</span> <code>_buildAccessoryDailyReportData</code>; <span class="src" title="app/Controllers/Accessory.php line 1498">Accessory.php:1498</span> <code>_buildAccessoryPartyLedgerData</code>; <span class="src" title="app/Controllers/Accessory.php line 2911">Accessory.php:2911</span> <code>_execute_accessory_transaction</code>; <span class="src" title="app/Controllers/Accessory.php line 2715">Accessory.php:2715</span> <code>_submit_accessory_transaction</code>; <span class="src" title="app/Controllers/Accessory.php line 2627">Accessory.php:2627</span> <code>_submit_cms_transaction</code>; <span class="src" title="app/Controllers/Accessory.php line 2495">Accessory.php:2495</span> <code>_submit_metal_transaction</code>; <span class="src" title="app/Controllers/Accessory.php line 1911">Accessory.php:1911</span> <code>accessory_in</code>; <span class="src" title="app/Controllers/Accessory.php line 2059">Accessory.php:2059</span> <code>accessory_in_inhouse</code>; <span class="src" title="app/Controllers/Accessory.php line 1975">Accessory.php:1975</span> <code>accessory_in_preview</code> … +51 more</li>
+<li><code>is_job_work_wastage_allowed</code>: <span class="src" title="app/Controllers/JobWork.php line 2915">JobWork.php:2915</span> <code>add_edit_labour_voucher</code>; <span class="src" title="app/Controllers/JobWork.php line 591">JobWork.php:591</span> <code>add_edit_metal_in</code>; <span class="src" title="app/Controllers/JobWork.php line 1190">JobWork.php:1190</span> <code>add_edit_metal_out</code>; <span class="src" title="app/Controllers/JobWork.php line 1863">JobWork.php:1863</span> <code>add_edit_ornament_issue</code>; <span class="src" title="app/Controllers/JobWork.php line 1491">JobWork.php:1491</span> <code>add_edit_ornament_return</code>; <span class="src" title="app/Controllers/Master.php line 2514">Master.php:2514</span> <code>update_calculation_purity_mapping</code>; <span class="src" title="app/Models/JobWorkModel.php line 752">JobWorkModel.php:752</span> <code>getJobWorkLedgerParties</code>; <span class="src" title="app/Models/JobWorkModel.php line 986">JobWorkModel.php:986</span> <code>getLabourVoucherLedgerParties</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 140">add_edit_party.php:140</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 31">view_party_modal.php:31</span> <code>(top)</code>; <span class="src" title="app/Views/master/purity/calculation_purity_mapping.php line 57">calculation_purity_mapping.php:57</span> <code>(top)</code></li>
+<li><code>is_dispatch_cms_allowed</code>: <span class="src" title="app/Controllers/Dispatch.php line 3067">Dispatch.php:3067</span> <code>create_metal_cms_packet_modal</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 141">add_edit_party.php:141</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 32">view_party_modal.php:32</span> <code>(top)</code></li>
+<li><code>is_own_sample_in_out_allowed</code>: <span class="src" title="app/Controllers/OwnSamples.php line 270">OwnSamples.php:270</span> <code>insert_update_out</code>; <span class="src" title="app/Models/MasterModel.php line 1693">MasterModel.php:1693</span> <code>getOwnSampleAllowedParties</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 142">add_edit_party.php:142</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 33">view_party_modal.php:33</span> <code>(top)</code></li>
+<li><code>is_tps_in_out_allowed</code>: <span class="src" title="app/Controllers/ThirdPartySamples.php line 126">ThirdPartySamples.php:126</span> <code>_insert_update</code>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 69">ThirdPartySamples.php:69</span> <code>add_in</code>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 86">ThirdPartySamples.php:86</span> <code>add_out</code>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 385">ThirdPartySamples.php:385</span> <code>dailyReport</code>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 363">ThirdPartySamples.php:363</span> <code>report</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 143">add_edit_party.php:143</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 34">view_party_modal.php:34</span> <code>(top)</code></li>
+<li><code>is_approval_metal_in_out_allowed</code>: <span class="src" title="app/Controllers/MetalApprovals.php line 164">MetalApprovals.php:164</span> <code>_insert_update</code>; <span class="src" title="app/Controllers/MetalApprovals.php line 96">MetalApprovals.php:96</span> <code>add_in</code>; <span class="src" title="app/Controllers/MetalApprovals.php line 114">MetalApprovals.php:114</span> <code>add_out</code>; <span class="src" title="app/Controllers/MetalApprovals.php line 573">MetalApprovals.php:573</span> <code>dailyReport</code>; <span class="src" title="app/Controllers/MetalApprovals.php line 472">MetalApprovals.php:472</span> <code>report</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 144">add_edit_party.php:144</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 35">view_party_modal.php:35</span> <code>(top)</code></li>
+<li><code>parent_party_id</code>: <span class="src" title="app/Controllers/CustomerRepair.php line 69">CustomerRepair.php:69</span> <code>add_in</code>; <span class="src" title="app/Controllers/CustomerRepair.php line 86">CustomerRepair.php:86</span> <code>add_out</code>; <span class="src" title="app/Controllers/CustomerRepair.php line 626">CustomerRepair.php:626</span> <code>dailyReport</code>; <span class="src" title="app/Controllers/CustomerRepair.php line 361">CustomerRepair.php:361</span> <code>report</code>; <span class="src" title="app/Controllers/CustomerRepair.php line 377">CustomerRepair.php:377</span> <code>weightDiffReport</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 990">CustomerTransaction.php:990</span> <code>add_edit_ornament_sale</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2416">CustomerTransaction.php:2416</span> <code>add_edit_ornament_sales_return</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1711">CustomerTransaction.php:1711</span> <code>get_dispatch_box_detail_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4270">CustomerTransaction.php:4270</span> <code>metal_receipt</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4767">CustomerTransaction.php:4767</span> <code>metal_receipt_return</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 3112">CustomerTransaction.php:3112</span> <code>party_ledger</code>; <span class="src" title="app/Controllers/JobWork.php line 2882">JobWork.php:2882</span> <code>add_edit_labour_voucher</code> … +31 more</li>
+<li><code>address_line1</code>: <span class="src" title="app/Controllers/Api/V1/Order.php line 930">Order.php:930</span> <code>formatParty</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 72">add_edit_party.php:72</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 7">view_party_modal.php:7</span> <code>(top)</code></li>
+<li><code>address_line2</code>: <span class="src" title="app/Controllers/Api/V1/Order.php line 930">Order.php:930</span> <code>formatParty</code>; <span class="src" title="app/Views/master/party/add_edit_party.php line 79">add_edit_party.php:79</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 8">view_party_modal.php:8</span> <code>(top)</code></li>
+<li><code>pan_number</code>: <span class="src" title="app/Views/master/party/add_edit_party.php line 112">add_edit_party.php:112</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 12">view_party_modal.php:12</span> <code>(top)</code></li>
+<li><code>delivery_details</code>: <span class="src" title="app/Controllers/Api/V1/Master.php line 379">Master.php:379</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4492">CustomerTransaction.php:4492</span> <code>metal_receipt_submit</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2558">CustomerTransaction.php:2558</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Controllers/JobWork.php line 618">JobWork.php:618</span> <code>metal_in_submit</code>; <span class="src" title="app/Controllers/JobWork.php line 1522">JobWork.php:1522</span> <code>ornament_return_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4679">SupplierTransaction.php:4679</span> <code>metal_receipt_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 3080">SupplierTransaction.php:3080</span> <code>ornament_purchase_submit</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 26">view_party_modal.php:26</span> <code>(top)</code></li>
+<li><code>setup_status</code>: <span class="src" title="app/Views/master/party/add_edit_party.php line 171">add_edit_party.php:171</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/manage_party.php line 53">manage_party.php:53</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_party_delivery_address</code></strong></p>
+<ul>
+<li><code>address_line_1</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 361">Master.php:361</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 336">Master.php:336</span> <code>getAllAddress</code>; <span class="src" title="app/Controllers/Dispatch.php line 1873">Dispatch.php:1873</span> <code>shipmentBoxLabelData</code>; <span class="src" title="app/Libraries/AppOrderMailer.php line 321">AppOrderMailer.php:321</span> <code>addressLines</code>; <span class="src" title="app/Views/dispatch/add_final_courier_weight_modal.php line 27">add_final_courier_weight_modal.php:27</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/add_edit_address.php line 98">add_edit_address.php:98</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/manage_address.php line 88">manage_address.php:88</span> <code>(top)</code></li>
+<li><code>address_line_2</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 361">Master.php:361</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/Dispatch.php line 1874">Dispatch.php:1874</span> <code>shipmentBoxLabelData</code>; <span class="src" title="app/Libraries/AppOrderMailer.php line 321">AppOrderMailer.php:321</span> <code>addressLines</code>; <span class="src" title="app/Views/dispatch/add_final_courier_weight_modal.php line 27">add_final_courier_weight_modal.php:27</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/add_edit_address.php line 99">add_edit_address.php:99</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/manage_address.php line 89">manage_address.php:89</span> <code>(top)</code></li>
+<li><code>address_line_3</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 361">Master.php:361</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 336">Master.php:336</span> <code>getAllAddress</code>; <span class="src" title="app/Controllers/Dispatch.php line 1875">Dispatch.php:1875</span> <code>shipmentBoxLabelData</code>; <span class="src" title="app/Libraries/AppOrderMailer.php line 321">AppOrderMailer.php:321</span> <code>addressLines</code>; <span class="src" title="app/Views/dispatch/add_final_courier_weight_modal.php line 27">add_final_courier_weight_modal.php:27</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/add_edit_address.php line 100">add_edit_address.php:100</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/manage_address.php line 90">manage_address.php:90</span> <code>(top)</code></li>
+<li><code>refer_name</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 361">Master.php:361</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 337">Master.php:337</span> <code>getAllAddress</code>; <span class="src" title="app/Controllers/Dispatch.php line 1871">Dispatch.php:1871</span> <code>shipmentBoxLabelData</code>; <span class="src" title="app/Views/app_order/order_pdf.php line 53">order_pdf.php:53</span> <code>(top)</code>; <span class="src" title="app/Views/dispatch/add_final_courier_weight_modal.php line 29">add_final_courier_weight_modal.php:29</span> <code>(top)</code>; <span class="src" title="app/Views/email/app_order.php line 124">app_order.php:124</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/add_edit_address.php line 45">add_edit_address.php:45</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/manage_address.php line 86">manage_address.php:86</span> <code>(top)</code></li>
+<li><code>short_code</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 361">Master.php:361</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 337">Master.php:337</span> <code>getAllAddress</code>; <span class="src" title="app/Controllers/Dispatch.php line 1872">Dispatch.php:1872</span> <code>shipmentBoxLabelData</code>; <span class="src" title="app/Views/dispatch/add_final_courier_weight_modal.php line 29">add_final_courier_weight_modal.php:29</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/add_edit_address.php line 50">add_edit_address.php:50</span> <code>(top)</code>; <span class="src" title="app/Views/master/address/manage_address.php line 87">manage_address.php:87</span> <code>(top)</code></li>
+<li><code>delivery_address</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 380">Master.php:380</span> <code>addEditAddress</code>; <span class="src" title="app/Controllers/Api/V1/Order.php line 883">Order.php:883</span> <code>getOrderDetailsByOrderId</code>; <span class="src" title="app/Controllers/AppOrder.php line 74">AppOrder.php:74</span> <code>view</code>; <span class="src" title="app/Libraries/AppOrderMailer.php line 323">AppOrderMailer.php:323</span> <code>addressLines</code>; <span class="src" title="app/Libraries/AppOrderMailer.php line 304">AppOrderMailer.php:304</span> <code>order</code>; <span class="src" title="app/Models/AppOrderModel.php line 626">AppOrderModel.php:626</span> <code>getOrderForMail</code>; <span class="src" title="app/Views/app_order/order_pdf.php line 53">order_pdf.php:53</span> <code>(top)</code>; <span class="src" title="app/Views/dispatch/add_final_courier_weight_modal.php line 28">add_final_courier_weight_modal.php:28</span> <code>(top)</code>; <span class="src" title="app/Views/email/app_order.php line 124">app_order.php:124</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 21">view_party_modal.php:21</span> <code>(top)</code></li>
+<li><code>is_default</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 367">Docs.php:367</span> <code>spec</code>; <span class="src" title="app/Views/master/party/view_party_modal.php line 22">view_party_modal.php:22</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_party_hm_setting</code></strong></p>
+<ul>
+<li><code>hm_charges_per_pc</code>: <span class="src" title="app/Controllers/CustomerTransaction.php line 2065">CustomerTransaction.php:2065</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1802">CustomerTransaction.php:1802</span> <code>get_party_hm_rate_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1791">CustomerTransaction.php:1791</span> <code>get_party_labour_per_gm_map_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2639">CustomerTransaction.php:2639</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Controllers/Dispatch.php line 1821">Dispatch.php:1821</span> <code>printBoxSlip</code>; <span class="src" title="app/Controllers/JobWork.php line 2114">JobWork.php:2114</span> <code>computeOrnamentIssueHmStoneCharges</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1760">SupplierTransaction.php:1760</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1494">SupplierTransaction.php:1494</span> <code>get_party_hm_rate_ajax</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1483">SupplierTransaction.php:1483</span> <code>get_party_labour_per_gm_map_ajax</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2805">SupplierTransaction.php:2805</span> <code>ornament_purchase_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2139">SupplierTransaction.php:2139</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Views/customer_transaction/ornament_sale_return/add_edit_ornament_sales_return.php line 572">add_edit_ornament_sales_return.php:572</span> <code>getOrnamentSaleGstPercent</code> … +4 more</li>
+<li><code>hm_charges_type</code>: <span class="src" title="app/Controllers/CustomerTransaction.php line 2070">CustomerTransaction.php:2070</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2085">CustomerTransaction.php:2085</span> <code>get_box_packet_charges_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1806">CustomerTransaction.php:1806</span> <code>get_party_hm_rate_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1351">CustomerTransaction.php:1351</span> <code>ornament_sale_submit</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2800">CustomerTransaction.php:2800</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1765">SupplierTransaction.php:1765</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1780">SupplierTransaction.php:1780</span> <code>get_box_packet_charges_ajax</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1498">SupplierTransaction.php:1498</span> <code>get_party_hm_rate_ajax</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2961">SupplierTransaction.php:2961</span> <code>ornament_purchase_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1107">SupplierTransaction.php:1107</span> <code>ornament_sale_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2300">SupplierTransaction.php:2300</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Views/customer_transaction/ornament_sale/add_edit_ornament_sale.php line 1430">add_edit_ornament_sale.php:1430</span> <code>loadBoxPacketCharges</code> … +5 more</li>
+<li><code>stone_charges_type</code>: <span class="src" title="app/Controllers/CustomerTransaction.php line 2071">CustomerTransaction.php:2071</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2086">CustomerTransaction.php:2086</span> <code>get_box_packet_charges_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1807">CustomerTransaction.php:1807</span> <code>get_party_hm_rate_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1352">CustomerTransaction.php:1352</span> <code>ornament_sale_submit</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2801">CustomerTransaction.php:2801</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1766">SupplierTransaction.php:1766</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1781">SupplierTransaction.php:1781</span> <code>get_box_packet_charges_ajax</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1499">SupplierTransaction.php:1499</span> <code>get_party_hm_rate_ajax</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2962">SupplierTransaction.php:2962</span> <code>ornament_purchase_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1108">SupplierTransaction.php:1108</span> <code>ornament_sale_submit</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2301">SupplierTransaction.php:2301</span> <code>ornament_sales_return_submit</code>; <span class="src" title="app/Views/customer_transaction/ornament_sale/add_edit_ornament_sale.php line 1431">add_edit_ornament_sale.php:1431</span> <code>loadBoxPacketCharges</code> … +5 more</li>
+<li><code>hm_applicable_for_jobwork</code>: <span class="src" title="app/Controllers/JobWork.php line 2115">JobWork.php:2115</span> <code>computeOrnamentIssueHmStoneCharges</code>; <span class="src" title="app/Controllers/JobWork.php line 2251">JobWork.php:2251</span> <code>ornament_issue_hm_stone_preview</code>; <span class="src" title="app/Views/master/party/hm_setting.php line 68">hm_setting.php:68</span> <code>(top)</code>; <span class="src" title="app/Views/master/party/view_hm_setting.php line 19">view_hm_setting.php:19</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_party_collection_mapping</code></strong></p>
+<p><strong><code>mst_party_wastage</code></strong></p>
+<p><strong><code>mst_party_ledger_setting</code></strong></p>
+</details>
+
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: <code>sale_purchase_wastage_id</code> (Set Wastage) and <code>hm_applicable_for_jobwork</code> (HM Setting) are saved but no calculation reads them. Are they still needed?</li>
+<li>Needs confirmation: Bullion Vendor has Ledger Configurations of its own type, but its setup needs only a Delivery Address. Should Bullion Vendors also map a Ledger Configuration?</li>
+<li>Needs confirmation: A new Customer gets no default Customer Design Codes until it is edited and saved after its setup is complete (auto-fill needs an active party; completing setup does not run it). Should completing the setup run the auto-fill?</li>
+</ul>
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="00-dependency-map.html"><span>Previous</span>3. Master linkage register</a>
+    <a class="next" href="02-ledger-configuration.html"><span>Next</span>3.02 Ledger Configuration</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#party-list-page">Party (list page)</a><a class="l3" href="#step-1--add-party">Step 1 — Add Party</a><a class="l3" href="#step-2--delivery-address">Step 2 — Delivery Address</a><a class="l3" href="#step-3--hm-setting">Step 3 — HM Setting</a><a class="l3" href="#step-4--map-collection">Step 4 — Map Collection</a><a class="l3" href="#step-5--set-wastage">Step 5 — Set Wastage</a><a class="l3" href="#step-6--ledger-configuration">Step 6 — Ledger Configuration</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

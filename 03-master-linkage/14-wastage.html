@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.14 Wastage — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html" class="active" aria-current="page">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="314-wastage"><a class="anchor" href="#314-wastage" aria-hidden="true">#</a>3.14 Wastage</h1>
+<p><strong>Menu:</strong> Masters → Wastage  ·  <strong>Page:</strong> <code>/master/manage_wastage</code>  ·  <strong>Permission:</strong> <code>masters.wastage.view</code>  ·  <strong>Saved in:</strong> <code>mst_wastage</code></p>
+<p>The list of wastage percentages (for example 8%). Parties, accessory vendors and assembly vendors are given one of these per collection or item, and the value is added to fine weight in vouchers.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-wastage.png"><img src="../images/masters/master-manage-wastage.png" alt="Wastage — list page" loading="lazy"></a><figcaption>Wastage — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wastage Name</td>
+<td><code>wastage_name</code></td>
+<td>Yes</td>
+<td>Customer Transactions (36), Supplier Transaction (36), Job Work (28), Assembly Batch (3), Accessory (1), Dispatch (1)</td>
+<td>Label shown in dropdowns and on vouchers.</td>
+</tr>
+<tr>
+<td>Wastage Value</td>
+<td><code>wastage_value</code></td>
+<td>Yes</td>
+<td>Customer Transactions (33), Supplier Transaction (32), Job Work (25), Assembly Batch (11), Accessory (7), Bullion Department (1) +1 more</td>
+<td>The percentage. Wastage fine = net weight × wastage % ÷ 100.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Wastage name must be unique (<span class="src" title="app/Controllers/Master.php line 3797">Master.php:3797</span>).</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="wastage-list-page"><a class="anchor" href="#wastage-list-page" aria-hidden="true">#</a>Wastage (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-wastage/master-manage-wastage-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-wastage__row-actions.png"><img src="../images/masters/master-manage-wastage__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wastage</td>
+<td>View (<code>/master/view_wastage_modal/{id}</code>), Edit (<code>/master/wastage_modal?form_type=edit&amp;wastage_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-wastage__add.png"><img src="../images/masters/master-manage-wastage__add.png" alt="Wastage — add form" loading="lazy"></a><figcaption>Wastage — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-wastage-add/master-manage-wastage-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-wastage-add/master-manage-wastage-add-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Nothing: this master does not point to any other master.</p>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Customer Transactions</td>
+<td>27</td>
+<td>Add edit ornament sale, Add edit ornament sales return, Build RTGS ledger data, Build metal labour RTGS ledger data, Build metal to metal ledger data, Delete metal receipt, Delete metal receipt return, Delete ornament sales return … +19 more</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>27</td>
+<td>Add edit ornament return, Add edit ornament sale, Build RTGS ledger data, Build metal labour RTGS ledger data, Build metal to metal ledger data, Delete metal receipt, Delete metal receipt return, Delete ornament sales return … +19 more</td>
+</tr>
+<tr>
+<td>Job Work</td>
+<td>21</td>
+<td>Add edit metal in, Add edit metal out, Add edit ornament issue, Add edit ornament return, Build job work entries, Build job work ledger rows, Delete metal in, Delete metal out … +13 more</td>
+</tr>
+<tr>
+<td>Assembly Batch</td>
+<td>11</td>
+<td>Batch document, Build vendor ledger, Daily report, Daily report data, Daily report export, Daily report print, Get vendor issue wastage (live lookup), Get vendor wastage (live lookup) … +3 more</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>2</td>
+<td>Accessory item fine, Get accessory wastage</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>1</td>
+<td>Build rate fixing trade data</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>1</td>
+<td>Print box slip</td>
+</tr>
+</tbody></table></div>
+<p><strong>Other masters that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mst_accessory_item_party_mapping</code> (<a href="10-accessory-item.html">Accessory Item</a>)</td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_assembly_item_party_mapping</code> (<a href="12-assembly-type.html">Assembly Type</a>)</td>
+<td><code>issue_wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_assembly_item_party_mapping</code> (<a href="12-assembly-type.html">Assembly Type</a>)</td>
+<td><code>receipt_wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_assembly_item_party_mapping</code> (<a href="12-assembly-type.html">Assembly Type</a>)</td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_party_wastage</code> (<a href="01-party.html">Party</a>)</td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_party_wastage</code> (<a href="01-party.html">Party</a>)</td>
+<td><code>job_work_wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_party_wastage</code> (<a href="01-party.html">Party</a>)</td>
+<td><code>sale_purchase_wastage_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_accessory_transaction_items</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_calculation_slip</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_ornament_item</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_ornament_sales_return_item</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_customer_transaction_voucher</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_dispatch_packet</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_metal_voucher</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_jobwork_ornament_item</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_ornament_item</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_ornament_sales_return_item</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_supplier_transaction_voucher</code></td>
+<td><code>wastage_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>18 of these 18 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<ul>
+<li>There is no Delete; use Inactive.</li>
+<li><strong>Do not change the value of a wastage that is already in use.</strong> Vouchers keep only the wastage id, not the %. The party RTGS Ledger reads the current % from this master (<span class="src" title="app/Models/CustomerTransactionModel.php line 451">CustomerTransactionModel.php:451</span>) and calculates fine weight with it (<span class="src" title="app/Controllers/CustomerTransaction.php line 3578">CustomerTransaction.php:3578</span>), so editing the value also changes the fine weight shown for <strong>old</strong> sales. It also changes the % for every party mapped to it.</li>
+<li>To give a party a new rate, create a new Wastage and map the party to it in Party → Set Wastage.</li>
+</ul>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_wastage</code></strong></p>
+<ul>
+<li><code>wastage_name</code>: <span class="src" title="app/Controllers/AssemblyBatch.php line 554">AssemblyBatch.php:554</span> <code>get_vendor_issue_wastage_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 959">CustomerTransaction.php:959</span> <code>add_edit_ornament_sale</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2433">CustomerTransaction.php:2433</span> <code>add_edit_ornament_sales_return</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1666">CustomerTransaction.php:1666</span> <code>getBoxRawMaterialAndWastage</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 744">CustomerTransaction.php:744</span> <code>getNormalizedOrnamentItems</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1826">CustomerTransaction.php:1826</span> <code>get_party_wastage_map_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 5159">CustomerTransaction.php:5159</span> <code>print_metal_receipt</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 3632">CustomerTransaction.php:3632</span> <code>rtgsLedgerRows</code>; <span class="src" title="app/Controllers/JobWork.php line 2437">JobWork.php:2437</span> <code>buildJobWorkLedgerRows</code>; <span class="src" title="app/Controllers/JobWork.php line 1207">JobWork.php:1207</span> <code>getBoxRawMaterialAndWastage</code>; <span class="src" title="app/Controllers/JobWork.php line 1286">JobWork.php:1286</span> <code>get_dispatch_box_detail_ajax</code>; <span class="src" title="app/Controllers/JobWork.php line 2611">JobWork.php:2611</span> <code>labourRateCutLedgerRow</code> … +65 more</li>
+<li><code>wastage_value</code>: <span class="src" title="app/Controllers/Accessory.php line 1941">Accessory.php:1941</span> <code>_accessoryItemFine</code>; <span class="src" title="app/Controllers/Accessory.php line 1769">Accessory.php:1769</span> <code>get_accessory_wastage</code>; <span class="src" title="app/Controllers/Accessory.php line 1880">Accessory.php:1880</span> <code>submit_transaction</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 564">AssemblyBatch.php:564</span> <code>get_vendor_issue_wastage_ajax</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 527">AssemblyBatch.php:527</span> <code>get_vendor_wastage_ajax</code>; <span class="src" title="app/Controllers/Bullion.php line 324">Bullion.php:324</span> <code>buildRateFixingTradeData</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4110">CustomerTransaction.php:4110</span> <code>addMetalWeightFields</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4141">CustomerTransaction.php:4141</span> <code>addMetalWeightFieldsRtgs</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1828">CustomerTransaction.php:1828</span> <code>get_party_wastage_map_ajax</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 4099">CustomerTransaction.php:4099</span> <code>groupRowsByVoucher</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1162">CustomerTransaction.php:1162</span> <code>ornament_sale_submit</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 2803">CustomerTransaction.php:2803</span> <code>ornament_sales_return_submit</code> … +52 more</li>
+</ul>
+</details>
+
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: Vouchers store purity value and calculation purity, but only the wastage id. Should vouchers also store the wastage % so that later edits cannot change old ledgers?</li>
+</ul>
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="13-size.html"><span>Previous</span>3.13 Size</a>
+    <a class="next" href="15-item.html"><span>Next</span>3.15 Item</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#wastage-list-page">Wastage (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

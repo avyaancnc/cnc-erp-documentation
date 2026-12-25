@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.03 App Manage — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html" class="active" aria-current="page">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="103-app-manage"><a class="anchor" href="#103-app-manage" aria-hidden="true">#</a>1.03 App Manage</h1>
+<p>Screens for the customer mobile app: orders placed in the app, news posts shown in the app, and the experiences (feedback) customers send.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> An app order is not a Purchase Order yet. Its Excel file is mailed to the ERP inbox; staff upload it in Purchase Order → Upload, and only then is the order confirmed <span class="src" title="app/Controllers/Purchase_order.php line 443">Purchase_order.php:443</span>. App logins are made in User Management → Manage App Users (Part 2, step F).</p>
+</blockquote>
+<h2 id="turn-an-app-order-into-a-purchase-order"><a class="anchor" href="#turn-an-app-order-into-a-purchase-order" aria-hidden="true">#</a>Turn an app order into a Purchase Order</h2>
+<ol>
+<li>Open <strong>App Manage → Manage Orders</strong> and click the order to see its lines, photos and address <span class="src" title="app/Controllers/AppOrder.php line 57">AppOrder.php:57</span>.</li>
+<li>Download its Excel file <span class="src" title="app/Controllers/AppOrder.php line 85">AppOrder.php:85</span>.</li>
+<li>Upload that file in <strong>Purchase Order → Upload Purchase Order</strong> for the same customer. Saving the PO confirms the app order and notifies the customer.</li>
+</ol>
+<h2 id="post-news-in-the-app"><a class="anchor" href="#post-news-in-the-app" aria-hidden="true">#</a>Post news in the app</h2>
+<ol>
+<li>Open <strong>App Manage → News &amp; Updates</strong> and click <strong>Create New</strong> <span class="src" title="app/Controllers/AppNews.php line 43">AppNews.php:43</span>.</li>
+<li>Fill the post and its image and save. Set a post Active or Inactive from the list <span class="src" title="app/Controllers/AppNews.php line 135">AppNews.php:135</span>.</li>
+</ol>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="manage-orders"><a class="anchor" href="#manage-orders" aria-hidden="true">#</a>Manage Orders</h3>
+<p><strong>Menu:</strong> App Manage → Manage Orders  ·  <strong>Page:</strong> <code>/app_order</code></p>
+<p>Orders placed in the mobile app (AO numbers). This page is read-only: view an order or download its Excel file.</p>
+<figure><a class="zoom" href="../images/app-manage/app-order.png"><img src="../images/app-manage/app-order.png" alt="Manage Orders" loading="lazy"></a><figcaption>Manage Orders</figcaption></figure>
+<p><strong>Columns:</strong> Order No, Placed On, Party, Placed By, Item, PCS, Weight (G), Delivery Date, Status, Purchase Order, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/app-order/app-order-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/app-manage/app-order__row-actions.png"><img src="../images/app-manage/app-order__row-actions.png" alt="Manage Orders — row actions" loading="lazy"></a><figcaption>Manage Orders — row actions</figcaption></figure>
+<p>Actions: View Order, Download Excel.</p>
+<h3 id="news--updates"><a class="anchor" href="#news--updates" aria-hidden="true">#</a>News &amp; Updates</h3>
+<p><strong>Menu:</strong> App Manage → News &amp; Updates  ·  <strong>Page:</strong> <code>/app_news</code></p>
+<p>Every news post, active or not, newest first.</p>
+<figure><a class="zoom" href="../images/app-manage/app-news.png"><img src="../images/app-manage/app-news.png" alt="News &amp;amp; Updates" loading="lazy"></a><figcaption>News &amp;amp; Updates</figcaption></figure>
+<p><strong>Columns:</strong> Image, Content, Posted On, Status, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/app-news/app-news-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>Opens the page <code>/app_news/form</code>.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/app-manage/app-news__row-actions.png"><img src="../images/app-manage/app-news__row-actions.png" alt="News &amp;amp; Updates — row actions" loading="lazy"></a><figcaption>News &amp;amp; Updates — row actions</figcaption></figure>
+<p>Actions: Edit News.</p>
+<h4 id="news--updates--create-new"><a class="anchor" href="#news--updates--create-new" aria-hidden="true">#</a>News &amp; Updates → Create New</h4>
+<p><strong>Page:</strong> <code>/app_news/form</code></p>
+<p>The news post form, opened by Create New.</p>
+<figure><a class="zoom" href="../images/app-manage/app-news-form.png"><img src="../images/app-manage/app-news-form.png" alt="News &amp;amp; Updates → Create New" loading="lazy"></a><figcaption>News &amp;amp; Updates → Create New</figcaption></figure>
+<p><strong>Fields:</strong> Choose image, Content</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/app-news-form/app-news-form-1.png" alt="ADD POST" title="ADD POST" loading="lazy"></td>
+<td>ADD POST</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h3 id="customer-experience"><a class="anchor" href="#customer-experience" aria-hidden="true">#</a>Customer Experience</h3>
+<p><strong>Menu:</strong> App Manage → Customer Experience  ·  <strong>Page:</strong> <code>/app_experience</code></p>
+<p>Experiences (feedback) sent by customers from the app, newest first. Read-only.</p>
+<figure><a class="zoom" href="../images/app-manage/app-experience.png"><img src="../images/app-manage/app-experience.png" alt="Customer Experience" loading="lazy"></a><figcaption>Customer Experience</figcaption></figure>
+<p><strong>Columns:</strong> User, Mobile, Party, Rating, Experience, Received On</p>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/44-app-users.html">App Users</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="02-purchase-order.html"><span>Previous</span>1.02 Purchase Order</a>
+    <a class="next" href="04-process.html"><span>Next</span>1.04 Process (production)</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#turn-an-app-order-into-a-purchase-order">Turn an app order into a Purchase Order</a><a class="l2" href="#post-news-in-the-app">Post news in the app</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#manage-orders">Manage Orders</a><a class="l3" href="#news--updates">News &amp; Updates</a><a class="l3" href="#customer-experience">Customer Experience</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

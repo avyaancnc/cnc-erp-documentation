@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.12 Job Work — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html" class="active" aria-current="page">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="112-job-work"><a class="anchor" href="#112-job-work" aria-hidden="true">#</a>1.12 Job Work</h1>
+<p>Job work is metal a client gives us to make ornaments. The client gives metal (Metal In), we deliver ornaments (Ornament Issue) or return metal (Metal Out), the client may return ornaments (Ornament Return), and labour is settled with Labour Rate Cut Fix. The Party Ledger shows the client&#39;s metal balance.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> A job work client is a <strong>Customer</strong> with Allowed Job Work Wastage? = Yes and a Job Work Wastage in Set Wastage (Part 2). Metal In goes to the <a href="11-metal-inward-locker.html">Metal Inward Locker</a>. Ornament Issue and Metal Out are made against a validated dispatch box (<a href="07-dispatch.html">Dispatch</a>) and then appear in Shipment Dispatch Box.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Voucher</th>
+<th>What it records</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Metal In</td>
+<td>Metal received from the client, with delivery details <span class="src" title="app/Controllers/JobWork.php line 598">JobWork.php:598</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Ornament Issue</td>
+<td>Ornaments delivered to the client, with HM and stone charges <span class="src" title="app/Controllers/JobWork.php line 1870">JobWork.php:1870</span></td>
+<td>A validated dispatch box</td>
+</tr>
+<tr>
+<td>Metal Out</td>
+<td>Metal returned to the client <span class="src" title="app/Controllers/JobWork.php line 1292">JobWork.php:1292</span></td>
+<td>A validated dispatch box</td>
+</tr>
+<tr>
+<td>Ornament Return</td>
+<td>Ornaments the client sends back <span class="src" title="app/Controllers/JobWork.php line 1498">JobWork.php:1498</span></td>
+<td>An Ornament Issue</td>
+</tr>
+<tr>
+<td>Labour Voucher</td>
+<td>Labour rate cut for the client <span class="src" title="app/Controllers/JobWork.php line 2922">JobWork.php:2922</span></td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h2 id="make-a-metal-in-voucher"><a class="anchor" href="#make-a-metal-in-voucher" aria-hidden="true">#</a>Make a Metal In voucher</h2>
+<ol>
+<li>Open <strong>Metal Inward / Outward → Job Work</strong> and click <strong>Metal In</strong>.</li>
+<li>Pick the Party and Branch, enter the customer voucher number and date, and add a row per raw material and purity with the gross weight. Calc Purity comes from the party&#39;s calculation purity mapping.</li>
+<li>Click <strong>Review</strong>, check, and save.</li>
+</ol>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Only main Customers with Allowed Job Work Wastage? = Yes are listed <span class="src" title="app/Controllers/JobWork.php line 562">JobWork.php:562</span> <span class="src" title="app/Controllers/JobWork.php line 591">JobWork.php:591</span>.</li>
+<li>Cancelling a Metal Out or Ornament Issue frees its dispatch box <span class="src" title="app/Controllers/JobWork.php line 1399">JobWork.php:1399</span> <span class="src" title="app/Controllers/JobWork.php line 2064">JobWork.php:2064</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="job-work"><a class="anchor" href="#job-work" aria-hidden="true">#</a>Job Work</h3>
+<p><strong>Menu:</strong> Metal Inward / Outward → Job Work  ·  <strong>Page:</strong> <code>/job_work</code></p>
+<p>Every Job Work voucher in the date range. The buttons open each voucher form, Labour Rate Cut Fix and the Party Ledger.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work.png"><img src="../images/metal-inward-outward/job-work.png" alt="Job Work" loading="lazy"></a><figcaption>Job Work</figcaption></figure>
+<p><strong>Columns:</strong> Voucher Type, Voucher No., Date, Party, Branch, Raw Material, Gross Wt, Stone Wt, Net Wt, Status</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-2.png" alt="Metal In" title="Metal In" loading="lazy"></td>
+<td>Metal In</td>
+<td>Opens the Metal In form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-3.png" alt="Metal Out" title="Metal Out" loading="lazy"></td>
+<td>Metal Out</td>
+<td>Opens the Metal Out form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-4.png" alt="Ornaments Return" title="Ornaments Return" loading="lazy"></td>
+<td>Ornaments Return</td>
+<td>Opens the Ornament Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-5.png" alt="Ornament Issue" title="Ornament Issue" loading="lazy"></td>
+<td>Ornament Issue</td>
+<td>Opens the Ornament Issue form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-6.png" alt="Labour Rate Cut Fix" title="Labour Rate Cut Fix" loading="lazy"></td>
+<td>Labour Rate Cut Fix</td>
+<td>Opens the labour vouchers.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work/job-work-7.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+</tbody></table></div>
+<h4 id="job-work--metal-in"><a class="anchor" href="#job-work--metal-in" aria-hidden="true">#</a>Job Work → Metal In</h4>
+<p><strong>Page:</strong> <code>/job_work/add_edit_metal_in</code></p>
+<p>The <strong>Metal In</strong> form, opened by the Metal In button on Job Work.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-add-edit-metal-in.png"><img src="../images/metal-inward-outward/job-work-add-edit-metal-in.png" alt="Job Work → Metal In" loading="lazy"></a><figcaption>Job Work → Metal In</figcaption></figure>
+<p><strong>Fields:</strong> Customer Voucher No, Voucher Number, Date, Calc Purity, Gross Wt, Net Wt, Remark, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-in/job-work-add-edit-metal-in-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-in/job-work-add-edit-metal-in-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-in/job-work-add-edit-metal-in-3.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-in/job-work-add-edit-metal-in-4.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="job-work--metal-out"><a class="anchor" href="#job-work--metal-out" aria-hidden="true">#</a>Job Work → Metal Out</h4>
+<p><strong>Page:</strong> <code>/job_work/add_edit_metal_out</code></p>
+<p>The <strong>Metal Out</strong> form, opened by the Metal Out button on Job Work.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-add-edit-metal-out.png"><img src="../images/metal-inward-outward/job-work-add-edit-metal-out.png" alt="Job Work → Metal Out" loading="lazy"></a><figcaption>Job Work → Metal Out</figcaption></figure>
+<p><strong>Columns:</strong> Packet Name, Item Type, Status, Items, Gross Wt, Net Wt</p>
+<p><strong>Fields:</strong> Voucher Number, Date, Party, Branch, Raw Material, Gross Weight (gms), Net Weight (gms), Wastage, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-out/job-work-add-edit-metal-out-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-out/job-work-add-edit-metal-out-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-metal-out/job-work-add-edit-metal-out-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="ornaments-return"><a class="anchor" href="#ornaments-return" aria-hidden="true">#</a>Ornaments Return</h4>
+<p><strong>Page:</strong> <code>/job_work/add_edit_ornament_return</code></p>
+<p>The <strong>Ornaments Return</strong> form, opened by the Ornaments Return button on Job Work.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-add-edit-ornament-return.png"><img src="../images/metal-inward-outward/job-work-add-edit-ornament-return.png" alt="Ornaments Return" loading="lazy"></a><figcaption>Ornaments Return</figcaption></figure>
+<p><strong>Fields:</strong> Customer Voucher No, Voucher Number, Date, JW Wastage, JW Calc Purity, Gross Wt, Stone Wt, Net Wt, Remark, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-return/job-work-add-edit-ornament-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-return/job-work-add-edit-ornament-return-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-return/job-work-add-edit-ornament-return-3.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-return/job-work-add-edit-ornament-return-4.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="ornament-issue"><a class="anchor" href="#ornament-issue" aria-hidden="true">#</a>Ornament Issue</h4>
+<p><strong>Page:</strong> <code>/job_work/add_edit_ornament_issue</code></p>
+<p>The <strong>Ornament Issue</strong> form, opened by the Ornament Issue button on Job Work.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-add-edit-ornament-issue.png"><img src="../images/metal-inward-outward/job-work-add-edit-ornament-issue.png" alt="Ornament Issue" loading="lazy"></a><figcaption>Ornament Issue</figcaption></figure>
+<p><strong>Columns:</strong> Packet Name, Item Type, Collection, Purity, JW Wastage, JW Calc Purity, Gross Wt, Stone Wt, Net Wt</p>
+<p><strong>Fields:</strong> Voucher Number, Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-issue/job-work-add-edit-ornament-issue-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-issue/job-work-add-edit-ornament-issue-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-ornament-issue/job-work-add-edit-ornament-issue-3.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="job-work--labour-rate-cut-fix"><a class="anchor" href="#job-work--labour-rate-cut-fix" aria-hidden="true">#</a>Job Work → Labour Rate Cut Fix</h4>
+<p><strong>Page:</strong> <code>/job_work/labour_rate_cut_fix</code></p>
+<p>The labour vouchers: the labour rate cut for the party, with a list of earlier vouchers.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-labour-rate-cut-fix.png"><img src="../images/metal-inward-outward/job-work-labour-rate-cut-fix.png" alt="Job Work → Labour Rate Cut Fix" loading="lazy"></a><figcaption>Job Work → Labour Rate Cut Fix</figcaption></figure>
+<p><strong>Columns:</strong> Voucher No., Date, Party, Branch, Purity, Wt (Fine), Taxable Amt, GST, TDS, Net Receivable</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-labour-rate-cut-fix/job-work-labour-rate-cut-fix-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-labour-rate-cut-fix/job-work-labour-rate-cut-fix-2.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-labour-rate-cut-fix/job-work-labour-rate-cut-fix-3.png" alt="Create Labour Voucher" title="Create Labour Voucher" loading="lazy"></td>
+<td>Create Labour Voucher</td>
+<td>Opens the page <code>/job_work/add_edit_labour_voucher</code>.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-labour-rate-cut-fix/job-work-labour-rate-cut-fix-4.png" alt="Job Work" title="Job Work" loading="lazy"></td>
+<td>Job Work</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="labour-rate-cut-fix--labour-voucher"><a class="anchor" href="#labour-rate-cut-fix--labour-voucher" aria-hidden="true">#</a>Labour Rate Cut Fix → Labour Voucher</h4>
+<p><strong>Page:</strong> <code>/job_work/add_edit_labour_voucher</code></p>
+<p>The labour voucher form, opened by Create New on Labour Rate Cut Fix. Its Calculation part works out the taxable amount, GST, TDS and the net amount listed on Labour Rate Cut Fix.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-add-edit-labour-voucher.png"><img src="../images/metal-inward-outward/job-work-add-edit-labour-voucher.png" alt="Labour Rate Cut Fix → Labour Voucher" loading="lazy"></a><figcaption>Labour Rate Cut Fix → Labour Voucher</figcaption></figure>
+<p><strong>Fields:</strong> Voucher Number, Date, Labour Weight Fine, Labour Weight 995, Rate, GST %, TDS %, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-labour-voucher/job-work-add-edit-labour-voucher-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-labour-voucher/job-work-add-edit-labour-voucher-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-add-edit-labour-voucher/job-work-add-edit-labour-voucher-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="labour-rate-cut-fix--labour-party-ledger"><a class="anchor" href="#labour-rate-cut-fix--labour-party-ledger" aria-hidden="true">#</a>Labour Rate Cut Fix → Labour Party Ledger</h4>
+<p><strong>Page:</strong> <code>/job_work/labour_party_ledger</code></p>
+<p>The labour ledger of one party: pick the party and the dates.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-labour-party-ledger.png"><img src="../images/metal-inward-outward/job-work-labour-party-ledger.png" alt="Labour Rate Cut Fix → Labour Party Ledger" loading="lazy"></a><figcaption>Labour Rate Cut Fix → Labour Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-labour-party-ledger/job-work-labour-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-labour-party-ledger/job-work-labour-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="job-work--party-ledger"><a class="anchor" href="#job-work--party-ledger" aria-hidden="true">#</a>Job Work → Party Ledger</h4>
+<p><strong>Page:</strong> <code>/job_work/party_ledger</code></p>
+<p>The party ledger: pick the party and the dates to see every transaction and the running balance.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-party-ledger.png"><img src="../images/metal-inward-outward/job-work-party-ledger.png" alt="Job Work → Party Ledger" loading="lazy"></a><figcaption>Job Work → Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Sort by Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-party-ledger/job-work-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-party-ledger/job-work-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="job-work--metal-in-list"><a class="anchor" href="#job-work--metal-in-list" aria-hidden="true">#</a>Job Work → Metal In list</h4>
+<p><strong>Page:</strong> <code>/job_work/manage_metal_in</code></p>
+<p>Every Job Work Metal In voucher. The Back button of the Metal In form opens this list.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-manage-metal-in.png"><img src="../images/metal-inward-outward/job-work-manage-metal-in.png" alt="Job Work → Metal In list" loading="lazy"></a><figcaption>Job Work → Metal In list</figcaption></figure>
+<p><strong>Columns:</strong> Voucher No., Date, Party, Branch, Raw Material(S), Items, Gross Wt, Net Wt, Status, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/job-work-manage-metal-in/job-work-manage-metal-in-1.png" alt="Job Work" title="Job Work" loading="lazy"></td>
+<td>Job Work</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/job-work-manage-metal-in/job-work-manage-metal-in-2.png" alt="Add New" title="Add New" loading="lazy"></td>
+<td>Add New</td>
+<td>Opens the page <code>/job_work/add_edit_metal_in</code>.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/metal-inward-outward/job-work-manage-metal-in__row-actions.png"><img src="../images/metal-inward-outward/job-work-manage-metal-in__row-actions.png" alt="Job Work → Metal In list — row actions" loading="lazy"></a><figcaption>Job Work → Metal In list — row actions</figcaption></figure>
+<p>Actions: Metal In.</p>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/22-stone-type.html">Stone Type</a>, <a href="../03-master-linkage/23-stone-category.html">Stone Category</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>, <a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a>, <a href="../03-master-linkage/38-financial-year.html">Financial Year</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>51 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Receiver Name and Mobile Number are required for By Hand.</td>
+<td>CaptureJobWorkDeliveryDetails</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 66">JobWork.php:66</span></td>
+</tr>
+<tr>
+<td>Courier and Courier/Tracking Number are required for By Courier.</td>
+<td>CaptureJobWorkDeliveryDetails</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 75">JobWork.php:75</span></td>
+</tr>
+<tr>
+<td>Please select a valid Delivery Type.</td>
+<td>CaptureJobWorkDeliveryDetails</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 81">JobWork.php:81</span></td>
+</tr>
+<tr>
+<td>A Proof document (image/PDF) is required.</td>
+<td>CaptureJobWorkDeliveryDetails</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 86">JobWork.php:86</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>Uploads a Delivery Details proof (image/PDF) to Spaces -- mirrors</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 110">JobWork.php:110</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>Uploads a Delivery Details proof (image/PDF) to Spaces -- mirrors</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 116">JobWork.php:116</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>Uploads a Delivery Details proof (image/PDF) to Spaces -- mirrors</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 122">JobWork.php:122</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>Uploads a Delivery Details proof (image/PDF) to Spaces -- mirrors</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 144">JobWork.php:144</span></td>
+</tr>
+<tr>
+<td>Item is no longer pending.</td>
+<td>/job_work/send_to_accessory_locker_submit</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 476">JobWork.php:476</span></td>
+</tr>
+<tr>
+<td>This item is not sourced from Accessory In.</td>
+<td>/job_work/send_to_accessory_locker_submit</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 481">JobWork.php:481</span></td>
+</tr>
+<tr>
+<td>Something went wrong, please try again.</td>
+<td>/job_work/send_to_accessory_locker_submit; Item_ids entries are {id, type} pairs, not bare ids -- Metal In items</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 495">JobWork.php:495</span>; <span class="src" title="app/Controllers/JobWork.php line 1005">JobWork.php:1005</span></td>
+</tr>
+<tr>
+<td>Party is required.</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves a Job Work labour rate cut voucher; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 607">JobWork.php:607</span>; <span class="src" title="app/Controllers/JobWork.php line 1511">JobWork.php:1511</span> +1</td>
+</tr>
+<tr>
+<td>Customer Voucher No is required.</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 611">JobWork.php:611</span>; <span class="src" title="app/Controllers/JobWork.php line 1515">JobWork.php:1515</span></td>
+</tr>
+<tr>
+<td>Remarks is required.</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves an Ornament Issue voucher against a dispatch box; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 615">JobWork.php:615</span>; <span class="src" title="app/Controllers/JobWork.php line 1519">JobWork.php:1519</span> +1</td>
+</tr>
+<tr>
+<td>Please add at least one item.</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 627">JobWork.php:627</span>; <span class="src" title="app/Controllers/JobWork.php line 1531">JobWork.php:1531</span></td>
+</tr>
+<tr>
+<td>Purity is required for all items.</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 658">JobWork.php:658</span>; <span class="src" title="app/Controllers/JobWork.php line 1570">JobWork.php:1570</span></td>
+</tr>
+<tr>
+<td>Remark is required for all items.</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 662">JobWork.php:662</span>; <span class="src" title="app/Controllers/JobWork.php line 1574">JobWork.php:1574</span></td>
+</tr>
+<tr>
+<td>Please add at least one valid item (Raw Material and Gross Weight are required).</td>
+<td>Saves a Job Work Metal In voucher with delivery details; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 678">JobWork.php:678</span>; <span class="src" title="app/Controllers/JobWork.php line 1596">JobWork.php:1596</span></td>
+</tr>
+<tr>
+<td>Metal In voucher not found.</td>
+<td>Cancels a Metal In voucher; Saves a Job Work Metal In voucher with delivery details</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 704">JobWork.php:704</span>; <span class="src" title="app/Controllers/JobWork.php line 751">JobWork.php:751</span></td>
+</tr>
+<tr>
+<td>Failed to save Metal In.</td>
+<td>Saves a Job Work Metal In voucher with delivery details</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 736">JobWork.php:736</span></td>
+</tr>
+<tr>
+<td>Please select at least one record.</td>
+<td>Item_ids entries are {id, type} pairs, not bare ids -- Metal In items</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 981">JobWork.php:981</span></td>
+</tr>
+<tr>
+<td>Selected record(s) are no longer pending.</td>
+<td>Item_ids entries are {id, type} pairs, not bare ids -- Metal In items</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1009">JobWork.php:1009</span></td>
+</tr>
+<tr>
+<td>Item not found or already processed.</td>
+<td>/job_work/send_to_locker_partial_submit</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1072">JobWork.php:1072</span></td>
+</tr>
+<tr>
+<td>Please enter a valid Gross Weight.</td>
+<td>/job_work/send_to_locker_partial_submit</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1079">JobWork.php:1079</span></td>
+</tr>
+<tr>
+<td>Gross Weight cannot exceed the pending balance ( … g).</td>
+<td>/job_work/send_to_locker_partial_submit</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1082">JobWork.php:1082</span></td>
+</tr>
+<tr>
+<td>Failed to save.</td>
+<td>/job_work/send_to_locker_partial_submit</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1126">JobWork.php:1126</span></td>
+</tr>
+<tr>
+<td>Dispatch Box not found.</td>
+<td>AJAX for the Ornament Issue Review modal: the HM &amp; Stone charges this Box; Returns dispatch box details with customer/parent party; Saves a Job Work Metal Out voucher against a dispatch box; Saves an Ornament Issue vouch</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1258">JobWork.php:1258</span>; <span class="src" title="app/Controllers/JobWork.php line 1307">JobWork.php:1307</span> +2</td>
+</tr>
+<tr>
+<td>Dispatch Box is required.</td>
+<td>Saves a Job Work Metal Out voucher against a dispatch box; Saves an Ornament Issue voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1301">JobWork.php:1301</span>; <span class="src" title="app/Controllers/JobWork.php line 1879">JobWork.php:1879</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box has packets with different Raw Material / Purity / Wastage. Metal Out needs a single Raw Material, Purity and Wastage per box.</td>
+<td>Saves a Job Work Metal Out voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1314">JobWork.php:1314</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box has already been used in a Metal Out voucher.</td>
+<td>Saves a Job Work Metal Out voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1341">JobWork.php:1341</span></td>
+</tr>
+<tr>
+<td>Failed to save Metal Out.</td>
+<td>Saves a Job Work Metal Out voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1392">JobWork.php:1392</span></td>
+</tr>
+<tr>
+<td>Metal Out voucher not found.</td>
+<td>Cancels a Metal Out voucher and frees its dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1407">JobWork.php:1407</span></td>
+</tr>
+<tr>
+<td>Failed to cancel Metal Out.</td>
+<td>Cancels a Metal Out voucher and frees its dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1437">JobWork.php:1437</span></td>
+</tr>
+<tr>
+<td>Ornament Issue Voucher is required.</td>
+<td>Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1507">JobWork.php:1507</span></td>
+</tr>
+<tr>
+<td>Collection is required for all items.</td>
+<td>Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1566">JobWork.php:1566</span></td>
+</tr>
+<tr>
+<td>Ornament Return voucher not found.</td>
+<td>Cancels an Ornament Return voucher; Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1623">JobWork.php:1623</span>; <span class="src" title="app/Controllers/JobWork.php line 1669">JobWork.php:1669</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Return.</td>
+<td>Saves an Ornament Return voucher against an Ornament Issue</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1654">JobWork.php:1654</span></td>
+</tr>
+<tr>
+<td>Party and Collection are required.</td>
+<td>Live check behind the Ornament Return item row&#39;s Collection dropdown --</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1722">JobWork.php:1722</span></td>
+</tr>
+<tr>
+<td>Job Work Wastage is not mapped for this Collection. Please map it first in Party Wastage Mapping.</td>
+<td>Live check behind the Ornament Return item row&#39;s Collection dropdown --</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1728">JobWork.php:1728</span></td>
+</tr>
+<tr>
+<td>Party and Purity are required.</td>
+<td>Live check behind the Ornament Return item row&#39;s Purity dropdown --</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1789">JobWork.php:1789</span></td>
+</tr>
+<tr>
+<td>Job Work Calculation Purity is not mapped for this Purity. Please map it first in Calculation Purity Mapping.</td>
+<td>Live check behind the Ornament Return item row&#39;s Purity dropdown --</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1799">JobWork.php:1799</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box has no packets to issue.</td>
+<td>Saves an Ornament Issue voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1912">JobWork.php:1912</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box has already been used in another Ornament Issue voucher.</td>
+<td>Saves an Ornament Issue voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 1996">JobWork.php:1996</span></td>
+</tr>
+<tr>
+<td>Ornament Issue voucher not found.</td>
+<td>Cancels an Ornament Issue voucher and frees its dispatch box; Saves an Ornament Issue voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2004">JobWork.php:2004</span>; <span class="src" title="app/Controllers/JobWork.php line 2072">JobWork.php:2072</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Issue.</td>
+<td>Saves an Ornament Issue voucher against a dispatch box</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2057">JobWork.php:2057</span></td>
+</tr>
+<tr>
+<td>Labour Weight (Fine) is required.</td>
+<td>Saves a Job Work labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2943">JobWork.php:2943</span></td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required.</td>
+<td>Saves a Job Work labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2947">JobWork.php:2947</span></td>
+</tr>
+<tr>
+<td>Rate With GST is required.</td>
+<td>Saves a Job Work labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2951">JobWork.php:2951</span></td>
+</tr>
+<tr>
+<td>Invalid GST Mode selected.</td>
+<td>Saves a Job Work labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2956">JobWork.php:2956</span></td>
+</tr>
+<tr>
+<td>Invalid Rate Cut Purity selected.</td>
+<td>Saves a Job Work labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 2966">JobWork.php:2966</span></td>
+</tr>
+<tr>
+<td>Labour Voucher not found.</td>
+<td>Cancels a Job Work labour voucher; Saves a Job Work labour rate cut voucher</td>
+<td><span class="src" title="app/Controllers/JobWork.php line 3072">JobWork.php:3072</span>; <span class="src" title="app/Controllers/JobWork.php line 3123">JobWork.php:3123</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="11-metal-inward-locker.html"><span>Previous</span>1.11 Metal Inward Locker</a>
+    <a class="next" href="13-customer-transactions.html"><span>Next</span>1.13 Customer Transactions</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#make-a-metal-in-voucher">Make a Metal In voucher</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#job-work">Job Work</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

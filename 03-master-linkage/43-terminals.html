@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.43 Terminals — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group" open><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html" class="active" aria-current="page">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="343-terminals"><a class="anchor" href="#343-terminals" aria-hidden="true">#</a>3.43 Terminals</h1>
+<p><strong>Menu:</strong> User Management → Manage Terminals  ·  <strong>Page:</strong> <code>/admin/terminals</code>  ·  <strong>Permission:</strong> <code>terminals.manage.view</code>  ·  <strong>Saved in:</strong> <code>mst_terminal</code></p>
+<p>Shop-floor terminals for PIN login. A terminal gets one role; after the PIN, the operator lands on the first page that role may open (<span class="src" title="app/Controllers/Terminal.php line 180">Terminal.php:180</span>).</p>
+<figure><a class="zoom" href="../images/user-management/admin-terminals.png"><img src="../images/user-management/admin-terminals.png" alt="Terminals — list page" loading="lazy"></a><figcaption>Terminals — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Terminal Code</td>
+<td><code>terminal_code</code></td>
+<td>Yes</td>
+<td>Terminal (5), Terminal admin (3), Terminal Admin (2), Setting (1), Settings (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Terminal Name</td>
+<td><code>terminal_name</code></td>
+<td>Yes</td>
+<td>Terminal (3), Terminal Admin (2), Setting (1), Settings (1), Terminal admin (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Landing path</td>
+<td><code>landing_path</code></td>
+<td>Yes</td>
+<td>Terminal admin (1)</td>
+<td>No longer used. New terminals save it empty, only because the column has no default (<span class="src" title="app/Controllers/TerminalAdmin.php line 108">TerminalAdmin.php:108</span>).</td>
+</tr>
+<tr>
+<td>Allowed IP addresses</td>
+<td><code>allowed_ips</code></td>
+<td>No</td>
+<td>Terminal Admin (1), Terminal admin (1)</td>
+<td>Addresses the terminal may be used from, separated by commas; * matches any part, for example 192.168.1.* (<span class="src" title="app/Libraries/TerminalAuth.php line 81">TerminalAuth.php:81</span>). Empty = any address. From another address the terminal is refused: “This terminal cannot be used from this network.” (<span class="src" title="app/Filters/TerminalSignature.php line 47">TerminalSignature.php:47</span>).</td>
+</tr>
+<tr>
+<td>Randomize keypad</td>
+<td><code>randomize_keypad</code></td>
+<td>No</td>
+<td>Terminal (1), Terminal Admin (1), Terminal admin (1)</td>
+<td>Ticked = the digits of the PIN pad are shuffled each time it opens (<span class="src" title="app/Controllers/Terminal.php line 138">Terminal.php:138</span>).</td>
+</tr>
+<tr>
+<td>Public key</td>
+<td><code>public_key</code></td>
+<td>No</td>
+<td>Terminal (3), Terminal Admin (2), Terminal admin (2)</td>
+<td>Key of the PC the terminal is enrolled on, saved when the enrollment code is entered there (<span class="src" title="app/Models/TerminalModel.php line 136">TerminalModel.php:136</span>). Every terminal request must be signed with it (<span class="src" title="app/Filters/TerminalSignature.php line 40">TerminalSignature.php:40</span>). Filled = “Enrolled” in the list.</td>
+</tr>
+<tr>
+<td>Enrolled at</td>
+<td><code>enrolled_at</code></td>
+<td>No</td>
+<td>Terminal (2), Terminal admin (1)</td>
+<td>When the PC was enrolled. Cleared when the terminal is released (<span class="src" title="app/Models/TerminalModel.php line 157">TerminalModel.php:157</span>).</td>
+</tr>
+<tr>
+<td>Enrollment token hash</td>
+<td><code>enrollment_token_hash</code></td>
+<td>No</td>
+<td>Terminal admin (2), Terminal (1)</td>
+<td>The 8-digit enrollment code, stored hashed (<span class="src" title="app/Controllers/TerminalAdmin.php line 132">TerminalAdmin.php:132</span>). Used up when a PC enrolls with it.</td>
+</tr>
+<tr>
+<td>Enrollment expires at</td>
+<td><code>enrollment_expires_at</code></td>
+<td>No</td>
+<td>Terminal admin (2), Terminal (1)</td>
+<td>The enrollment code works for 10 minutes (<span class="src" title="app/Config/Terminal.php line 24">Terminal.php:24</span>).</td>
+</tr>
+<tr>
+<td>Login token hash</td>
+<td><code>login_token_hash</code></td>
+<td>No</td>
+<td>Terminal (2), Terminal admin (1)</td>
+<td>The current PIN login on this terminal, stored hashed (<span class="src" title="app/Models/TerminalModel.php line 279">TerminalModel.php:279</span>). Only one login per terminal is valid; a new login or a release ends the old one.</td>
+</tr>
+<tr>
+<td>Active user</td>
+<td><code>active_user_id</code></td>
+<td>No</td>
+<td>Terminal (2), Terminal admin (2)</td>
+<td>The operator logged in now. The list shows the name while the terminal is active (<span class="src" title="app/Views/terminal_admin/manage_terminals.php line 58">manage_terminals.php:58</span>).</td>
+</tr>
+<tr>
+<td>Last seen at</td>
+<td><code>last_seen_at</code></td>
+<td>No</td>
+<td>Terminal (1)</td>
+<td>Last activity on the terminal, updated about once a minute (<span class="src" title="app/Libraries/TerminalAuth.php line 217">TerminalAuth.php:217</span>). After 15 minutes without activity the list stops showing the operator as logged in (<span class="src" title="app/Controllers/TerminalAdmin.php line 29">TerminalAdmin.php:29</span>).</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="manage-terminals-list-page"><a class="anchor" href="#manage-terminals-list-page" aria-hidden="true">#</a>Manage Terminals (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/admin-terminals/admin-terminals-1.png" alt="Add Terminal" title="Add Terminal" loading="lazy"></td>
+<td>Add Terminal</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/user-management/admin-terminals__row-actions.png"><img src="../images/user-management/admin-terminals__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Edit</td>
+<td>pencil7 (<code>/admin/terminals/form?terminal_id={id}</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Enrollment code</td>
+<td>display</td>
+<td></td>
+</tr>
+<tr>
+<td>Revoke</td>
+<td>blocked</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Add Terminal”</strong></p>
+<figure><a class="zoom" href="../images/user-management/admin-terminals__add.png"><img src="../images/user-management/admin-terminals__add.png" alt="Terminals — add form" loading="lazy"></a><figcaption>Terminals — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/admin-terminals-add/admin-terminals-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/admin-terminals-add/admin-terminals-add-2.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Nothing: this master does not point to any other master.</p>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Settings</td>
+<td>1</td>
+<td>Login history</td>
+</tr>
+<tr>
+<td>Terminal admin</td>
+<td>1</td>
+<td>Index</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_terminal_auth_log</code></td>
+<td><code>terminal_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_terminal_nonce</code></td>
+<td><code>terminal_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_terminal_role</code></td>
+<td><code>terminal_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_terminal_user</code></td>
+<td><code>terminal_id</code></td>
+<td>Yes</td>
+</tr>
+</tbody></table></div>
+<p>1 of these 4 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>Needs HTTPS. Deactivate a terminal to stop PIN logins on it.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_terminal</code></strong></p>
+<ul>
+<li><code>terminal_code</code>: <span class="src" title="app/Controllers/Terminal.php line 92">Terminal.php:92</span> <code>api_enroll</code>; <span class="src" title="app/Controllers/Terminal.php line 101">Terminal.php:101</span> <code>challenge</code>; <span class="src" title="app/Controllers/Terminal.php line 136">Terminal.php:136</span> <code>operators</code>; <span class="src" title="app/Controllers/Terminal.php line 216">Terminal.php:216</span> <code>releasePrevious</code>; <span class="src" title="app/Controllers/TerminalAdmin.php line 156">TerminalAdmin.php:156</span> <code>revoke</code>; <span class="src" title="app/Controllers/TerminalAdmin.php line 64">TerminalAdmin.php:64</span> <code>store</code>; <span class="src" title="app/Filters/TerminalSignature.php line 11">TerminalSignature.php:11</span> <code>(top)</code>; <span class="src" title="app/Filters/TerminalSignature.php line 20">TerminalSignature.php:20</span> <code>before</code>; <span class="src" title="app/Libraries/TerminalAuth.php line 28">TerminalAuth.php:28</span> <code>(top)</code>; <span class="src" title="app/Libraries/TerminalAuth.php line 168">TerminalAuth.php:168</span> <code>startSession</code>; <span class="src" title="app/Models/TerminalModel.php line 37">TerminalModel.php:37</span> <code>(top)</code>; <span class="src" title="app/Models/TerminalModel.php line 60">TerminalModel.php:60</span> <code>findAllForList</code> … +6 more</li>
+<li><code>terminal_name</code>: <span class="src" title="app/Controllers/Terminal.php line 93">Terminal.php:93</span> <code>api_enroll</code>; <span class="src" title="app/Controllers/Terminal.php line 137">Terminal.php:137</span> <code>operators</code>; <span class="src" title="app/Controllers/TerminalAdmin.php line 77">TerminalAdmin.php:77</span> <code>store</code>; <span class="src" title="app/Models/TerminalModel.php line 38">TerminalModel.php:38</span> <code>(top)</code>; <span class="src" title="app/Models/TerminalModel.php line 339">TerminalModel.php:339</span> <code>getLoginHistory</code>; <span class="src" title="app/Views/setting/login_history.php line 118">login_history.php:118</span> <code>(top)</code>; <span class="src" title="app/Views/terminal/login.php line 6">login.php:6</span> <code>(top)</code>; <span class="src" title="app/Views/terminal_admin/add_edit_terminal.php line 13">add_edit_terminal.php:13</span> <code>(top)</code>; <span class="src" title="app/Views/terminal_admin/manage_terminals.php line 46">manage_terminals.php:46</span> <code>(top)</code></li>
+<li><code>landing_path</code>: <span class="src" title="app/Controllers/TerminalAdmin.php line 108">TerminalAdmin.php:108</span> <code>store</code>; <span class="src" title="app/Models/TerminalModel.php line 39">TerminalModel.php:39</span> <code>(top)</code></li>
+<li><code>allowed_ips</code>: <span class="src" title="app/Controllers/TerminalAdmin.php line 90">TerminalAdmin.php:90</span> <code>store</code>; <span class="src" title="app/Libraries/TerminalAuth.php line 83">TerminalAuth.php:83</span> <code>isIpAllowed</code>; <span class="src" title="app/Models/TerminalModel.php line 40">TerminalModel.php:40</span> <code>(top)</code>; <span class="src" title="app/Views/terminal_admin/add_edit_terminal.php line 35">add_edit_terminal.php:35</span> <code>(top)</code></li>
+<li><code>randomize_keypad</code>: <span class="src" title="app/Controllers/Terminal.php line 138">Terminal.php:138</span> <code>operators</code>; <span class="src" title="app/Controllers/TerminalAdmin.php line 105">TerminalAdmin.php:105</span> <code>store</code>; <span class="src" title="app/Models/TerminalModel.php line 41">TerminalModel.php:41</span> <code>(top)</code>; <span class="src" title="app/Views/terminal_admin/add_edit_terminal.php line 42">add_edit_terminal.php:42</span> <code>(top)</code></li>
+<li><code>public_key</code>: <span class="src" title="app/Controllers/Terminal.php line 54">Terminal.php:54</span> <code>api_enroll</code>; <span class="src" title="app/Controllers/Terminal.php line 223">Terminal.php:223</span> <code>releasePrevious</code>; <span class="src" title="app/Controllers/TerminalAdmin.php line 69">TerminalAdmin.php:69</span> <code>store</code>; <span class="src" title="app/Filters/TerminalSignature.php line 40">TerminalSignature.php:40</span> <code>before</code>; <span class="src" title="app/Libraries/TerminalAuth.php line 46">TerminalAuth.php:46</span> <code>publicKeyToPem</code>; <span class="src" title="app/Libraries/TerminalAuth.php line 64">TerminalAuth.php:64</span> <code>readSigned</code>; <span class="src" title="app/Models/TerminalModel.php line 136">TerminalModel.php:136</span> <code>enroll</code>; <span class="src" title="app/Models/TerminalModel.php line 176">TerminalModel.php:176</span> <code>findEnrolled</code>; <span class="src" title="app/Models/TerminalModel.php line 161">TerminalModel.php:161</span> <code>release</code>; <span class="src" title="app/Models/TerminalModel.php line 110">TerminalModel.php:110</span> <code>revoke</code>; <span class="src" title="app/Models/TerminalModel.php line 284">TerminalModel.php:284</span> <code>startLogin</code>; <span class="src" title="app/Views/terminal_admin/add_edit_terminal.php line 9">add_edit_terminal.php:9</span> <code>(top)</code> … +1 more</li>
+<li><code>enrolled_at</code>: <span class="src" title="app/Models/TerminalModel.php line 143">TerminalModel.php:143</span> <code>enroll</code>; <span class="src" title="app/Models/TerminalModel.php line 164">TerminalModel.php:164</span> <code>release</code>; <span class="src" title="app/Models/TerminalModel.php line 111">TerminalModel.php:111</span> <code>revoke</code></li>
+<li><code>enrollment_token_hash</code>: <span class="src" title="app/Controllers/TerminalAdmin.php line 132">TerminalAdmin.php:132</span> <code>token</code>; <span class="src" title="app/Models/TerminalModel.php line 42">TerminalModel.php:42</span> <code>(top)</code>; <span class="src" title="app/Models/TerminalModel.php line 140">TerminalModel.php:140</span> <code>enroll</code>; <span class="src" title="app/Models/TerminalModel.php line 125">TerminalModel.php:125</span> <code>findByEnrollmentCode</code>; <span class="src" title="app/Models/TerminalModel.php line 112">TerminalModel.php:112</span> <code>revoke</code></li>
+<li><code>enrollment_expires_at</code>: <span class="src" title="app/Controllers/TerminalAdmin.php line 133">TerminalAdmin.php:133</span> <code>token</code>; <span class="src" title="app/Models/TerminalModel.php line 43">TerminalModel.php:43</span> <code>(top)</code>; <span class="src" title="app/Models/TerminalModel.php line 145">TerminalModel.php:145</span> <code>enroll</code>; <span class="src" title="app/Models/TerminalModel.php line 125">TerminalModel.php:125</span> <code>findByEnrollmentCode</code>; <span class="src" title="app/Models/TerminalModel.php line 113">TerminalModel.php:113</span> <code>revoke</code></li>
+<li><code>login_token_hash</code>: <span class="src" title="app/Models/TerminalModel.php line 310">TerminalModel.php:310</span> <code>endLogin</code>; <span class="src" title="app/Models/TerminalModel.php line 146">TerminalModel.php:146</span> <code>enroll</code>; <span class="src" title="app/Models/TerminalModel.php line 299">TerminalModel.php:299</span> <code>isLoginCurrent</code>; <span class="src" title="app/Models/TerminalModel.php line 165">TerminalModel.php:165</span> <code>release</code>; <span class="src" title="app/Models/TerminalModel.php line 114">TerminalModel.php:114</span> <code>revoke</code>; <span class="src" title="app/Models/TerminalModel.php line 285">TerminalModel.php:285</span> <code>startLogin</code></li>
+<li><code>active_user_id</code>: <span class="src" title="app/Controllers/Terminal.php line 79">Terminal.php:79</span> <code>api_enroll</code>; <span class="src" title="app/Controllers/Terminal.php line 229">Terminal.php:229</span> <code>releasePrevious</code>; <span class="src" title="app/Controllers/TerminalAdmin.php line 154">TerminalAdmin.php:154</span> <code>revoke</code>; <span class="src" title="app/Libraries/TerminalAuth.php line 157">TerminalAuth.php:157</span> <code>startSession</code>; <span class="src" title="app/Models/TerminalModel.php line 311">TerminalModel.php:311</span> <code>endLogin</code>; <span class="src" title="app/Models/TerminalModel.php line 147">TerminalModel.php:147</span> <code>enroll</code>; <span class="src" title="app/Models/TerminalModel.php line 59">TerminalModel.php:59</span> <code>findAllForList</code>; <span class="src" title="app/Models/TerminalModel.php line 166">TerminalModel.php:166</span> <code>release</code>; <span class="src" title="app/Models/TerminalModel.php line 115">TerminalModel.php:115</span> <code>revoke</code>; <span class="src" title="app/Models/TerminalModel.php line 285">TerminalModel.php:285</span> <code>startLogin</code></li>
+<li><code>last_seen_at</code>: <span class="src" title="app/Models/TerminalModel.php line 285">TerminalModel.php:285</span> <code>startLogin</code>; <span class="src" title="app/Models/TerminalModel.php line 316">TerminalModel.php:316</span> <code>touchLastSeen</code></li>
+</ul>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="42-roles.html"><span>Previous</span>3.42 Roles</a>
+    <a class="next" href="44-app-users.html"><span>Next</span>3.44 App Users</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#manage-terminals-list-page">Manage Terminals (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

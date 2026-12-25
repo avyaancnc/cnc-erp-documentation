@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.14 Supplier Transaction — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html" class="active" aria-current="page">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="114-supplier-transaction"><a class="anchor" href="#114-supplier-transaction" aria-hidden="true">#</a>1.14 Supplier Transaction</h1>
+<p>Billing with suppliers: Ornament Purchase, Ornament Purchase Return, Metal Payment (metal we give the supplier) and Metal Payment Return. The Party Ledger shows the supplier&#39;s balance.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> The supplier must be Active with all 6 setup steps (Part 2). Purchased ornaments go to the <a href="11-metal-inward-locker.html">Metal Inward Locker</a>. Ornament Purchase Return and Metal Payment boxes appear in Shipment Dispatch Box (<a href="07-dispatch.html">Dispatch</a>).</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Voucher</th>
+<th>What it records</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ornament Purchase</td>
+<td>Ornaments bought from the supplier <span class="src" title="app/Controllers/SupplierTransaction.php line 2695">SupplierTransaction.php:2695</span></td>
+</tr>
+<tr>
+<td>Ornament Purchase Return</td>
+<td>Ornaments returned to the supplier <span class="src" title="app/Controllers/SupplierTransaction.php line 2047">SupplierTransaction.php:2047</span></td>
+</tr>
+<tr>
+<td>Metal Payment</td>
+<td>Metal given to the supplier, against a dispatch box <span class="src" title="app/Controllers/SupplierTransaction.php line 5115">SupplierTransaction.php:5115</span></td>
+</tr>
+<tr>
+<td>Metal Payment Return</td>
+<td>Metal the supplier gives back <span class="src" title="app/Controllers/SupplierTransaction.php line 4659">SupplierTransaction.php:4659</span></td>
+</tr>
+</tbody></table></div>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Only Active Suppliers are listed <span class="src" title="app/Controllers/SupplierTransaction.php line 760">SupplierTransaction.php:760</span>.</li>
+<li>The Supplier ledger finds its format by the fixed ids 4, 5 and 6 of Ledger Configuration, not by name <span class="src" title="app/Controllers/SupplierTransaction.php line 3321">SupplierTransaction.php:3321</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="supplier-transaction"><a class="anchor" href="#supplier-transaction" aria-hidden="true">#</a>Supplier Transaction</h3>
+<p><strong>Menu:</strong> Metal Inward / Outward → Supplier Transaction  ·  <strong>Page:</strong> <code>/supplier_transaction</code></p>
+<p>Every supplier voucher in the date range. The buttons open each voucher form and the Party Ledger.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/supplier-transaction.png"><img src="../images/metal-inward-outward/supplier-transaction.png" alt="Supplier Transaction" loading="lazy"></a><figcaption>Supplier Transaction</figcaption></figure>
+<p><strong>Columns:</strong> Voucher Type, Voucher No., Date, Party, Gross Wt, Stone Wt, Net Wt</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction/supplier-transaction-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction/supplier-transaction-2.png" alt="Ornament Purchase" title="Ornament Purchase" loading="lazy"></td>
+<td>Ornament Purchase</td>
+<td>Opens the Ornament Purchase form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction/supplier-transaction-3.png" alt="Ornament Purchase Return" title="Ornament Purchase Return" loading="lazy"></td>
+<td>Ornament Purchase Return</td>
+<td>Opens the Ornament Purchase Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction/supplier-transaction-4.png" alt="Metal Payment" title="Metal Payment" loading="lazy"></td>
+<td>Metal Payment</td>
+<td>Opens the Metal Payment form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction/supplier-transaction-5.png" alt="Metal Payment Return" title="Metal Payment Return" loading="lazy"></td>
+<td>Metal Payment Return</td>
+<td>Opens the Metal Payment Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction/supplier-transaction-6.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+</tbody></table></div>
+<h4 id="ornament-purchase"><a class="anchor" href="#ornament-purchase" aria-hidden="true">#</a>Ornament Purchase</h4>
+<p><strong>Page:</strong> <code>/supplier_transaction/add_edit_ornament_purchase</code></p>
+<p>The <strong>Ornament Purchase</strong> form, opened by the Ornament Purchase button on Supplier Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/supplier-transaction-add-edit-ornament-purchase.png"><img src="../images/metal-inward-outward/supplier-transaction-add-edit-ornament-purchase.png" alt="Ornament Purchase" loading="lazy"></a><figcaption>Ornament Purchase</figcaption></figure>
+<p><strong>Fields:</strong> Supplier Voucher Number, Voucher Number, Date, Rate, Rate Fine Metal without GST, Wastage, Labour/Gm, Calc Purity, QTY, HM Qty, Gross Wt, Stone Wt, Net Wt, Stone Rate, Stone Charges, HM Rate, Remark, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-purchase/supplier-transaction-add-edit-ornament-purchase-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-purchase/supplier-transaction-add-edit-ornament-purchase-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-purchase/supplier-transaction-add-edit-ornament-purchase-3.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-purchase/supplier-transaction-add-edit-ornament-purchase-4.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="ornament-purchase-return"><a class="anchor" href="#ornament-purchase-return" aria-hidden="true">#</a>Ornament Purchase Return</h4>
+<p><strong>Page:</strong> <code>/supplier_transaction/add_edit_ornament_return</code></p>
+<p>The <strong>Ornament Purchase Return</strong> form, opened by the Ornament Purchase Return button on Supplier Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/supplier-transaction-add-edit-ornament-return.png"><img src="../images/metal-inward-outward/supplier-transaction-add-edit-ornament-return.png" alt="Ornament Purchase Return" loading="lazy"></a><figcaption>Ornament Purchase Return</figcaption></figure>
+<p><strong>Fields:</strong> Voucher Number, Date, Branch, Rate, Rate Fine Metal without GST, Wastage, Labour/Gm, Calc Purity, QTY, HM Qty, Gross Wt, Stone Wt, Net Wt, Stone Rate, Stone Charges, HM Rate, Remark, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-return/supplier-transaction-add-edit-ornament-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-return/supplier-transaction-add-edit-ornament-return-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-add-edit-ornament-return/supplier-transaction-add-edit-ornament-return-3.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="metal-payment"><a class="anchor" href="#metal-payment" aria-hidden="true">#</a>Metal Payment</h4>
+<p><strong>Page:</strong> <code>/supplier_transaction/metal_payment</code></p>
+<p>The <strong>Metal Payment</strong> form, opened by the Metal Payment button on Supplier Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/supplier-transaction-metal-payment.png"><img src="../images/metal-inward-outward/supplier-transaction-metal-payment.png" alt="Metal Payment" loading="lazy"></a><figcaption>Metal Payment</figcaption></figure>
+<p><strong>Columns:</strong> Packet Name, Item Type, Purity, Calc Purity, Net Wt</p>
+<p><strong>Fields:</strong> Voucher Number, Date, Raw Material, Gross Weight (gms), Net Weight (gms), Rate, Rate Fine Metal without GST, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment/supplier-transaction-metal-payment-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment/supplier-transaction-metal-payment-2.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment/supplier-transaction-metal-payment-3.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="metal-payment-return"><a class="anchor" href="#metal-payment-return" aria-hidden="true">#</a>Metal Payment Return</h4>
+<p><strong>Page:</strong> <code>/supplier_transaction/metal_payment_return</code></p>
+<p>The <strong>Metal Payment Return</strong> form, opened by the Metal Payment Return button on Supplier Transaction.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/supplier-transaction-metal-payment-return.png"><img src="../images/metal-inward-outward/supplier-transaction-metal-payment-return.png" alt="Metal Payment Return" loading="lazy"></a><figcaption>Metal Payment Return</figcaption></figure>
+<p><strong>Fields:</strong> Supplier Voucher No, Voucher Number, Date, Rate, Rate Fine Metal without GST, Calc Purity, Gross Wt, Net Wt, Remark, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment-return/supplier-transaction-metal-payment-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment-return/supplier-transaction-metal-payment-return-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment-return/supplier-transaction-metal-payment-return-3.png" alt="Cancel" title="Cancel" loading="lazy"></td>
+<td>Cancel</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-metal-payment-return/supplier-transaction-metal-payment-return-4.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="supplier-transaction--party-ledger"><a class="anchor" href="#supplier-transaction--party-ledger" aria-hidden="true">#</a>Supplier Transaction → Party Ledger</h4>
+<p><strong>Page:</strong> <code>/supplier_transaction/party_ledger</code></p>
+<p>The party ledger: pick the party and the dates to see every transaction and the running balance.</p>
+<figure><a class="zoom" href="../images/metal-inward-outward/supplier-transaction-party-ledger.png"><img src="../images/metal-inward-outward/supplier-transaction-party-ledger.png" alt="Supplier Transaction → Party Ledger" loading="lazy"></a><figcaption>Supplier Transaction → Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Voucher No</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-party-ledger/supplier-transaction-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/supplier-transaction-party-ledger/supplier-transaction-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a>, <a href="../03-master-linkage/03-banking.html">Banking Master</a>, <a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/22-stone-type.html">Stone Type</a>, <a href="../03-master-linkage/23-stone-category.html">Stone Category</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a>, <a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>45 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dispatch Box is required.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used; Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 832">SupplierTransaction.php:832</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 5125">SupplierTransaction.php:5125</span></td>
+</tr>
+<tr>
+<td>Remarks is required.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used; Saves a Metal Payment Return voucher; Saves a Metal Payment</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 836">SupplierTransaction.php:836</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2060">SupplierTransaction.php:2060</span> +3</td>
+</tr>
+<tr>
+<td>Dispatch Box not found.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used; Returns dispatch box details with customer/parent party; Saves a Metal Payment voucher to the supplier again</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 842">SupplierTransaction.php:842</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1388">SupplierTransaction.php:1388</span> +1</td>
+</tr>
+<tr>
+<td>This Dispatch Box has no packets to issue.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 858">SupplierTransaction.php:858</span></td>
+</tr>
+<tr>
+<td>Labour Per Gm is not mapped for this Party against Collection &#39;… &#39;. Please configure it before proceeding.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 908">SupplierTransaction.php:908</span></td>
+</tr>
+<tr>
+<td>Rate is required when Rate is Fixed.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used; Saves a Metal Payment Return voucher; Saves a Metal Payment</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1065">SupplierTransaction.php:1065</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2080">SupplierTransaction.php:2080</span> +3</td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required when Rate is Fixed.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used; Saves a Metal Payment Return voucher; Saves a Metal Payment</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1069">SupplierTransaction.php:1069</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2083">SupplierTransaction.php:2083</span> +3</td>
+</tr>
+<tr>
+<td>Invalid Rate Cut Purity selected.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used; Saves a Metal Payment Return voucher; Saves a Metal Payment</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1086">SupplierTransaction.php:1086</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2099">SupplierTransaction.php:2099</span> +3</td>
+</tr>
+<tr>
+<td>This Dispatch Box has already been used in another Ornament Sale voucher.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1291">SupplierTransaction.php:1291</span></td>
+</tr>
+<tr>
+<td>Ornament Sale voucher not found.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1299">SupplierTransaction.php:1299</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Sale.</td>
+<td>Old dispatch-box based save copied from customer sale (not called from views; ornament_purchase_submit is used</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1340">SupplierTransaction.php:1340</span></td>
+</tr>
+<tr>
+<td>Party and Collection are required.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Collection</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1564">SupplierTransaction.php:1564</span></td>
+</tr>
+<tr>
+<td>Wastage is not mapped for this Collection. Please map it first in Party Wastage Mapping.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Collection</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1570">SupplierTransaction.php:1570</span></td>
+</tr>
+<tr>
+<td>Party and Purity are required.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Purity</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1588">SupplierTransaction.php:1588</span></td>
+</tr>
+<tr>
+<td>Calculation Purity is not mapped for this Purity. Please map it first in Calculation Purity Mapping.</td>
+<td>Live check behind the Ornament Sales Return item row&#39;s Purity</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 1598">SupplierTransaction.php:1598</span></td>
+</tr>
+<tr>
+<td>Party is required.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Saves a Metal Payment Return voucher; Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2056">SupplierTransaction.php:2056</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2704">SupplierTransaction.php:2704</span> +1</td>
+</tr>
+<tr>
+<td>Please add at least one item.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Saves a Metal Payment Return voucher; Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2067">SupplierTransaction.php:2067</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2715">SupplierTransaction.php:2715</span> +1</td>
+</tr>
+<tr>
+<td>Collection is required for all items.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2163">SupplierTransaction.php:2163</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2828">SupplierTransaction.php:2828</span></td>
+</tr>
+<tr>
+<td>Purity is required for all items.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Saves a Metal Payment Return voucher; Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2167">SupplierTransaction.php:2167</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2832">SupplierTransaction.php:2832</span> +1</td>
+</tr>
+<tr>
+<td>Remark is required for all items.</td>
+<td>/supplier_transaction/ornament_purchase_submit; Saves a Metal Payment Return voucher; Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2171">SupplierTransaction.php:2171</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2836">SupplierTransaction.php:2836</span> +1</td>
+</tr>
+<tr>
+<td>Please add at least one valid item (Raw Material and Gross Weight are required).</td>
+<td>/supplier_transaction/ornament_purchase_submit; Saves a Metal Payment Return voucher; Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2290">SupplierTransaction.php:2290</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 2955">SupplierTransaction.php:2955</span> +1</td>
+</tr>
+<tr>
+<td>Ornament Sales Return voucher not found.</td>
+<td>Cancels an Ornament Purchase Return voucher (no route); Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2481">SupplierTransaction.php:2481</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 3220">SupplierTransaction.php:3220</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Sales Return.</td>
+<td>Saves an Ornament Purchase Return voucher to the supplier</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2577">SupplierTransaction.php:2577</span></td>
+</tr>
+<tr>
+<td>Receiver Name and Mobile Number are required for By Hand.</td>
+<td>Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm; Parse + validate Ornament Purchase&#39;s Delivery Details (Review &amp;</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2606">SupplierTransaction.php:2606</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4581">SupplierTransaction.php:4581</span></td>
+</tr>
+<tr>
+<td>Courier and Courier/Tracking Number are required for By Courier.</td>
+<td>Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm; Parse + validate Ornament Purchase&#39;s Delivery Details (Review &amp;</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2615">SupplierTransaction.php:2615</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4590">SupplierTransaction.php:4590</span></td>
+</tr>
+<tr>
+<td>Please select a valid Delivery Type.</td>
+<td>Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm; Parse + validate Ornament Purchase&#39;s Delivery Details (Review &amp;</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2621">SupplierTransaction.php:2621</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4596">SupplierTransaction.php:4596</span></td>
+</tr>
+<tr>
+<td>A Proof document (image/PDF) is required.</td>
+<td>Parse + validate Metal Receipt&#39;s Delivery Details (Review &amp; Confirm; Parse + validate Ornament Purchase&#39;s Delivery Details (Review &amp;</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2626">SupplierTransaction.php:2626</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4601">SupplierTransaction.php:4601</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>UploadMetalReceiptDeliveryProof; UploadOrnamentPurchaseDeliveryProof</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2645">SupplierTransaction.php:2645</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4620">SupplierTransaction.php:4620</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>UploadMetalReceiptDeliveryProof; UploadOrnamentPurchaseDeliveryProof</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2651">SupplierTransaction.php:2651</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4626">SupplierTransaction.php:4626</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>UploadMetalReceiptDeliveryProof; UploadOrnamentPurchaseDeliveryProof</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2657">SupplierTransaction.php:2657</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4632">SupplierTransaction.php:4632</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>UploadMetalReceiptDeliveryProof; UploadOrnamentPurchaseDeliveryProof</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2679">SupplierTransaction.php:2679</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4654">SupplierTransaction.php:4654</span></td>
+</tr>
+<tr>
+<td>Ornament Purchase voucher not found.</td>
+<td>/supplier_transaction/ornament_purchase_submit</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 2728">SupplierTransaction.php:2728</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 3130">SupplierTransaction.php:3130</span></td>
+</tr>
+<tr>
+<td>Failed to save Ornament Purchase.</td>
+<td>/supplier_transaction/ornament_purchase_submit</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 3205">SupplierTransaction.php:3205</span></td>
+</tr>
+<tr>
+<td>Customer Voucher No is required.</td>
+<td>Saves a Metal Payment Return voucher</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 4672">SupplierTransaction.php:4672</span></td>
+</tr>
+<tr>
+<td>Gross Weight cannot exceed the Purchase item&#39;s own Gross Weight ( … ).</td>
+<td>Saves a Metal Payment Return voucher</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 4808">SupplierTransaction.php:4808</span></td>
+</tr>
+<tr>
+<td>Metal Payment Return voucher not found.</td>
+<td>Cancels a Metal Payment Return voucher; Saves a Metal Payment Return voucher</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 4888">SupplierTransaction.php:4888</span>; <span class="src" title="app/Controllers/SupplierTransaction.php line 4942">SupplierTransaction.php:4942</span></td>
+</tr>
+<tr>
+<td>Failed to save Metal Payment Return.</td>
+<td>Saves a Metal Payment Return voucher</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 4927">SupplierTransaction.php:4927</span></td>
+</tr>
+<tr>
+<td>Ornament Purchase Voucher is required.</td>
+<td>Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5128">SupplierTransaction.php:5128</span></td>
+</tr>
+<tr>
+<td>Rate is required.</td>
+<td>Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5131">SupplierTransaction.php:5131</span></td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required.</td>
+<td>Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5134">SupplierTransaction.php:5134</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box has already been used in a Metal Payment voucher.</td>
+<td>Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5153">SupplierTransaction.php:5153</span></td>
+</tr>
+<tr>
+<td>This Ornament Sale Voucher has already been used in a Metal Payment voucher.</td>
+<td>Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5165">SupplierTransaction.php:5165</span></td>
+</tr>
+<tr>
+<td>Failed to save Metal Payment.</td>
+<td>Saves a Metal Payment voucher to the supplier against a dispatch box</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5308">SupplierTransaction.php:5308</span></td>
+</tr>
+<tr>
+<td>Metal Payment voucher not found.</td>
+<td>Cancels a Metal Payment voucher</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5323">SupplierTransaction.php:5323</span></td>
+</tr>
+<tr>
+<td>Failed to cancel Metal Payment.</td>
+<td>Cancels a Metal Payment voucher</td>
+<td><span class="src" title="app/Controllers/SupplierTransaction.php line 5348">SupplierTransaction.php:5348</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="13-customer-transactions.html"><span>Previous</span>1.13 Customer Transactions</a>
+    <a class="next" href="15-accessory-transaction.html"><span>Next</span>1.15 Accessory Transaction</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#supplier-transaction">Supplier Transaction</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

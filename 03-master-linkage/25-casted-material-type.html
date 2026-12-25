@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.25 Casted Material Type — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html" class="active" aria-current="page">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="325-casted-material-type"><a class="anchor" href="#325-casted-material-type" aria-hidden="true">#</a>3.25 Casted Material Type</h1>
+<p><strong>Menu:</strong> Masters → Casted Material Type  ·  <strong>Page:</strong> <code>/master/manage_casted_material_type</code>  ·  <strong>Permission:</strong> <code>masters.casted_material_type.view</code>  ·  <strong>Saved in:</strong> <code>mst_casted_material_type</code></p>
+<p>Shapes and sizes of casted material (CMS) made in Continuous Casting. Parties allowed Dispatch CMS get a wastage per casted material type in Set Wastage.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-casted-material-type.png"><img src="../images/masters/master-manage-casted-material-type.png" alt="Casted Material Type — list page" loading="lazy"></a><figcaption>Casted Material Type — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Name</td>
+<td><code>casted_material_type_name</code></td>
+<td>Yes</td>
+<td>Dispatch (26), Accessory (16), Process (production) (12), Customer Transactions (6), Supplier Transaction (6), Assembly Batch (5) +3 more</td>
+<td></td>
+</tr>
+<tr>
+<td>Casted material type shape</td>
+<td><code>casted_material_type_shape</code></td>
+<td>Yes</td>
+<td>Process (production) (2)</td>
+<td>Tube, Strip or Wire (<span class="src" title="app/Views/master/casted_material_type/add_edit_casted_material_type.php line 13">add_edit_casted_material_type.php:13</span>). Shown after the name in the casted material list of Continuous Casting (<span class="src" title="app/Views/process/continuous_casting.php line 157">continuous_casting.php:157</span>).</td>
+</tr>
+<tr>
+<td>ODM</td>
+<td><code>odm</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Outer diameter. A helper returns it as OD with the other sizes (<span class="src" title="app/Models/MasterModel.php line 192">MasterModel.php:192</span>), but no screen calls it, so ODM is only saved and shown in this master.</td>
+</tr>
+<tr>
+<td>IDM</td>
+<td><code>idm</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Inner diameter, used in production.</td>
+</tr>
+<tr>
+<td>Width</td>
+<td><code>width</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Width, used in production.</td>
+</tr>
+<tr>
+<td>Thickness</td>
+<td><code>thickness</code></td>
+<td>Yes</td>
+<td>Not read outside this master</td>
+<td>Saved and shown in this master only.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Name must be unique (<span class="src" title="app/Controllers/Master.php line 282">Master.php:282</span>).</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="casted-material-type-list-page"><a class="anchor" href="#casted-material-type-list-page" aria-hidden="true">#</a>Casted Material Type (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-casted-material-type/master-manage-casted-material-type-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-casted-material-type__row-actions.png"><img src="../images/masters/master-manage-casted-material-type__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Casted Material Type</td>
+<td>View (<code>/master/view_casted_material_type_modal/{id}</code>), Edit (<code>/master/casted_material_type_modal?form_type=edit&amp;casted_material_type_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-casted-material-type__add.png"><img src="../images/masters/master-manage-casted-material-type__add.png" alt="Casted Material Type — add form" loading="lazy"></a><figcaption>Casted Material Type — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-casted-material-type-add/master-manage-casted-material-type-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-casted-material-type-add/master-manage-casted-material-type-add-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Nothing: this master does not point to any other master.</p>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dispatch</td>
+<td>24</td>
+<td>Add PO item in dispatch packet, Create dispatch box, Create metal CMS packet (popup), Export dispatch packet jobs, Get manage packets, Get packet edit context, Get scan queue packets, Get validate queue packets … +16 more</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>11</td>
+<td>Accessory locker, Cms stock transfer (popup), Create CMS packet (popup), Csm transfer (popup), Get available CMS (live lookup), Manage accessory transaction, Manage accessory transaction inhouse, Manage accessory transaction inhouse data … +3 more</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>7</td>
+<td>Assmebly deparment, Batch blanking, Batch blanking machine jobs, Blanking, Blanking machine jobs, Continuous casting, Locker</td>
+</tr>
+<tr>
+<td>Customer Transactions</td>
+<td>6</td>
+<td>Get box packet charges, Get box raw material and wastage, Get metal receipt return packets, Get party labour per gm map (live lookup), Get party wastage map (live lookup), Ornament sale (save)</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>6</td>
+<td>Get box packet charges, Get box raw material and wastage, Get metal receipt return packets, Get party labour per gm map (live lookup), Get party wastage map (live lookup), Ornament sale (save)</td>
+</tr>
+<tr>
+<td>Assembly Batch</td>
+<td>5</td>
+<td>Apply return row fallbacks, Detail, Global receive (popup), Issue (popup), Receive (popup)</td>
+</tr>
+<tr>
+<td>Job Work</td>
+<td>3</td>
+<td>Get box raw material and wastage, Get party job work wastage map (live lookup), Ornament issue (save)</td>
+</tr>
+<tr>
+<td>Masters</td>
+<td>2</td>
+<td>Party wastage mapping, View party wastage mapping</td>
+</tr>
+<tr>
+<td>Vouchers (Inward / Approval / TP Sample)</td>
+<td>2</td>
+<td>Generate voucher items from box with input, Get dispatch box packets (live lookup)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Other masters that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mst_party_wastage</code> (<a href="01-party.html">Party</a>)</td>
+<td><code>casted_material_type_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_accessory_transaction</code></td>
+<td><code>casted_material_type_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_assembly_batch_receipt_cms</code></td>
+<td><code>casted_material_type_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_casted_material_stock</code></td>
+<td><code>casted_material_type_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_transaction</code></td>
+<td><code>casted_material_type_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>5 of these 5 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>There is no Delete; use Inactive.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_casted_material_type</code></strong></p>
+<ul>
+<li><code>casted_material_type_name</code>: <span class="src" title="app/Controllers/Accessory.php line 849">Accessory.php:849</span> <code>cms_stock_transfer_modal</code>; <span class="src" title="app/Controllers/Accessory.php line 737">Accessory.php:737</span> <code>create_cms_packet_modal</code>; <span class="src" title="app/Controllers/Accessory.php line 2421">Accessory.php:2421</span> <code>csm_transfer_modal</code>; <span class="src" title="app/Controllers/AssemblyBatch.php line 2219">AssemblyBatch.php:2219</span> <code>detail</code>; <span class="src" title="app/Controllers/Dispatch.php line 1761">Dispatch.php:1761</span> <code>printBoxSlip</code>; <span class="src" title="app/Controllers/Process.php line 3561">Process.php:3561</span> <code>assmeblyDeparment</code>; <span class="src" title="app/Controllers/Process.php line 5638">Process.php:5638</span> <code>batchBlankingMachineJobs</code>; <span class="src" title="app/Controllers/Process.php line 5468">Process.php:5468</span> <code>batch_blanking</code>; <span class="src" title="app/Controllers/Process.php line 2435">Process.php:2435</span> <code>blanking</code>; <span class="src" title="app/Controllers/Process.php line 2056">Process.php:2056</span> <code>continuous_casting</code>; <span class="src" title="app/Models/AccessoryModel.php line 1010">AccessoryModel.php:1010</span> <code>getAccessoryCsmEntries</code>; <span class="src" title="app/Models/AccessoryModel.php line 968">AccessoryModel.php:968</span> <code>getAccessoryCsmStock</code> … +27 more</li>
+<li><code>casted_material_type_shape</code>: <span class="src" title="app/Models/TransactionModel.php line 1366">TransactionModel.php:1366</span> <code>getRodsAvailableForBlanking</code>; <span class="src" title="app/Views/master/casted_material_type/add_edit_casted_material_type.php line 19">add_edit_casted_material_type.php:19</span> <code>(top)</code>; <span class="src" title="app/Views/master/casted_material_type/manage_casted_material_type.php line 41">manage_casted_material_type.php:41</span> <code>(top)</code>; <span class="src" title="app/Views/master/casted_material_type/view_casted_material_type_modal.php line 4">view_casted_material_type_modal.php:4</span> <code>(top)</code>; <span class="src" title="app/Views/process/continuous_casting.php line 157">continuous_casting.php:157</span> <code>(top)</code></li>
+<li><code>thickness</code>: <span class="src" title="app/Models/MasterModel.php line 195">MasterModel.php:195</span> <code>getCastedMaterialTypeDetail</code>; <span class="src" title="app/Views/master/casted_material_type/add_edit_casted_material_type.php line 61">add_edit_casted_material_type.php:61</span> <code>(top)</code>; <span class="src" title="app/Views/master/casted_material_type/manage_casted_material_type.php line 46">manage_casted_material_type.php:46</span> <code>(top)</code>; <span class="src" title="app/Views/master/casted_material_type/view_casted_material_type_modal.php line 8">view_casted_material_type_modal.php:8</span> <code>(top)</code></li>
+</ul>
+</details>
+
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: ODM is saved, but no screen or calculation reads it (the helper that returns it is never called). Is it still needed?</li>
+</ul>
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="24-alloy-combination.html"><span>Previous</span>3.24 Alloy Combination</a>
+    <a class="next" href="26-voucher-item-mapping.html"><span>Next</span>3.26 Voucher Item Mapping</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#casted-material-type-list-page">Casted Material Type (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

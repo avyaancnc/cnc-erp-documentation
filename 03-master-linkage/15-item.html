@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.15 Item — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html" class="active" aria-current="page">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="315-item"><a class="anchor" href="#315-item" aria-hidden="true">#</a>3.15 Item</h1>
+<p><strong>Menu:</strong> Masters → Item  ·  <strong>Page:</strong> <code>/master/manage_item</code>  ·  <strong>Permission:</strong> <code>masters.item.view</code>  ·  <strong>Saved in:</strong> <code>mst_item</code></p>
+<p>Product types (for example ring, band). Every design belongs to one item, and one Purchase Order may contain only one item.</p>
+<figure><a class="zoom" href="../images/masters/master-manage-item.png"><img src="../images/masters/master-manage-item.png" alt="Item — list page" loading="lazy"></a><figcaption>Item — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Item Name</td>
+<td><code>item_name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Calculation Slip Name</td>
+<td><code>calculation_slip_name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Name printed on calculation slips, dispatch prints and vouchers.</td>
+</tr>
+<tr>
+<td>Hallmarking Item Name</td>
+<td><code>hallmarking_item_name</code></td>
+<td>Yes</td>
+<td>Process (production) (2), Dispatch (1)</td>
+<td>Name sent for hallmarking.</td>
+</tr>
+<tr>
+<td>Hallmarking Pcs</td>
+<td><code>hallmarking_pcs</code></td>
+<td>Yes</td>
+<td>Customer Transactions (2), Job Work (2), Supplier Transaction (2), Dispatch (1)</td>
+<td>Pieces per item for hallmarking and HM charges.</td>
+</tr>
+<tr>
+<td>Shortcode</td>
+<td><code>shortcode</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Part of the design code.</td>
+</tr>
+<tr>
+<td>Design Code Suffix (max 3 characters)</td>
+<td><code>design_code_suffix</code></td>
+<td>Yes</td>
+<td>Masters (2)</td>
+<td>Up to 3 characters; added to the default Customer Design Code (“<design ref>-<suffix>”).</td>
+</tr>
+<tr>
+<td>Processing Type</td>
+<td><code>job_processing_type</code></td>
+<td>No</td>
+<td>Purchase Order (2), Mobile App (API) (1), Process (production) (1)</td>
+<td>Single or Batch. Batch items go through Batch Blanking / Batch Cutting.</td>
+</tr>
+<tr>
+<td>Choose file</td>
+<td><code>item_image</code></td>
+<td>No</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Shown in the mobile app.</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Design Code Suffix may have at most 3 characters; item name and shortcode must be unique (<span class="src" title="app/Controllers/Master.php line 1875">Master.php:1875</span>).</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="item-list-page"><a class="anchor" href="#item-list-page" aria-hidden="true">#</a>Item (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-item/master-manage-item-1.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-item__row-actions.png"><img src="../images/masters/master-manage-item__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Item</td>
+<td>View (<code>/master/view_item_modal/{id}</code>), Edit (<code>/master/item_modal?form_type=edit&amp;item_id={id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Create New”</strong></p>
+<figure><a class="zoom" href="../images/masters/master-manage-item__add.png"><img src="../images/masters/master-manage-item__add.png" alt="Item — add form" loading="lazy"></a><figcaption>Item — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-item-add/master-manage-item-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-item-add/master-manage-item-add-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>popup</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Nothing: this master does not point to any other master.</p>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Masters</td>
+<td>11</td>
+<td>Add design, Bulk design mapping, Bulk design mapping export, Bulk design mapping import, Design (popup), Design (save), Design approval, Design list page … +3 more</td>
+</tr>
+<tr>
+<td>Mobile App (API)</td>
+<td>8</td>
+<td>Get all items, Get all products, Get all wishlist, Get collection items, Get order details by order id, Respond design, Respond order list, Validate lines</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>5</td>
+<td>Export hallmark delivery challan, Export hallmark upload sheet, Get process label data, Global reject job entry (save), Packing dept</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>3</td>
+<td>Create job batch, Create job batch (save), Upload purchase order (save)</td>
+</tr>
+<tr>
+<td>App Orders</td>
+<td>2</td>
+<td>Orders page, View</td>
+</tr>
+<tr>
+<td>Customer Transactions</td>
+<td>2</td>
+<td>Get box packet charges, Party ledger config is zero labour</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>2</td>
+<td>Export dispatch box jobs, Print box slip</td>
+</tr>
+<tr>
+<td>Job Work</td>
+<td>2</td>
+<td>Compute ornament issue HM stone charges, Delete ornament issue</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>2</td>
+<td>Packing settings, Update other packing item wt mapping</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>2</td>
+<td>Get box packet charges, Party ledger config is zero labour</td>
+</tr>
+</tbody></table></div>
+<p><strong>Other masters that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mst_design</code> (<a href="06-design.html">Design</a>)</td>
+<td><code>item_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_other_packing_item_wt</code> (<a href="37-packing-settings.html">Packing Settings</a>)</td>
+<td><code>item_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_app_order</code></td>
+<td><code>item_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_purchase_order</code></td>
+<td><code>item_id</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>4 of these 4 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>There is no Delete; use Inactive. Changing the shortcode does not change existing design codes.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_item</code></strong></p>
+<ul>
+<li><code>hallmarking_item_name</code>: <span class="src" title="app/Controllers/Dispatch.php line 981">Dispatch.php:981</span> <code>export_dispatch_box_jobs</code>; <span class="src" title="app/Controllers/Process.php line 4607">Process.php:4607</span> <code>export_hallmark_delivery_challan</code>; <span class="src" title="app/Controllers/Process.php line 4696">Process.php:4696</span> <code>export_hallmark_upload_sheet</code>; <span class="src" title="app/Models/DispatchModel.php line 122">DispatchModel.php:122</span> <code>getDispatchBoxItemData</code>; <span class="src" title="app/Models/TransactionModel.php line 1057">TransactionModel.php:1057</span> <code>getHallmarkDeliveryChallanData</code>; <span class="src" title="app/Views/master/item/add_edit_item.php line 101">add_edit_item.php:101</span> <code>(top)</code>; <span class="src" title="app/Views/master/item/view_item_modal.php line 16">view_item_modal.php:16</span> <code>(top)</code></li>
+<li><code>hallmarking_pcs</code>: <span class="src" title="app/Controllers/CustomerTransaction.php line 1968">CustomerTransaction.php:1968</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/CustomerTransaction.php line 1943">CustomerTransaction.php:1943</span> <code>partyLedgerConfigIsZeroLabour</code>; <span class="src" title="app/Controllers/Dispatch.php line 1806">Dispatch.php:1806</span> <code>printBoxSlip</code>; <span class="src" title="app/Controllers/JobWork.php line 2119">JobWork.php:2119</span> <code>computeOrnamentIssueHmStoneCharges</code>; <span class="src" title="app/Controllers/JobWork.php line 2101">JobWork.php:2101</span> <code>delete_ornament_issue</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1663">SupplierTransaction.php:1663</span> <code>getBoxPacketCharges</code>; <span class="src" title="app/Controllers/SupplierTransaction.php line 1638">SupplierTransaction.php:1638</span> <code>partyLedgerConfigIsZeroLabour</code>; <span class="src" title="app/Views/master/item/add_edit_item.php line 108">add_edit_item.php:108</span> <code>(top)</code>; <span class="src" title="app/Views/master/item/view_item_modal.php line 17">view_item_modal.php:17</span> <code>(top)</code></li>
+<li><code>design_code_suffix</code>: <span class="src" title="app/Models/MasterModel.php line 2608">MasterModel.php:2608</span> <code>fillMissingCustomerDesignMappings</code>; <span class="src" title="app/Views/master/item/add_edit_item.php line 34">add_edit_item.php:34</span> <code>(top)</code>; <span class="src" title="app/Views/master/item/view_item_modal.php line 14">view_item_modal.php:14</span> <code>(top)</code></li>
+<li><code>job_processing_type</code>: <span class="src" title="app/Controllers/Process.php line 2831">Process.php:2831</span> <code>globalRejectJobEntrySubmit</code>; <span class="src" title="app/Models/PurchaseOrderModel.php line 211">PurchaseOrderModel.php:211</span> <code>getAppOrderDesigns</code>; <span class="src" title="app/Models/PurchaseOrderModel.php line 552">PurchaseOrderModel.php:552</span> <code>getPendingBatchItems</code></li>
+</ul>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="14-wastage.html"><span>Previous</span>3.14 Wastage</a>
+    <a class="next" href="16-collection.html"><span>Next</span>3.16 Collection</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#item-list-page">Item (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

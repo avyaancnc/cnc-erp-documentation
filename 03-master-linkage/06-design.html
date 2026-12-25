@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.06 Design — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group" open><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html" class="active" aria-current="page">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="306-design"><a class="anchor" href="#306-design" aria-hidden="true">#</a>3.06 Design</h1>
+<p><strong>Menu:</strong> Masters → Design  ·  <strong>Page:</strong> <code>/master/manage_design</code>  ·  <strong>Permission:</strong> <code>masters.design.view</code>  ·  <strong>Saved in:</strong> <code>mst_design</code>, <code>mst_design_images</code>, <code>mst_design_stone_mapping</code>, <code>mst_design_accessory_mapping</code>, <code>mst_customer_design_mapping</code>, <code>mst_design_tag_master</code></p>
+<p>Every product design (CNC design). A design fixes the item, collection, purity, stone colour, rodium type and width of a product. Purchase Orders, production, the mobile app and dispatch all work with design codes.</p>
+<p>New designs start as <strong>Approval Pending</strong> and are used by Purchase Orders and the mobile app only after approval (<span class="src" title="app/Controllers/Master.php line 4551">Master.php:4551</span>) (<span class="src" title="app/Models/PurchaseOrderModel.php line 214">PurchaseOrderModel.php:214</span>).</p>
+<figure><a class="zoom" href="../images/masters/master-manage-design.png"><img src="../images/masters/master-manage-design.png" alt="Design — list page" loading="lazy"></a><figcaption>Design — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<p><strong>mst_design</strong> (<code>mst_design</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Design code</td>
+<td><code>design_code</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Built automatically: Purity combined shortcode + Item shortcode + Collection shortcode + Rodium Type shortcode + Stone Color shortcode + running number (<span class="src" title="app/Controllers/Master.php line 4515">Master.php:4515</span>).</td>
+</tr>
+<tr>
+<td>Design Ref</td>
+<td><code>design_ref</code></td>
+<td>Yes</td>
+<td>Own Sample In/Out (20), Process (production) (17), Purchase Order (4), Mobile App (API) (3), Assembly Batch (2), Masters (2)</td>
+<td>Design name shown in production, Own Samples and Purchase Orders.</td>
+</tr>
+<tr>
+<td>Item</td>
+<td><code>item_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="15-item.html">Item</a></td>
+<td>Pick one from the Item master.</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td><code>collection_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="16-collection.html">Collection</a></td>
+<td>Only Customer-type collections are offered for a new design.</td>
+</tr>
+<tr>
+<td>Width</td>
+<td><code>width_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="17-width.html">Width</a></td>
+<td>Pick one from the Width master.</td>
+</tr>
+<tr>
+<td>Purity</td>
+<td><code>purity_id</code></td>
+<td>No</td>
+<td>Link to <a href="08-purity.html">Purity</a></td>
+<td>Only purities ticked in Purity Mapping are offered for a new design (<span class="src" title="app/Controllers/Master.php line 4286">Master.php:4286</span>).</td>
+</tr>
+<tr>
+<td>Rodium type</td>
+<td><code>rodium_type_id</code></td>
+<td>No</td>
+<td>Link to <a href="20-rodium-type.html">Rodium Type</a></td>
+<td>Pick one from the Rodium Type master.</td>
+</tr>
+<tr>
+<td>Stone color</td>
+<td><code>stone_color_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="21-stone-color.html">Stone Color</a></td>
+<td>Pick one from the Stone Color master.</td>
+</tr>
+<tr>
+<td>Production flow</td>
+<td><code>production_flow_id</code></td>
+<td>No</td>
+<td>Link to <a href="27-production-flow.html">Production flow master (hidden)</a></td>
+<td>Saved, but no screen outside Masters reads it.</td>
+</tr>
+<tr>
+<td>Design Weight</td>
+<td><code>design_weight</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (5), Process (production) (3)</td>
+<td>Standard weight of one piece, in grams (3 decimals). The mobile app uses it as the STD WT of an order line unless the customer typed their own weight (<span class="src" title="app/Controllers/Api/V1/Order.php line 545">Order.php:545</span>), and for its weight filter and sort (<span class="src" title="app/Models/MasterModel.php line 2052">MasterModel.php:2052</span>). Locked on Edit for users without the design action permission (<span class="src" title="app/Views/master/design/add_edit_design.php line 142">add_edit_design.php:142</span>).</td>
+</tr>
+<tr>
+<td>Design image</td>
+<td><code>design_image</code></td>
+<td>Yes</td>
+<td>Mobile App (API) (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Tag ids</td>
+<td><code>tag_ids</code></td>
+<td>No</td>
+<td>Mobile App (API) (4)</td>
+<td>Design tags used as filters in the mobile app.</td>
+</tr>
+<tr>
+<td>Approval checks</td>
+<td><code>approval_checks</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Ticks recorded at approval.</td>
+</tr>
+<tr>
+<td>Accessory Required?</td>
+<td><code>accessory_required</code></td>
+<td>No</td>
+<td>Not read outside this master</td>
+<td>Saved, but no screen outside Masters reads it.</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_design_images</strong> (<code>mst_design_images</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Design (set automatically)</td>
+<td><code>design_code</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Built automatically: Purity combined shortcode + Item shortcode + Collection shortcode + Rodium Type shortcode + Stone Color shortcode + running number (<span class="src" title="app/Controllers/Master.php line 4515">Master.php:4515</span>).</td>
+</tr>
+<tr>
+<td>Image name</td>
+<td><code>image_name</code></td>
+<td>No</td>
+<td>Mobile App (API) (5), App Orders (1), Process (production) (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Is primary</td>
+<td><code>is_primary</code></td>
+<td>No</td>
+<td>Mobile App (API) (5), App Orders (1), Masters (1), Process (production) (1)</td>
+<td>The main photo, shown in the app and lists.</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_design_stone_mapping</strong> (<code>mst_design_stone_mapping</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Design (set automatically)</td>
+<td><code>design_code</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Built automatically: Purity combined shortcode + Item shortcode + Collection shortcode + Rodium Type shortcode + Stone Color shortcode + running number (<span class="src" title="app/Controllers/Master.php line 4515">Master.php:4515</span>).</td>
+</tr>
+<tr>
+<td>Stone type</td>
+<td><code>stone_type_id</code></td>
+<td>No</td>
+<td>Link to <a href="22-stone-type.html">Stone Type</a></td>
+<td>Stones in the design. Studded designs need a stone mapping before a PO can use them.</td>
+</tr>
+<tr>
+<td>Stone quantity</td>
+<td><code>stone_quantity</code></td>
+<td>No</td>
+<td>Mobile App (API) (5), Process (production) (1)</td>
+<td>Number of stones of this type.</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_design_accessory_mapping</strong> (<code>mst_design_accessory_mapping</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Design (set automatically)</td>
+<td><code>design_code</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Built automatically: Purity combined shortcode + Item shortcode + Collection shortcode + Rodium Type shortcode + Stone Color shortcode + running number (<span class="src" title="app/Controllers/Master.php line 4515">Master.php:4515</span>).</td>
+</tr>
+<tr>
+<td>Accessory item</td>
+<td><code>accessory_item_id</code></td>
+<td>No</td>
+<td>Link to <a href="10-accessory-item.html">Accessory Item</a></td>
+<td>Pick one from the Accessory Item master.</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td><code>quantity</code></td>
+<td>No</td>
+<td>Common column name: see “Where it is used”</td>
+<td>How many of this accessory one piece of the design needs (up to 3 decimals). Saved only when Accessory Required is Yes and the quantity is more than 0 (<span class="src" title="app/Controllers/Master.php line 4633">Master.php:4633</span>). Shown on the design view and approval pages; no production screen reads it.</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_customer_design_mapping</strong> (<code>mst_customer_design_mapping</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Design (set automatically)</td>
+<td><code>cnc_design_code</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>Links this row to its Design record. The screen fills it in; it is not typed.</td>
+</tr>
+<tr>
+<td>Customer</td>
+<td><code>customer_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="01-party.html">Party</a></td>
+<td>Pick one from the Party master.</td>
+</tr>
+<tr>
+<td>Customer design code</td>
+<td><code>customer_design_code</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td>The customer&#39;s own code for this design. Purchase Order upload finds the design by this code (<span class="src" title="app/Controllers/Purchase_order.php line 618">Purchase_order.php:618</span>).</td>
+</tr>
+</tbody></table></div>
+<p><strong>mst_design_tag_master</strong> (<code>mst_design_tag_master</code>)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tag name</td>
+<td><code>tag_name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h3 id="rules-the-screen-enforces"><a class="anchor" href="#rules-the-screen-enforces" aria-hidden="true">#</a>Rules the screen enforces</h3>
+<ul>
+<li>Purchase Order upload refuses a row when the customer design code has no mapping: “DESIGN CODE mapping Data not found.” (<span class="src" title="app/Controllers/Purchase_order.php line 322">Purchase_order.php:322</span>).</li>
+<li>A studded design needs a stone type mapping and a less percentage for each stone type for the customer, or the PO row is refused (<span class="src" title="app/Models/PurchaseOrderModel.php line 429">PurchaseOrderModel.php:429</span>).</li>
+<li>All designs in one PO file must belong to the same Item (<span class="src" title="app/Controllers/Purchase_order.php line 330">Purchase_order.php:330</span>).</li>
+<li>A new design automatically gets a Customer Design Code (“<design ref>-<item suffix>”) for every active customer (<span class="src" title="app/Controllers/Master.php line 4559">Master.php:4559</span>).</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="design-list-page"><a class="anchor" href="#design-list-page" aria-hidden="true">#</a>Design (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-design/master-manage-design-1.png" alt="Search" title="Search" loading="lazy"></td>
+<td>Search</td>
+<td>page</td>
+<td>Filters the list.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-design/master-manage-design-2.png" alt="Pending Designs" title="Pending Designs" loading="lazy"></td>
+<td>Pending Designs</td>
+<td>page</td>
+<td>Opens <code>/master/manage_pending_design</code>.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-design/master-manage-design-3.png" alt="Bulk Design Code Mapping" title="Bulk Design Code Mapping" loading="lazy"></td>
+<td>Bulk Design Code Mapping</td>
+<td>page</td>
+<td>Opens <code>/master/bulk_design_mapping</code>.</td>
+</tr>
+</tbody></table></div>
+<h3 id="add-design"><a class="anchor" href="#add-design" aria-hidden="true">#</a>Add Design</h3>
+<p>Page: <code>/master/add_design</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-add-design.png"><img src="../images/master-mappings/master-add-design.png" alt="Add Design" loading="lazy"></a><figcaption>Add Design</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-add-design/master-add-design-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>page</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-add-design/master-add-design-2.png" alt="Add Tag" title="Add Tag" loading="lazy"></td>
+<td>Add Tag</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-add-design/master-add-design-3.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>page</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="edit-design"><a class="anchor" href="#edit-design" aria-hidden="true">#</a>Edit Design</h3>
+<p>Page: <code>/master/edit_design/18GYGRPPXXX0001</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-edit-design-18gygrppxxx0001.png"><img src="../images/master-mappings/master-edit-design-18gygrppxxx0001.png" alt="Edit Design" loading="lazy"></a><figcaption>Edit Design</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-edit-design-18gygrppxxx0001/master-edit-design-18gygrppxxx0001-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>page</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-edit-design-18gygrppxxx0001/master-edit-design-18gygrppxxx0001-2.png" alt="Add Tag" title="Add Tag" loading="lazy"></td>
+<td>Add Tag</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-edit-design-18gygrppxxx0001/master-edit-design-18gygrppxxx0001-3.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>page</td>
+<td>Deletes the record (asks to confirm first).</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-edit-design-18gygrppxxx0001/master-edit-design-18gygrppxxx0001-4.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>page</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="customer-design-mapping"><a class="anchor" href="#customer-design-mapping" aria-hidden="true">#</a>Customer Design Mapping</h3>
+<p>Page: <code>/master/customer_design_mapping/18GYGRPPXXX0001</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-customer-design-mapping-18gygrppxxx0001.png"><img src="../images/master-mappings/master-customer-design-mapping-18gygrppxxx0001.png" alt="Customer Design Mapping" loading="lazy"></a><figcaption>Customer Design Mapping</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-customer-design-mapping-18gygrppxxx0001/master-customer-design-mapping-18gygrppxxx0001-1.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>page</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="design-stone-mapping"><a class="anchor" href="#design-stone-mapping" aria-hidden="true">#</a>Design Stone Mapping</h3>
+<p>Page: <code>/master/design_stone_mapping/18GYGRPPXXX0001</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-design-stone-mapping-18gygrppxxx0001.png"><img src="../images/master-mappings/master-design-stone-mapping-18gygrppxxx0001.png" alt="Design Stone Mapping" loading="lazy"></a><figcaption>Design Stone Mapping</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-design-stone-mapping-18gygrppxxx0001/master-design-stone-mapping-18gygrppxxx0001-1.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>page</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="pending-designs"><a class="anchor" href="#pending-designs" aria-hidden="true">#</a>Pending Designs</h3>
+<p>Page: <code>/master/manage_pending_design</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-manage-pending-design.png"><img src="../images/master-mappings/master-manage-pending-design.png" alt="Pending Designs" loading="lazy"></a><figcaption>Pending Designs</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-pending-design/master-manage-pending-design-1.png" alt="Search" title="Search" loading="lazy"></td>
+<td>Search</td>
+<td>page</td>
+<td>Filters the list.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-pending-design/master-manage-pending-design-2.png" alt="Manage Design Tags" title="Manage Design Tags" loading="lazy"></td>
+<td>Manage Design Tags</td>
+<td>page</td>
+<td>Opens <code>/master/manage_design_tag</code>.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-pending-design/master-manage-pending-design-3.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<h3 id="approved-designs"><a class="anchor" href="#approved-designs" aria-hidden="true">#</a>Approved Designs</h3>
+<p>Page: <code>/master/manage_approved_design</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-manage-approved-design.png"><img src="../images/master-mappings/master-manage-approved-design.png" alt="Approved Designs" loading="lazy"></a><figcaption>Approved Designs</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-approved-design/master-manage-approved-design-1.png" alt="Search" title="Search" loading="lazy"></td>
+<td>Search</td>
+<td>page</td>
+<td>Filters the list.</td>
+</tr>
+</tbody></table></div>
+<h3 id="bulk-design-mapping"><a class="anchor" href="#bulk-design-mapping" aria-hidden="true">#</a>Bulk Design Mapping</h3>
+<p>Page: <code>/master/bulk_design_mapping</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-bulk-design-mapping.png"><img src="../images/master-mappings/master-bulk-design-mapping.png" alt="Bulk Design Mapping" loading="lazy"></a><figcaption>Bulk Design Mapping</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-bulk-design-mapping/master-bulk-design-mapping-1.png" alt="Export Excel (0)" title="Export Excel (0)" loading="lazy"></td>
+<td>Export Excel (0)</td>
+<td>page</td>
+<td>Downloads the list as an Excel file.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-bulk-design-mapping/master-bulk-design-mapping-2.png" alt="Import" title="Import" loading="lazy"></td>
+<td>Import</td>
+<td>page</td>
+<td>Uploads a file to import data.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-bulk-design-mapping/master-bulk-design-mapping-3.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>page</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="design-tags"><a class="anchor" href="#design-tags" aria-hidden="true">#</a>Design Tags</h3>
+<p>Page: <code>/master/manage_design_tag</code></p>
+<figure><a class="zoom" href="../images/master-mappings/master-manage-design-tag.png"><img src="../images/master-mappings/master-manage-design-tag.png" alt="Design Tags" loading="lazy"></a><figcaption>Design Tags</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-design-tag/master-manage-design-tag-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>page</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/master-manage-design-tag/master-manage-design-tag-2.png" alt="Create New" title="Create New" loading="lazy"></td>
+<td>Create New</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/master-mappings/master-manage-design-tag__row-actions.png"><img src="../images/master-mappings/master-manage-design-tag__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Edit</td>
+<td>pencil (<code>/master/design_tag_modal?form_type=edit&amp;tag_id={id}</code>)</td>
+<td>Opens the record for editing.</td>
+</tr>
+</tbody></table></div>
+<h3 id="find-similar-designs"><a class="anchor" href="#find-similar-designs" aria-hidden="true">#</a>Find Similar Designs</h3>
+<p>Page: <code>/design_match</code></p>
+<figure><a class="zoom" href="../images/masters/design-match.png"><img src="../images/masters/design-match.png" alt="Find Similar Designs" loading="lazy"></a><figcaption>Find Similar Designs</figcaption></figure>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/design-match/design-match-1.png" alt="Find Matches" title="Find Matches" loading="lazy"></td>
+<td>Find Matches</td>
+<td>page</td>
+<td>Filters the list.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Create Purity (and tick it in Purity Mapping), Item, Collection, Rodium Type, Stone Color, Width and Production Flow first. Their shortcodes become part of the design code, so set the shortcodes correctly before creating designs.</p>
+<p><strong>Needed to create a record</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="15-item.html">Item</a></td>
+<td><code>mst_design.item_id</code></td>
+<td>Masters → Item</td>
+</tr>
+<tr>
+<td><a href="16-collection.html">Collection</a></td>
+<td><code>mst_design.collection_id</code></td>
+<td>Masters → Collection</td>
+</tr>
+<tr>
+<td><a href="17-width.html">Width</a></td>
+<td><code>mst_design.width_id</code></td>
+<td>Masters → Width</td>
+</tr>
+<tr>
+<td><a href="08-purity.html">Purity</a></td>
+<td><code>mst_design.purity_id</code></td>
+<td>Masters → Purity</td>
+</tr>
+<tr>
+<td><a href="20-rodium-type.html">Rodium Type</a></td>
+<td><code>mst_design.rodium_type_id</code></td>
+<td>Masters → Rodium Type</td>
+</tr>
+<tr>
+<td><a href="21-stone-color.html">Stone Color</a></td>
+<td><code>mst_design.stone_color_id</code></td>
+<td>Masters → Stone Color</td>
+</tr>
+<tr>
+<td><a href="27-production-flow.html">Production flow master (hidden)</a></td>
+<td><code>mst_design.production_flow_id</code></td>
+<td>Masters → Prodcution flow master (not shown in the menu)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Needed for its mapping pages (party-wise or item-wise settings)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="22-stone-type.html">Stone Type</a></td>
+<td><code>mst_design_stone_mapping.stone_type_id</code></td>
+<td>Masters → Stone Type</td>
+</tr>
+<tr>
+<td><a href="10-accessory-item.html">Accessory Item</a></td>
+<td><code>mst_design_accessory_mapping.accessory_item_id</code></td>
+<td>Masters → Accessory Item</td>
+</tr>
+<tr>
+<td><a href="01-party.html">Party</a></td>
+<td><code>mst_customer_design_mapping.customer_id</code></td>
+<td>Masters → Party</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mobile App (API)</td>
+<td>26</td>
+<td>Add product details, Add remove wishlist, Designs, Format lines, Get all design tags, Get all items, Get all products, Get all purities … +8 more</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>26</td>
+<td>Assmebly deparment, Batch blanking, Batch blanking machine jobs, Batch cutting, Batch cutting machine jobs, Blanking, Blanking machine jobs, Check design (live lookup) … +16 more</td>
+</tr>
+<tr>
+<td>Own Sample In/Out</td>
+<td>21</td>
+<td>Dispatch upload, Dispatch upload data, Get batch details (live lookup), Get locker by barcode (live lookup), Get vendor job codes, Get vendor outstanding samples, Index, Print voucher … +13 more</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>9</td>
+<td>Add PO item in dispatch packet, Export dispatch box jobs, Export dispatch packet jobs, Get packet edit context, Packet scanned jobs (popup), Print PO lines tag, Print box slip, Validate job for new packet … +1 more</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>9</td>
+<td>Create job batch, Create job batch (save), Is design code exists for customer, Send PO item to processing, Upload purchase order (save), View batch items, View purchase order items</td>
+</tr>
+<tr>
+<td>Assembly Batch</td>
+<td>8</td>
+<td>Detail, Get batch jobs (live lookup), Index, Issue (popup), Issue (save), Receive (popup), Receive (save), View batches (popup)</td>
+</tr>
+<tr>
+<td>Masters</td>
+<td>6</td>
+<td>Item (save), Party (save), Party collection mapping, Set primary image (save)</td>
+</tr>
+<tr>
+<td>Calculation Slip</td>
+<td>3</td>
+<td>Add PO itemtem in calculation slip, Print calculation slip, View calculation slip</td>
+</tr>
+<tr>
+<td>App Orders</td>
+<td>2</td>
+<td>View</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>1</td>
+<td>Manage accessory transaction</td>
+</tr>
+<tr>
+<td>Customer Transactions</td>
+<td>1</td>
+<td>Get box packet charges</td>
+</tr>
+<tr>
+<td>Find Similar Designs</td>
+<td>1</td>
+<td>Search</td>
+</tr>
+<tr>
+<td>Job Work</td>
+<td>1</td>
+<td>Compute ornament issue HM stone charges</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>1</td>
+<td>Get box packet charges</td>
+</tr>
+</tbody></table></div>
+<p><strong>Other masters that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mst_cnc_programme</code></td>
+<td><code>design_code</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_customer_size_mapping</code> (<a href="07-global-size-mapping.html">Global Size Mapping</a>)</td>
+<td><code>cnc_design_code</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>mst_stone_wt_charges</code></td>
+<td><code>design_code</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>purchase_order_view</code></td>
+<td><code>cnc_design_code</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_app_order_row</code></td>
+<td><code>design_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_app_order_row</code></td>
+<td><code>cnc_design_code</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_app_wishlist</code></td>
+<td><code>design_id</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>tbl_design_image_embedding</code></td>
+<td><code>design_code</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_design_match_log</code></td>
+<td><code>confirmed_design_code</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_purchase_order_row</code></td>
+<td><code>cnc_design_code</code></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>9 of these 10 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<ul>
+<li>There is no Delete for designs; use Inactive. Only design tags and design photos can be deleted.</li>
+<li>Purity and Collection cannot be changed on Edit (read-only), because the design code was built from them.</li>
+<li>Changing a shortcode in Purity, Item, Collection, Rodium Type or Stone Color later does not change existing design codes.</li>
+</ul>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>mst_design</code></strong></p>
+<ul>
+<li><code>design_ref</code>: <span class="src" title="app/Controllers/OwnSamples.php line 1628">OwnSamples.php:1628</span> <code>get_locker_by_barcode_ajax</code>; <span class="src" title="app/Helpers/general_helper.php line 583">general_helper.php:583</span> <code>getDesignRefMaster</code>; <span class="src" title="app/Models/AssemblyBatchModel.php line 1047">AssemblyBatchModel.php:1047</span> <code>getAssemblyJobStocks</code>; <span class="src" title="app/Models/MasterModel.php line 2023">MasterModel.php:2023</span> <code>appProductBaseBuilder</code>; <span class="src" title="app/Models/MasterModel.php line 2003">MasterModel.php:2003</span> <code>appProductBuilder</code>; <span class="src" title="app/Models/MasterModel.php line 2039">MasterModel.php:2039</span> <code>applyAppProductFilter</code>; <span class="src" title="app/Models/PurchaseOrderModel.php line 646">PurchaseOrderModel.php:646</span> <code>getBatchItems</code>; <span class="src" title="app/Models/SampleModel.php line 371">SampleModel.php:371</span> <code>getSampleInOutTransactions</code>; <span class="src" title="app/Models/SampleModel.php line 27">SampleModel.php:27</span> <code>getSampleLockerStock</code>; <span class="src" title="app/Models/SampleModel.php line 437">SampleModel.php:437</span> <code>getSampleOutForDispatch</code>; <span class="src" title="app/Models/SampleModel.php line 148">SampleModel.php:148</span> <code>getSampleTransactions</code>; <span class="src" title="app/Models/SampleModel.php line 822">SampleModel.php:822</span> <code>getVendorJobCodes</code> … +8 more</li>
+<li><code>design_weight</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 223">Docs.php:223</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 110">Master.php:110</span> <code>getAllProducts</code>; <span class="src" title="app/Controllers/Api/V1/Order.php line 545">Order.php:545</span> <code>validateLines</code>; <span class="src" title="app/Models/MasterModel.php line 2026">MasterModel.php:2026</span> <code>appProductBaseBuilder</code>; <span class="src" title="app/Models/MasterModel.php line 2003">MasterModel.php:2003</span> <code>appProductBuilder</code>; <span class="src" title="app/Models/MasterModel.php line 2052">MasterModel.php:2052</span> <code>applyAppProductFilter</code>; <span class="src" title="app/Models/MasterModel.php line 2070">MasterModel.php:2070</span> <code>getAppProductData</code>; <span class="src" title="app/Models/PurchaseOrderModel.php line 211">PurchaseOrderModel.php:211</span> <code>getAppOrderDesigns</code>; <span class="src" title="app/Models/TransactionModel.php line 1345">TransactionModel.php:1345</span> <code>getJobsAvailableForBlanking</code>; <span class="src" title="app/Models/TransactionModel.php line 2114">TransactionModel.php:2114</span> <code>getReadyBatchBlanksData</code>; <span class="src" title="app/Models/TransactionModel.php line 2239">TransactionModel.php:2239</span> <code>getReadyBatchCuttingData</code>; <span class="src" title="app/Models/TransactionModel.php line 1387">TransactionModel.php:1387</span> <code>getReadyBlanksData</code> … +3 more</li>
+<li><code>design_image</code>: <span class="src" title="app/Controllers/Api/V1/Master.php line 601">Master.php:601</span> <code>designs</code></li>
+<li><code>tag_ids</code>: <span class="src" title="app/Models/MasterModel.php line 2049">MasterModel.php:2049</span> <code>applyAppProductFilter</code>; <span class="src" title="app/Models/MasterModel.php line 2175">MasterModel.php:2175</span> <code>countAppPurityData</code>; <span class="src" title="app/Views/master/design/add_edit_design.php line 279">add_edit_design.php:279</span> <code>(top)</code>; <span class="src" title="app/Views/master/design/view_design_modal.php line 43">view_design_modal.php:43</span> <code>(top)</code></li>
+<li><code>approval_checks</code>: <span class="src" title="app/Views/master/design/design_approval.php line 19">design_approval.php:19</span> <code>(top)</code></li>
+<li><code>accessory_required</code>: <span class="src" title="app/Views/master/design/add_edit_design.php line 331">add_edit_design.php:331</span> <code>(top)</code>; <span class="src" title="app/Views/master/design/add_edit_design.php line 698">add_edit_design.php:698</span> <code>initDynamicSelect2</code>; <span class="src" title="app/Views/master/design/design_approval.php line 126">design_approval.php:126</span> <code>(top)</code>; <span class="src" title="app/Views/master/design/view_design_modal.php line 55">view_design_modal.php:55</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_design_images</code></strong></p>
+<ul>
+<li><code>image_name</code>: <span class="src" title="app/Controllers/Api/V1/Master.php line 542">Master.php:542</span> <code>getProductImages</code>; <span class="src" title="app/Helpers/general_helper.php line 1194">general_helper.php:1194</span> <code>render_design_image_preview</code>; <span class="src" title="app/Models/AppOrderModel.php line 558">AppOrderModel.php:558</span> <code>getErpOrderDetail</code>; <span class="src" title="app/Models/AppOrderModel.php line 300">AppOrderModel.php:300</span> <code>getSubmittedOrderLines</code>; <span class="src" title="app/Models/MasterModel.php line 2005">MasterModel.php:2005</span> <code>appProductBuilder</code>; <span class="src" title="app/Models/MasterModel.php line 2270">MasterModel.php:2270</span> <code>getAppProductImages</code>; <span class="src" title="app/Models/PurchaseOrderModel.php line 237">PurchaseOrderModel.php:237</span> <code>getAppOrderLines</code>; <span class="src" title="app/Views/master/design/upload_design_photo.php line 157">upload_design_photo.php:157</span> <code>loadExistingImages</code></li>
+<li><code>is_primary</code>: <span class="src" title="app/Controllers/Api/V1/Master.php line 544">Master.php:544</span> <code>getProductImages</code>; <span class="src" title="app/Helpers/general_helper.php line 1188">general_helper.php:1188</span> <code>render_design_image_preview</code>; <span class="src" title="app/Models/AppOrderModel.php line 559">AppOrderModel.php:559</span> <code>getErpOrderDetail</code>; <span class="src" title="app/Models/AppOrderModel.php line 300">AppOrderModel.php:300</span> <code>getSubmittedOrderLines</code>; <span class="src" title="app/Models/MasterModel.php line 2005">MasterModel.php:2005</span> <code>appProductBuilder</code>; <span class="src" title="app/Models/MasterModel.php line 2270">MasterModel.php:2270</span> <code>getAppProductImages</code>; <span class="src" title="app/Models/PurchaseOrderModel.php line 237">PurchaseOrderModel.php:237</span> <code>getAppOrderLines</code>; <span class="src" title="app/Views/master/design/design_approval.php line 188">design_approval.php:188</span> <code>(top)</code>; <span class="src" title="app/Views/master/design/upload_design_photo.php line 149">upload_design_photo.php:149</span> <code>loadExistingImages</code></li>
+</ul>
+<p><strong><code>mst_design_stone_mapping</code></strong></p>
+<ul>
+<li><code>stone_quantity</code>: <span class="src" title="app/Controllers/Api/V1/Docs.php line 223">Docs.php:223</span> <code>spec</code>; <span class="src" title="app/Controllers/Api/V1/Master.php line 528">Master.php:528</span> <code>addProductDetails</code>; <span class="src" title="app/Models/MasterModel.php line 2047">MasterModel.php:2047</span> <code>applyAppProductFilter</code>; <span class="src" title="app/Views/master/design/design_approval.php line 170">design_approval.php:170</span> <code>(top)</code>; <span class="src" title="app/Views/master/design/view_design_stone_mapping_modal.php line 13">view_design_stone_mapping_modal.php:13</span> <code>(top)</code></li>
+</ul>
+<p><strong><code>mst_design_accessory_mapping</code></strong></p>
+<p><strong><code>mst_customer_design_mapping</code></strong></p>
+<p><strong><code>mst_design_tag_master</code></strong></p>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="05-banking-sub-category.html"><span>Previous</span>3.05 Banking Sub Category</a>
+    <a class="next" href="07-global-size-mapping.html"><span>Next</span>3.07 Global Size Mapping</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l3" href="#rules-the-screen-enforces">Rules the screen enforces</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#design-list-page">Design (list page)</a><a class="l3" href="#add-design">Add Design</a><a class="l3" href="#edit-design">Edit Design</a><a class="l3" href="#customer-design-mapping">Customer Design Mapping</a><a class="l3" href="#design-stone-mapping">Design Stone Mapping</a><a class="l3" href="#pending-designs">Pending Designs</a><a class="l3" href="#approved-designs">Approved Designs</a><a class="l3" href="#bulk-design-mapping">Bulk Design Mapping</a><a class="l3" href="#design-tags">Design Tags</a><a class="l3" href="#find-similar-designs">Find Similar Designs</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

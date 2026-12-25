@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.41 Users — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="../01-process/00-overview.html">Overview &amp; main flow</a><a href="../01-process/01-dashboard.html">Dashboard</a><a href="../01-process/02-purchase-order.html">Purchase Order</a><a href="../01-process/03-app-manage.html">App Manage</a><a href="../01-process/04-process.html">Process (production)</a><a href="../01-process/05-loss.html">Loss</a><a href="../01-process/06-bullion.html">Bullion Department</a><a href="../01-process/07-dispatch.html">Dispatch</a><a href="../01-process/08-store-management.html">Store Management</a><a href="../01-process/09-testing.html">Testing</a><a href="../01-process/10-accessory.html">Accessory</a><a href="../01-process/11-metal-inward-locker.html">Metal Inward Locker</a><a href="../01-process/12-job-work.html">Job Work</a><a href="../01-process/13-customer-transactions.html">Customer Transactions</a><a href="../01-process/14-supplier-transactions.html">Supplier Transaction</a><a href="../01-process/15-accessory-transaction.html">Accessory Transaction</a><a href="../01-process/16-samples.html">Samples / Approval</a><a href="../01-process/17-customer-repair.html">Customer Repair</a><a href="../01-process/18-banking.html">Banking Module</a><a href="../01-process/19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="01-party.html">Party</a><a href="02-ledger-configuration.html">Ledger Configuration</a><a href="03-banking.html">Banking Master</a><a href="04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="05-banking-sub-category.html">Banking Sub Category</a><a href="06-design.html">Design</a><a href="07-global-size-mapping.html">Global Size Mapping</a><a href="08-purity.html">Purity</a><a href="09-purity-mapping.html">Purity Mapping</a><a href="10-accessory-item.html">Accessory Item</a><a href="11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="12-assembly-type.html">Assembly Type</a><a href="13-size.html">Size</a><a href="14-wastage.html">Wastage</a><a href="15-item.html">Item</a><a href="16-collection.html">Collection</a><a href="17-width.html">Width</a><a href="18-machine.html">Machine</a><a href="19-raw-material.html">Raw Material</a><a href="20-rodium-type.html">Rodium Type</a><a href="21-stone-color.html">Stone Color</a><a href="22-stone-type.html">Stone Type</a><a href="23-stone-category.html">Stone Category</a><a href="24-alloy-combination.html">Alloy Combination</a><a href="25-casted-material-type.html">Casted Material Type</a><a href="26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="30-store-item.html">Store Items</a><a href="31-store-vendor.html">Store Vendors</a><a href="32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="33-dept-loss-config.html">Dept Loss Config</a><a href="34-tax-configuration.html">Tax Configuration</a><a href="35-other-gst.html">Other GST Percentage</a><a href="36-jobwork-tds.html">Job Work TDS</a><a href="37-packing-settings.html">Packing Settings</a><a href="38-financial-year.html">Financial Year</a><a href="39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group" open><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="41-users.html" class="active" aria-current="page">Users</a><a href="42-roles.html">Roles</a><a href="43-terminals.html">Terminals</a><a href="44-app-users.html">App Users</a><a href="45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="27-production-flow.html">Production flow master (hidden)</a><a href="28-qc-master.html">QC Master (hidden)</a><a href="29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a> <span>›</span> <a href="00-dependency-map.html">Master linkage register</a></div>
+  <article class="doc">
+<h1 id="341-users"><a class="anchor" href="#341-users" aria-hidden="true">#</a>3.41 Users</h1>
+<p><strong>Menu:</strong> User Management → Manage Users  ·  <strong>Page:</strong> <code>/setting/manage_users</code>  ·  <strong>Permission:</strong> <code>settings.manage_users.view</code>  ·  <strong>Saved in:</strong> <code>users</code></p>
+<p>ERP login users. Each user has one role, which decides the menus and buttons they see. Terminal PIN and operator code are used on shop-floor terminals.</p>
+<figure><a class="zoom" href="../images/user-management/setting-manage-users.png"><img src="../images/user-management/setting-manage-users.png" alt="Users — list page" loading="lazy"></a><figcaption>Users — list page</figcaption></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field on screen</th>
+<th>Saved as</th>
+<th>Required</th>
+<th>Used by (outside this master)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Name</td>
+<td><code>name</code></td>
+<td>Yes</td>
+<td>Common column name: see “Where it is used”</td>
+<td></td>
+</tr>
+<tr>
+<td>Operator Code</td>
+<td><code>operator_code</code></td>
+<td>No</td>
+<td>Setting (5), Settings (2), Terminal (1), Terminal Admin (1)</td>
+<td>Code shown on terminal tiles.</td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>email</code></td>
+<td>Yes</td>
+<td>Settings (3), Store Master (3), Login (1), Menu / layout (1), Setting (1), Sign up (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Password</td>
+<td><code>password</code></td>
+<td>Yes</td>
+<td>Settings (3), Sign up (1), Terminal Admin (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>User type</td>
+<td><code>user_type</code></td>
+<td>No</td>
+<td>Job Work (48), Accessory (33), Approval Metal In/Out (28), Customer Transactions (28), Own Sample In/Out (27), Vouchers (Inward / Approval / TP Sample) (27) +22 more</td>
+<td>user or superadmin. Kept in the session at login (<span class="src" title="app/Models/UserModel.php line 45">UserModel.php:45</span>). It gives no permissions; the role does (<span class="src" title="app/Helpers/permission_helper.php line 36">permission_helper.php:36</span>). Only Stone Weight Correction checks it: only a superadmin may use it (<span class="src" title="app/Controllers/StoneCorrection.php line 24">StoneCorrection.php:24</span>). Not set on the Manage Users screen.</td>
+</tr>
+<tr>
+<td>Role</td>
+<td><code>role_id</code></td>
+<td>Yes</td>
+<td>Link to <a href="42-roles.html">Roles</a></td>
+<td>Role that gives the user their permissions.</td>
+</tr>
+<tr>
+<td>Party</td>
+<td><code>party_id</code></td>
+<td>No</td>
+<td>Link to <a href="01-party.html">Party</a></td>
+<td>Pick one from the Party master.</td>
+</tr>
+<tr>
+<td>Mobile number</td>
+<td><code>mobile_number</code></td>
+<td>No</td>
+<td>App Customer Experience (1), App Experience (1), Settings (1)</td>
+<td></td>
+</tr>
+<tr>
+<td>Reset token</td>
+<td><code>reset_token</code></td>
+<td>No</td>
+<td>Login (3)</td>
+<td>Random code in the link mailed by “Forgot password” on the ERP login page (<span class="src" title="app/Controllers/SigninController.php line 245">SigninController.php:245</span>). Cleared when the new password is saved (<span class="src" title="app/Controllers/SigninController.php line 322">SigninController.php:322</span>).</td>
+</tr>
+<tr>
+<td>Token expires at</td>
+<td><code>token_expires_at</code></td>
+<td>No</td>
+<td>Login (3)</td>
+<td>The reset link works for 1 hour (<span class="src" title="app/Controllers/SigninController.php line 246">SigninController.php:246</span>).</td>
+</tr>
+<tr>
+<td>Terminal pin hash</td>
+<td><code>terminal_pin_hash</code></td>
+<td>No</td>
+<td>Terminal (2), Setting (1), Terminal Admin (1), Terminal admin (1)</td>
+<td>4-digit terminal PIN (stored encrypted), set by the Superadmin.</td>
+</tr>
+<tr>
+<td>Pin failed attempts</td>
+<td><code>pin_failed_attempts</code></td>
+<td>No</td>
+<td>Terminal admin (3), Terminal (2), Settings (1)</td>
+<td>Wrong terminal PINs in a row. The 5th locks the PIN (<span class="src" title="app/Config/Terminal.php line 27">Terminal.php:27</span>). A correct PIN or a new PIN sets it back to 0 (<span class="src" title="app/Models/TerminalModel.php line 251">TerminalModel.php:251</span>).</td>
+</tr>
+<tr>
+<td>Pin locked until</td>
+<td><code>pin_locked_until</code></td>
+<td>No</td>
+<td>Terminal admin (3), Terminal (2), Setting (1), Settings (1)</td>
+<td>Till when the terminal PIN is blocked: 15 minutes after the 5th wrong PIN (<span class="src" title="app/Config/Terminal.php line 28">Terminal.php:28</span>). Manage Users shows a “PIN Blocked” badge meanwhile (<span class="src" title="app/Views/setting/manage_users.php line 44">manage_users.php:44</span>).</td>
+</tr>
+</tbody></table></div>
+<p>“What it does” is left empty where the field name says it all. The number in brackets is how many code places in that module read the field. A common column name (one that many tables share) cannot be traced field by field, so the table-level list under “Where it is used” covers it. Details: <a href="#technical-reference">Technical reference</a>.</p>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="manage-users-list-page"><a class="anchor" href="#manage-users-list-page" aria-hidden="true">#</a>Manage Users (list page)</h3>
+<p><strong>Buttons on this page</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-users/setting-manage-users-1.png" alt="Add User" title="Add User" loading="lazy"></td>
+<td>Add User</td>
+<td>page</td>
+<td>Opens the form to add a new record.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/user-management/setting-manage-users__row-actions.png"><img src="../images/user-management/setting-manage-users__row-actions.png" alt="Row actions menu" loading="lazy"></a><figcaption>Row actions menu</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Links</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>User</td>
+<td>View (<code>/setting/view_user/{id}</code>), Edit (<code>/setting/edit_user/{id}</code>)</td>
+<td>View the record, or open it for editing.</td>
+</tr>
+<tr>
+<td>Terminal PIN</td>
+<td>Set PIN (<code>/admin/users/{id}/set-pin</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Login History</td>
+<td>Login History (<code>/setting/login_history/{id}</code>)</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p><strong>Form opened by “Add User”</strong></p>
+<figure><a class="zoom" href="../images/user-management/setting-manage-users__add.png"><img src="../images/user-management/setting-manage-users__add.png" alt="Users — add form" loading="lazy"></a><figcaption>Users — add form</figcaption></figure>
+<p><strong>Buttons in the form</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>Where</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-users-add/setting-manage-users-add-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-users-add/setting-manage-users-add-2.png" alt="Show password" title="Show password" loading="lazy"></td>
+<td>Show password</td>
+<td>popup</td>
+<td>Shows the record (read-only).</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-users-add/setting-manage-users-add-3.png" alt="Close" title="Close" loading="lazy"></td>
+<td>Close</td>
+<td>popup</td>
+<td>Closes the popup without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/setting-manage-users-add/setting-manage-users-add-4.png" alt="Create User" title="Create User" loading="lazy"></td>
+<td>Create User</td>
+<td>popup</td>
+<td>Saves the new user.</td>
+</tr>
+</tbody></table></div>
+<h2 id="create-these-first"><a class="anchor" href="#create-these-first" aria-hidden="true">#</a>Create these first</h2>
+<p>Create the Role first.</p>
+<p><strong>Needed to create a record</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Master</th>
+<th>Needed for field</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="42-roles.html">Roles</a></td>
+<td><code>users.role_id</code></td>
+<td>User Management → Manage Roles</td>
+</tr>
+<tr>
+<td><a href="01-party.html">Party</a></td>
+<td><code>users.party_id</code></td>
+<td>Masters → Party</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-it-is-used"><a class="anchor" href="#where-it-is-used" aria-hidden="true">#</a>Where it is used</h2>
+<p><strong>Screens, prints and reports that read it</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Code places</th>
+<th>Screens / actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Job Work</td>
+<td>48</td>
+<td>Add edit labour voucher, Add edit metal in, Add edit metal out, Add edit ornament issue, Add edit ornament return, Build job work entries, Build job work ledger rows, Delete labour voucher … +40 more</td>
+</tr>
+<tr>
+<td>Accessory</td>
+<td>33</td>
+<td>Accessory in inhouse, Accessory item transfer (popup), Accessory item transfer to locker (popup), Accessory labour voucher (save), Accessory locker, Accessory out return inhouse, Add edit accessory labour voucher, Cancel accessory labour voucher … +25 more</td>
+</tr>
+<tr>
+<td>Own Sample In/Out</td>
+<td>30</td>
+<td>Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload (popup), Dispatch upload data, Index … +22 more</td>
+</tr>
+<tr>
+<td>Approval Metal In/Out</td>
+<td>28</td>
+<td>Add in, Add out, Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload (popup) … +20 more</td>
+</tr>
+<tr>
+<td>Customer Transactions</td>
+<td>28</td>
+<td>Add edit ornament sale, Add edit ornament sales return, Delete metal receipt, Delete metal receipt return, Delete ornament sales return, Get eligible dispatch boxes (live lookup), Get eligible ornament sale vouchers (live lookup), Get eligible ornament sale vouchers for receipt (live lookup) … +20 more</td>
+</tr>
+<tr>
+<td>Assembly Batch</td>
+<td>27</td>
+<td>Accessory txn history (live lookup), Add edit labour voucher, Batch document, Build vendor ledger, Daily report, Daily report data, Daily report export, Daily report print … +19 more</td>
+</tr>
+<tr>
+<td>Vouchers (Inward / Approval / TP Sample)</td>
+<td>27</td>
+<td>Add approval metal in, Add approval metal out, Add inward voucher, Add inward voucher item, Add tp sample in, Add tp sample out, Delete voucher item, Get available dispatch boxes … +19 more</td>
+</tr>
+<tr>
+<td>Supplier Transaction</td>
+<td>26</td>
+<td>Add edit ornament return, Add edit ornament sale, Delete metal receipt, Delete metal receipt return, Delete ornament sales return, Get eligible dispatch boxes (live lookup), Get eligible ornament sale vouchers for receipt (live lookup), Get eligible ornament sale vouchers for return (live lookup) … +18 more</td>
+</tr>
+<tr>
+<td>Customer Repair</td>
+<td>23</td>
+<td>Add in, Add out, Dispatch upload, Dispatch upload (popup), Dispatch upload data, Get pending in vouchers, Get voucher items (live lookup), Index … +15 more</td>
+</tr>
+<tr>
+<td>Third Party Sample In/Out</td>
+<td>23</td>
+<td>Add in, Add out, Daily report, Daily report data, Daily report export, Daily report print, Dispatch upload, Dispatch upload (popup) … +15 more</td>
+</tr>
+<tr>
+<td>Banking Module</td>
+<td>14</td>
+<td>Accept suggestion, Discard banking statement, Get bullion vouchers, Get ornament sale vouchers, Get sub categories, Manage banking statement, Map banking statement (save), Review banking statement (save) … +6 more</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>13</td>
+<td>Add user, Add user (save), App user (popup), App user (save), Edit user, Financial year, Insurance setting, Jobwork tds … +5 more</td>
+</tr>
+<tr>
+<td>Masters</td>
+<td>11</td>
+<td>Add party, Bulk calculation purity mapping, Bulk calculation purity mapping (popup), Bulk calculation purity mapping import, Bulk calculation purity mapping sample, Design (save), Design approval (save), Manage address … +3 more</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>10</td>
+<td>Cancel, Complete, Complete form, History, Index, Pending machines, Tasks, Time form … +2 more</td>
+</tr>
+<tr>
+<td>Bullion Department</td>
+<td>8</td>
+<td>Metal trade (save), Rate fixing (save), Rate fixing new rate (save), Settings (save), Settings delete, Transaction details (popup), Transaction voucher excel, Transaction voucher pdf</td>
+</tr>
+<tr>
+<td>Store Management</td>
+<td>7</td>
+<td>Locker item, Stock in, Stock in qr, Stock in save, Stock issue, Stock issue scan, Store page</td>
+</tr>
+<tr>
+<td>Store Master</td>
+<td>7</td>
+<td>Categories, Category save, Item form, Item save, Items, Vendor save, Vendors</td>
+</tr>
+<tr>
+<td>User Management</td>
+<td>6</td>
+<td>Add role, Delete role, Edit role, Manage roles, Save role, View role</td>
+</tr>
+<tr>
+<td>AppUserRole</td>
+<td>5</td>
+<td>Add app user role, Delete app user role, Edit app user role, Manage app user roles, Save app user role</td>
+</tr>
+<tr>
+<td>Finish Good Locker</td>
+<td>5</td>
+<td>Data, Get locker boxes, Get locker packets, Section permissions, Send back</td>
+</tr>
+<tr>
+<td>Terminal admin</td>
+<td>5</td>
+<td>Index, Pin user problem, Set pin, Store, Unblock pin</td>
+</tr>
+<tr>
+<td>App News &amp; Updates</td>
+<td>4</td>
+<td>Form, Permissions, Save, page template</td>
+</tr>
+<tr>
+<td>Dispatch</td>
+<td>4</td>
+<td>Create ornament purchase packet (popup), Save final courier weight, Save ornament purchase dispatch packet, Save shipment details</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>4</td>
+<td>Locked message, Operators, Verify, page template</td>
+</tr>
+<tr>
+<td>Assembly Dispatch</td>
+<td>3</td>
+<td>Confirm (popup), Index, Save dispatch upload</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>3</td>
+<td>Access denied, Dashboard, Init controller</td>
+</tr>
+<tr>
+<td>App Experience</td>
+<td>2</td>
+<td>page template</td>
+</tr>
+<tr>
+<td>App Orders</td>
+<td>2</td>
+<td>Permissions, View</td>
+</tr>
+<tr>
+<td>Purchase Order</td>
+<td>2</td>
+<td>Manage PO item batch report, View batch items</td>
+</tr>
+<tr>
+<td>Terminal Admin</td>
+<td>2</td>
+<td>page template</td>
+</tr>
+<tr>
+<td>App Customer Experience</td>
+<td>1</td>
+<td>page template</td>
+</tr>
+<tr>
+<td>Menu / layout</td>
+<td>1</td>
+<td>page template</td>
+</tr>
+<tr>
+<td>Process (production)</td>
+<td>1</td>
+<td>Assmebly deparment</td>
+</tr>
+<tr>
+<td>Setting</td>
+<td>1</td>
+<td>page template</td>
+</tr>
+<tr>
+<td>Sign up</td>
+<td>1</td>
+<td>Store</td>
+</tr>
+</tbody></table></div>
+<p><strong>Transaction records that store its id</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Foreign key?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tbl_terminal_auth_log</code></td>
+<td><code>user_id</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>tbl_terminal_user</code></td>
+<td><code>user_id</code></td>
+<td>Yes</td>
+</tr>
+</tbody></table></div>
+<p>1 of these 2 links have no foreign key: the database does not stop a row of this master from being deleted while records still use it.</p>
+<h2 id="if-you-edit-deactivate-or-delete"><a class="anchor" href="#if-you-edit-deactivate-or-delete" aria-hidden="true">#</a>If you edit, deactivate or delete</h2>
+<p>Deactivate users who leave instead of deleting them; their name stays on the entries they made.</p>
+<h2 id="technical-reference"><a class="anchor" href="#technical-reference" aria-hidden="true">#</a>Technical reference</h2>
+<details><summary>Code places that read each field</summary>
+
+<p><strong><code>users</code></strong></p>
+<ul>
+<li><code>operator_code</code>: <span class="src" title="app/Controllers/Setting.php line 572">Setting.php:572</span> <code>add_user_submit</code>; <span class="src" title="app/Controllers/Setting.php line 606">Setting.php:606</span> <code>update_user_submit</code>; <span class="src" title="app/Controllers/Terminal.php line 130">Terminal.php:130</span> <code>operators</code>; <span class="src" title="app/Models/UserModel.php line 11">UserModel.php:11</span> <code>(top)</code>; <span class="src" title="app/Views/setting/add_user.php line 13">add_user.php:13</span> <code>(top)</code>; <span class="src" title="app/Views/setting/edit_user.php line 16">edit_user.php:16</span> <code>(top)</code>; <span class="src" title="app/Views/setting/login_history.php line 41">login_history.php:41</span> <code>(top)</code>; <span class="src" title="app/Views/setting/manage_users.php line 39">manage_users.php:39</span> <code>(top)</code>; <span class="src" title="app/Views/setting/view_user.php line 3">view_user.php:3</span> <code>(top)</code>; <span class="src" title="app/Views/terminal_admin/set_pin.php line 8">set_pin.php:8</span> <code>(top)</code></li>
+<li><code>email</code>: <span class="src" title="app/Controllers/Setting.php line 569">Setting.php:569</span> <code>add_user_submit</code>; <span class="src" title="app/Controllers/Setting.php line 732">Setting.php:732</span> <code>app_user_submit</code>; <span class="src" title="app/Controllers/Setting.php line 605">Setting.php:605</span> <code>update_user_submit</code>; <span class="src" title="app/Controllers/SignupController.php line 25">SignupController.php:25</span> <code>store</code>; <span class="src" title="app/Models/StoreModel.php line 172">StoreModel.php:172</span> <code>getVendor</code>; <span class="src" title="app/Models/StoreModel.php line 202">StoreModel.php:202</span> <code>saveVendor</code>; <span class="src" title="app/Models/UserModel.php line 12">UserModel.php:12</span> <code>(top)</code>; <span class="src" title="app/Models/UserModel.php line 44">UserModel.php:44</span> <code>sessionData</code>; <span class="src" title="app/Views/layouts/default.php line 171">default.php:171</span> <code>(top)</code>; <span class="src" title="app/Views/setting/manage_users.php line 40">manage_users.php:40</span> <code>(top)</code></li>
+<li><code>password</code>: <span class="src" title="app/Config/Filters.php line 53">Filters.php:53</span> <code>(top)</code>; <span class="src" title="app/Config/Routes.php line 47">Routes.php:47</span> <code>(top)</code>; <span class="src" title="app/Controllers/Setting.php line 570">Setting.php:570</span> <code>add_user_submit</code>; <span class="src" title="app/Controllers/Setting.php line 713">Setting.php:713</span> <code>app_user_submit</code>; <span class="src" title="app/Controllers/SignupController.php line 26">SignupController.php:26</span> <code>store</code>; <span class="src" title="app/Libraries/AppPushSender.php line 15">AppPushSender.php:15</span> <code>(top)</code>; <span class="src" title="app/Models/UserModel.php line 13">UserModel.php:13</span> <code>(top)</code>; <span class="src" title="app/Models/UserModel.php line 34">UserModel.php:34</span> <code>getSuperadmin</code>; <span class="src" title="app/Views/terminal_admin/set_pin.php line 21">set_pin.php:21</span> <code>(top)</code></li>
+<li><code>user_type</code>: <span class="src" title="app/Controllers/StoneCorrection.php line 24">StoneCorrection.php:24</span> <code>isSuperAdmin</code>; <span class="src" title="app/Helpers/permission_helper.php line 36">permission_helper.php:36</span> <code>current_permission_keys</code>; <span class="src" title="app/Models/UserModel.php line 14">UserModel.php:14</span> <code>(top)</code>; <span class="src" title="app/Models/UserModel.php line 45">UserModel.php:45</span> <code>sessionData</code></li>
+<li><code>mobile_number</code>: <span class="src" title="app/Controllers/Setting.php line 711">Setting.php:711</span> <code>app_user_submit</code>; <span class="src" title="app/Models/AppExperienceModel.php line 46">AppExperienceModel.php:46</span> <code>getPage</code>; <span class="src" title="app/Models/UserModel.php line 17">UserModel.php:17</span> <code>(top)</code>; <span class="src" title="app/Views/app_experience/manage_app_experience_rows.php line 15">manage_app_experience_rows.php:15</span> <code>(top)</code></li>
+<li><code>reset_token</code>: <span class="src" title="app/Controllers/SigninController.php line 291">SigninController.php:291</span> <code>resetPassword</code>; <span class="src" title="app/Controllers/SigninController.php line 249">SigninController.php:249</span> <code>sendResetLink</code>; <span class="src" title="app/Controllers/SigninController.php line 315">SigninController.php:315</span> <code>updatePassword</code>; <span class="src" title="app/Models/UserModel.php line 18">UserModel.php:18</span> <code>(top)</code></li>
+<li><code>token_expires_at</code>: <span class="src" title="app/Controllers/SigninController.php line 292">SigninController.php:292</span> <code>resetPassword</code>; <span class="src" title="app/Controllers/SigninController.php line 250">SigninController.php:250</span> <code>sendResetLink</code>; <span class="src" title="app/Controllers/SigninController.php line 316">SigninController.php:316</span> <code>updatePassword</code>; <span class="src" title="app/Models/UserModel.php line 19">UserModel.php:19</span> <code>(top)</code></li>
+<li><code>terminal_pin_hash</code>: <span class="src" title="app/Controllers/Terminal.php line 166">Terminal.php:166</span> <code>verify</code>; <span class="src" title="app/Models/TerminalModel.php line 216">TerminalModel.php:216</span> <code>getLoginOperators</code>; <span class="src" title="app/Models/TerminalModel.php line 270">TerminalModel.php:270</span> <code>savePinHash</code>; <span class="src" title="app/Views/setting/view_user.php line 7">view_user.php:7</span> <code>(top)</code>; <span class="src" title="app/Views/terminal_admin/set_pin.php line 11">set_pin.php:11</span> <code>(top)</code></li>
+<li><code>pin_failed_attempts</code>: <span class="src" title="app/Controllers/Terminal.php line 169">Terminal.php:169</span> <code>verify</code>; <span class="src" title="app/Models/TerminalModel.php line 251">TerminalModel.php:251</span> <code>clearPinAttempts</code>; <span class="src" title="app/Models/TerminalModel.php line 263">TerminalModel.php:263</span> <code>getPinState</code>; <span class="src" title="app/Models/TerminalModel.php line 260">TerminalModel.php:260</span> <code>isPinLocked</code>; <span class="src" title="app/Models/TerminalModel.php line 271">TerminalModel.php:271</span> <code>savePinHash</code>; <span class="src" title="app/Models/TerminalModel.php line 236">TerminalModel.php:236</span> <code>startPinAttempt</code></li>
+<li><code>pin_locked_until</code>: <span class="src" title="app/Controllers/Terminal.php line 240">Terminal.php:240</span> <code>lockedMessage</code>; <span class="src" title="app/Models/TerminalModel.php line 251">TerminalModel.php:251</span> <code>clearPinAttempts</code>; <span class="src" title="app/Models/TerminalModel.php line 263">TerminalModel.php:263</span> <code>getPinState</code>; <span class="src" title="app/Models/TerminalModel.php line 257">TerminalModel.php:257</span> <code>isPinLocked</code>; <span class="src" title="app/Models/TerminalModel.php line 272">TerminalModel.php:272</span> <code>savePinHash</code>; <span class="src" title="app/Models/TerminalModel.php line 236">TerminalModel.php:236</span> <code>startPinAttempt</code>; <span class="src" title="app/Views/setting/manage_users.php line 44">manage_users.php:44</span> <code>(top)</code></li>
+</ul>
+</details>
+
+<p><a href="00-dependency-map.html">← Back to the dependency map</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="40-bullion-settings.html"><span>Previous</span>3.40 Bullion Settings</a>
+    <a class="next" href="42-roles.html"><span>Next</span>3.42 Roles</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#fields">Fields</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#manage-users-list-page">Manage Users (list page)</a><a class="l2" href="#create-these-first">Create these first</a><a class="l2" href="#where-it-is-used">Where it is used</a><a class="l2" href="#if-you-edit-deactivate-or-delete">If you edit, deactivate or delete</a><a class="l2" href="#technical-reference">Technical reference</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

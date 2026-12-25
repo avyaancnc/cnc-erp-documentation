@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.04 Process (production) — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html" class="active" aria-current="page">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="104-process-production"><a class="anchor" href="#104-process-production" aria-hidden="true">#</a>1.04 Process (production)</h1>
+<p>Every production department has its own page under <strong>Process</strong>. Metal is melted and alloyed, cast into casted material (CMS), and kept in the Production Locker. PO jobs are then blanked, cut, polished, checked, tagged, hallmarked and packed. Each move from one department to the next is a transfer, usually by scanning the job or batch barcode.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Jobs come from <a href="02-purchase-order.html">Purchase Order</a> → Send to Processing. Metal comes from the <a href="11-metal-inward-locker.html">Metal Inward Locker</a>. Packed jobs go to <a href="07-dispatch.html">Dispatch</a>; batch items go to <a href="19-assembly.html">Assembly</a>; loss goes to the <a href="05-loss.html">Loss</a> departments.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Department</th>
+<th>What happens</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Production Locker</td>
+<td>Holds metal, alloy and CMS stock by purity, and jobs between steps. Transfer stock to a department, make a metal/CMS dispatch packet, or move gold to the Approval Locker <span class="src" title="app/Controllers/Process.php line 1601">Process.php:1601</span></td>
+<td>Melting, Continuous Casting, Blanking, Approval Metal</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Melting</td>
+<td>Add Alloy: metal and alloys are issued for an alloying run (Alloy Combination gives the weights); Complete records the output weight and the loss <span class="src" title="app/Controllers/Process.php line 1694">Process.php:1694</span> <span class="src" title="app/Controllers/Process.php line 1906">Process.php:1906</span></td>
+<td>Continuous Casting <span class="src" title="app/Controllers/Process.php line 563">Process.php:563</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Continuous Casting</td>
+<td>A casting run turns the metal into casted material stock (CMS); Complete records pieces, weight and loss <span class="src" title="app/Controllers/Process.php line 2149">Process.php:2149</span></td>
+<td>Production Locker</td>
+</tr>
+<tr>
+<td>4a</td>
+<td>Blanking (Single items)</td>
+<td>PO jobs are assigned to a blanking machine; each job is completed with its output weight <span class="src" title="app/Controllers/Process.php line 2475">Process.php:2475</span> <span class="src" title="app/Controllers/Process.php line 3029">Process.php:3029</span></td>
+<td>Cutting</td>
+</tr>
+<tr>
+<td>4b</td>
+<td>Batch Blanking (Batch items)</td>
+<td>Batches are assigned to a machine; PO items become In Process <span class="src" title="app/Controllers/Process.php line 5492">Process.php:5492</span></td>
+<td>Batch Cutting <span class="src" title="app/Controllers/Process.php line 5772">Process.php:5772</span></td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Cutting</td>
+<td>Jobs are assigned to a cutting machine and processed; Check Design confirms the design of a scanned barcode <span class="src" title="app/Controllers/Process.php line 3570">Process.php:3570</span> <span class="src" title="app/Controllers/Process.php line 3637">Process.php:3637</span></td>
+<td>Polishing</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>Batch Cutting</td>
+<td>Batches are cut and processed by scan <span class="src" title="app/Controllers/Process.php line 5971">Process.php:5971</span></td>
+<td>Assembly</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Polishing</td>
+<td>Jobs are assigned by scan; stone weight can be added here, so output may be more than input <span class="src" title="app/Controllers/Process.php line 3386">Process.php:3386</span></td>
+<td>Quality Check</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Quality Check</td>
+<td>QC Process: scan the job, pass it, and it moves to the next department <span class="src" title="app/Controllers/Process.php line 3833">Process.php:3833</span></td>
+<td>Tagging</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Tagging</td>
+<td>Print product tags for scanned items <span class="src" title="app/Controllers/Process.php line 4190">Process.php:4190</span></td>
+<td>Hallmarking</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Hallmarking</td>
+<td>Jobs are sent to a Hallmark Vendor in a hallmark lot (or hallmarking is skipped and recorded); delivery challan and upload sheet are downloaded as Excel <span class="src" title="app/Controllers/Process.php line 4308">Process.php:4308</span> <span class="src" title="app/Controllers/Process.php line 4406">Process.php:4406</span></td>
+<td>Packing</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Packing</td>
+<td>Jobs are filtered by PO, collection and purity; calculation slips are made here; packed jobs go into dispatch packets <span class="src" title="app/Controllers/Process.php line 4929">Process.php:4929</span></td>
+<td>Dispatch, Sample Locker</td>
+</tr>
+</tbody></table></div>
+<p>From most departments you can also <strong>Send for Testing</strong> (to a Testing Vendor), <strong>Send to Locker</strong>, <strong>Send for Repairing</strong>, <strong>Reject Jobs</strong> (the loss is booked and a new PO batch is made for the remake <span class="src" title="app/Controllers/Process.php line 2768">Process.php:2768</span>) or return a job to an earlier department <span class="src" title="app/Controllers/Process.php line 2940">Process.php:2940</span>.</p>
+<h2 id="move-a-job-to-the-next-department"><a class="anchor" href="#move-a-job-to-the-next-department" aria-hidden="true">#</a>Move a job to the next department</h2>
+<ol>
+<li>Open the department page (for example <strong>Process → Cutting</strong>).</li>
+<li>Click the transfer button (Transfer Jobs / Transfer Batches) and scan the job or batch barcode.</li>
+<li>Enter the output weight when asked and save. The ERP saves the output weight, any loss and stone weight charges <span class="src" title="app/Controllers/Process.php line 3925">Process.php:3925</span>.</li>
+</ol>
+<h2 id="reject-a-job"><a class="anchor" href="#reject-a-job" aria-hidden="true">#</a>Reject a job</h2>
+<ol>
+<li>On Cutting, Polishing or QC, click <strong>Reject Jobs</strong> and scan the job.</li>
+<li>Save. The loss is recorded and a new PO batch is created so the piece can be made again <span class="src" title="app/Controllers/Process.php line 2768">Process.php:2768</span>.</li>
+</ol>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Output weight cannot be more than the inward weight, except when going to Polishing, where stone weight is added <span class="src" title="app/Controllers/Process.php line 3966">Process.php:3966</span>.</li>
+<li>Cutting checks a maximum loss % when it applies <span class="src" title="app/Controllers/Process.php line 3976">Process.php:3976</span>; the limits come from Settings → Dept Loss Config.</li>
+<li>Items whose Item master Processing Type is Batch go through Batch Blanking and Batch Cutting; Single items go through Blanking and Cutting.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="production-locker"><a class="anchor" href="#production-locker" aria-hidden="true">#</a>Production Locker</h3>
+<p><strong>Menu:</strong> Process → Production Locker  ·  <strong>Page:</strong> <code>/locker</code></p>
+<p>Stock held in the Production Locker: metal and alloy by purity, casted material (CMS), and jobs. The buttons act on the stock card they belong to.</p>
+<figure><a class="zoom" href="../images/process/locker.png"><img src="../images/process/locker.png" alt="Production Locker" loading="lazy"></a><figcaption>Production Locker</figcaption></figure>
+<p><strong>Columns:</strong> From Dept, Casted Material, Purity, Gross Weight, Length, Date</p>
+<p><strong>Columns:</strong> From Department, Purity, Gross Weight, Net Weight, Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-1.png" alt="Dispatch" title="Dispatch" loading="lazy"></td>
+<td>Dispatch</td>
+<td>Opens the “Dispatch” popup, shown below. Makes a dispatch packet from metal or CMS stock for a customer.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-2.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Opens the “Transfer” popup, shown below. Moves stock of one purity to another department.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-3.png" alt="Send to Approval Locker" title="Send to Approval Locker" loading="lazy"></td>
+<td>Send to Approval Locker</td>
+<td>Opens the “Send to Approval Locker” popup, shown below. Moves gold metal stock from the Production Locker to the Approval Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-7.png" alt="Send Back" title="Send Back" loading="lazy"></td>
+<td>Send Back</td>
+<td>Opens the “Send Back” popup, shown below. Sends a batch back to the department it came from.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Buttons on each row (they act on that row only)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-4.png" alt="Dispatch" title="Dispatch" loading="lazy"></td>
+<td>Dispatch</td>
+<td>Opens the “Dispatch” popup, shown below. Makes a dispatch packet from this one casted material (CMS) piece.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-5.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Opens the “Transfer” popup, shown below. Moves this one casted material piece to a department.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker/locker-6.png" alt="Send Back" title="Send Back" loading="lazy"></td>
+<td>Send Back</td>
+<td>Sends this casted material piece back to the department it came from.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-dispatch"><a class="anchor" href="#popup-dispatch" aria-hidden="true">#</a>Popup: Dispatch</h4>
+<p>Makes a dispatch packet from metal or CMS stock for a customer.</p>
+<figure><a class="zoom" href="../images/process/locker__m1.png"><img src="../images/process/locker__m1.png" alt="Production Locker — Dispatch" loading="lazy"></a><figcaption>Production Locker — Dispatch</figcaption></figure>
+<p><strong>Fields:</strong> Purity, Gross Wt, Packet Name / Remarks</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker-m1/locker-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker-m1/locker-m1-2.png" alt="Create Dispatch Packet" title="Create Dispatch Packet" loading="lazy"></td>
+<td>Create Dispatch Packet</td>
+<td>Confirms and saves: Create Dispatch Packet.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer"><a class="anchor" href="#popup-transfer" aria-hidden="true">#</a>Popup: Transfer</h4>
+<p>Moves stock of one purity to another department.</p>
+<figure><a class="zoom" href="../images/process/locker__m2.png"><img src="../images/process/locker__m2.png" alt="Production Locker — Transfer" loading="lazy"></a><figcaption>Production Locker — Transfer</figcaption></figure>
+<p><strong>Fields:</strong> Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker-m2/locker-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker-m2/locker-m2-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-approval-locker"><a class="anchor" href="#popup-send-to-approval-locker" aria-hidden="true">#</a>Popup: Send to Approval Locker</h4>
+<p>Moves gold metal stock from the Production Locker to the Approval Locker.</p>
+<figure><a class="zoom" href="../images/process/locker__m3.png"><img src="../images/process/locker__m3.png" alt="Production Locker — Send to Approval Locker" loading="lazy"></a><figcaption>Production Locker — Send to Approval Locker</figcaption></figure>
+<p><strong>Fields:</strong> Purity, Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker-m3/locker-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker-m3/locker-m3-2.png" alt="Send to Approval Locker" title="Send to Approval Locker" loading="lazy"></td>
+<td>Send to Approval Locker</td>
+<td>Confirms and saves: Send to Approval Locker.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-back"><a class="anchor" href="#popup-send-back" aria-hidden="true">#</a>Popup: Send Back</h4>
+<p>Sends a batch back to the department it came from.</p>
+<figure><a class="zoom" href="../images/process/locker__m4.png"><img src="../images/process/locker__m4.png" alt="Production Locker — Send Back" loading="lazy"></a><figcaption>Production Locker — Send Back</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker-m4/locker-m4-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-dispatch-on-each-row"><a class="anchor" href="#popup-dispatch-on-each-row" aria-hidden="true">#</a>Popup: Dispatch (on each row)</h4>
+<p>Makes a dispatch packet from this one casted material (CMS) piece.</p>
+<figure><a class="zoom" href="../images/process/locker__m5.png"><img src="../images/process/locker__m5.png" alt="Production Locker — Dispatch (on each row)" loading="lazy"></a><figcaption>Production Locker — Dispatch (on each row)</figcaption></figure>
+<p><strong>Fields:</strong> CMS Item, Gross Wt, Packet Name / Remarks</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker-m5/locker-m5-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker-m5/locker-m5-2.png" alt="Create Dispatch Packet" title="Create Dispatch Packet" loading="lazy"></td>
+<td>Create Dispatch Packet</td>
+<td>Confirms and saves: Create Dispatch Packet.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-on-each-row"><a class="anchor" href="#popup-transfer-on-each-row" aria-hidden="true">#</a>Popup: Transfer (on each row)</h4>
+<p>Moves this one casted material piece to a department.</p>
+<figure><a class="zoom" href="../images/process/locker__m6.png"><img src="../images/process/locker__m6.png" alt="Production Locker — Transfer (on each row)" loading="lazy"></a><figcaption>Production Locker — Transfer (on each row)</figcaption></figure>
+<p><strong>Fields:</strong> Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/locker-m6/locker-m6-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/locker-m6/locker-m6-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="melting"><a class="anchor" href="#melting" aria-hidden="true">#</a>Melting</h3>
+<p><strong>Menu:</strong> Process → Melting  ·  <strong>Page:</strong> <code>/melting</code></p>
+<p>Alloying runs. Add Alloy issues metal and alloys; Complete records the output and loss; Transfer sends melted metal to Continuous Casting.</p>
+<figure><a class="zoom" href="../images/process/melting.png"><img src="../images/process/melting.png" alt="Melting" loading="lazy"></a><figcaption>Melting</figcaption></figure>
+<p><strong>Columns:</strong> From Department, Desired Purity, Input Metal, Input Alloy, Total Input, Output, Loss, Date, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/melting/melting-1.png" alt="Show All" title="Show All" loading="lazy"></td>
+<td>Show All</td>
+<td>Shows all entries, not only the current ones.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/melting/melting-2.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/melting/melting-3.png" alt="Process Alloying" title="Process Alloying" loading="lazy"></td>
+<td>Process Alloying</td>
+<td>Starts an alloying run.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/melting/melting-4.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Opens the “Transfer” popup, shown below. Moves stock of one purity to another department.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing"><a class="anchor" href="#popup-send-for-testing" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/melting__m1.png"><img src="../images/process/melting__m1.png" alt="Melting — Send for Testing" loading="lazy"></a><figcaption>Melting — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/melting-m1/melting-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/melting-m1/melting-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-1"><a class="anchor" href="#popup-transfer-1" aria-hidden="true">#</a>Popup: Transfer</h4>
+<p>Moves stock of one purity to another department.</p>
+<figure><a class="zoom" href="../images/process/melting__m2.png"><img src="../images/process/melting__m2.png" alt="Melting — Transfer" loading="lazy"></a><figcaption>Melting — Transfer</figcaption></figure>
+<p><strong>Fields:</strong> Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/melting-m2/melting-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/melting-m2/melting-m2-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="continuous-casting"><a class="anchor" href="#continuous-casting" aria-hidden="true">#</a>Continuous casting</h3>
+<p><strong>Menu:</strong> Process → Continuous casting  ·  <strong>Page:</strong> <code>/continuous_casting</code></p>
+<p>Casting runs that make casted material stock (CMS).</p>
+<figure><a class="zoom" href="../images/process/continuous-casting.png"><img src="../images/process/continuous-casting.png" alt="Continuous casting" loading="lazy"></a><figcaption>Continuous casting</figcaption></figure>
+<p><strong>Columns:</strong> Metal Name, Purity, Item Name, Input Wt, Output Wt, Length, Loss, Action</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting/continuous-casting-1.png" alt="Show All" title="Show All" loading="lazy"></td>
+<td>Show All</td>
+<td>Shows all entries, not only the current ones.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting/continuous-casting-2.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting/continuous-casting-3.png" alt="Process Continuous Casting" title="Process Continuous Casting" loading="lazy"></td>
+<td>Process Continuous Casting</td>
+<td>Starts a casting run.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting/continuous-casting-4.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Opens the “Transfer” popup, shown below. Moves stock of one purity to another department.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-1"><a class="anchor" href="#popup-send-for-testing-1" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/continuous-casting__m1.png"><img src="../images/process/continuous-casting__m1.png" alt="Continuous casting — Send for Testing" loading="lazy"></a><figcaption>Continuous casting — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting-m1/continuous-casting-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting-m1/continuous-casting-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-2"><a class="anchor" href="#popup-transfer-2" aria-hidden="true">#</a>Popup: Transfer</h4>
+<p>Moves stock of one purity to another department.</p>
+<figure><a class="zoom" href="../images/process/continuous-casting__m2.png"><img src="../images/process/continuous-casting__m2.png" alt="Continuous casting — Transfer" loading="lazy"></a><figcaption>Continuous casting — Transfer</figcaption></figure>
+<p><strong>Fields:</strong> Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting-m2/continuous-casting-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/continuous-casting-m2/continuous-casting-m2-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="blanking"><a class="anchor" href="#blanking" aria-hidden="true">#</a>Blanking</h3>
+<p><strong>Menu:</strong> Process → Blanking  ·  <strong>Page:</strong> <code>/blanking</code></p>
+<p>Single-item PO jobs waiting for and running on blanking machines. View Machine opens the jobs on one machine.</p>
+<figure><a class="zoom" href="../images/process/blanking.png"><img src="../images/process/blanking.png" alt="Blanking" loading="lazy"></a><figcaption>Blanking</figcaption></figure>
+<p><strong>Columns:</strong> Description, Party, Due Date, Design Ref, Size, Width, Purity, Weight</p>
+<p><strong>Columns:</strong> Description, Party, Due Date, Design Ref, Size, Width, Purity, Weight</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/blanking/blanking-1.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/blanking/blanking-2.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/blanking/blanking-3.png" alt="View Machine" title="View Machine" loading="lazy"></td>
+<td>View Machine</td>
+<td>Opens the jobs running on one machine.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/blanking/blanking-4.png" alt="Transfer Blank" title="Transfer Blank" loading="lazy"></td>
+<td>Transfer Blank</td>
+<td>Opens the “Transfer Blank” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-2"><a class="anchor" href="#popup-send-for-testing-2" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/blanking__m1.png"><img src="../images/process/blanking__m1.png" alt="Blanking — Send for Testing" loading="lazy"></a><figcaption>Blanking — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/blanking-m1/blanking-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/blanking-m1/blanking-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker"><a class="anchor" href="#popup-send-to-locker" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/blanking__m2.png"><img src="../images/process/blanking__m2.png" alt="Blanking — Send to Locker" loading="lazy"></a><figcaption>Blanking — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/blanking-m2/blanking-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-blank"><a class="anchor" href="#popup-transfer-blank" aria-hidden="true">#</a>Popup: Transfer Blank</h4>
+<figure><a class="zoom" href="../images/process/blanking__m3.png"><img src="../images/process/blanking__m3.png" alt="Blanking — Transfer Blank" loading="lazy"></a><figcaption>Blanking — Transfer Blank</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/blanking-m3/blanking-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="blanking--view-machine"><a class="anchor" href="#blanking--view-machine" aria-hidden="true">#</a>Blanking → View Machine</h4>
+<p><strong>Page:</strong> <code>/blanking_machine_jobs/7</code></p>
+<p>The jobs running on one machine, opened from View Machine on the machine card. The screenshot shows one machine as an example.</p>
+<figure><a class="zoom" href="../images/process/blanking-machine-jobs-7.png"><img src="../images/process/blanking-machine-jobs-7.png" alt="Blanking → View Machine" loading="lazy"></a><figcaption>Blanking → View Machine</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/blanking-machine-jobs-7/blanking-machine-jobs-7-1.png" alt="View Jobs" title="View Jobs" loading="lazy"></td>
+<td>View Jobs</td>
+<td>Shows the jobs on this machine.</td>
+</tr>
+</tbody></table></div>
+<h3 id="batch-blanking"><a class="anchor" href="#batch-blanking" aria-hidden="true">#</a>Batch Blanking</h3>
+<p><strong>Menu:</strong> Process → Batch Blanking  ·  <strong>Page:</strong> <code>/batch_blanking</code></p>
+<p>Batches waiting for and running on batch blanking machines.</p>
+<figure><a class="zoom" href="../images/process/batch-blanking.png"><img src="../images/process/batch-blanking.png" alt="Batch Blanking" loading="lazy"></a><figcaption>Batch Blanking</figcaption></figure>
+<p><strong>Columns:</strong> Batch Code, Party, Item Count, Purity, Actual Weight, Total Weight</p>
+<p><strong>Columns:</strong> Batch Code, Party, Item Count, Purity, Actual Weight, Total Weight</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking/batch-blanking-1.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking/batch-blanking-2.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking/batch-blanking-3.png" alt="View Machine" title="View Machine" loading="lazy"></td>
+<td>View Machine</td>
+<td>Opens the jobs running on one machine.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking/batch-blanking-4.png" alt="Transfer Batches" title="Transfer Batches" loading="lazy"></td>
+<td>Transfer Batches</td>
+<td>Opens the “Transfer Batches” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-3"><a class="anchor" href="#popup-send-for-testing-3" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/batch-blanking__m1.png"><img src="../images/process/batch-blanking__m1.png" alt="Batch Blanking — Send for Testing" loading="lazy"></a><figcaption>Batch Blanking — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-m1/batch-blanking-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-m1/batch-blanking-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-1"><a class="anchor" href="#popup-send-to-locker-1" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/batch-blanking__m2.png"><img src="../images/process/batch-blanking__m2.png" alt="Batch Blanking — Send to Locker" loading="lazy"></a><figcaption>Batch Blanking — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-m2/batch-blanking-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-batches"><a class="anchor" href="#popup-transfer-batches" aria-hidden="true">#</a>Popup: Transfer Batches</h4>
+<figure><a class="zoom" href="../images/process/batch-blanking__m3.png"><img src="../images/process/batch-blanking__m3.png" alt="Batch Blanking — Transfer Batches" loading="lazy"></a><figcaption>Batch Blanking — Transfer Batches</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code (or type and press Enter)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-m3/batch-blanking-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-m3/batch-blanking-m3-2.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Confirms and saves: Transfer.</td>
+</tr>
+</tbody></table></div>
+<h4 id="batch-blanking--view-machine"><a class="anchor" href="#batch-blanking--view-machine" aria-hidden="true">#</a>Batch Blanking → View Machine</h4>
+<p><strong>Page:</strong> <code>/batch_blanking_machine_jobs/1</code></p>
+<p>The jobs running on one machine, opened from View Machine on the machine card. The screenshot shows one machine as an example.</p>
+<figure><a class="zoom" href="../images/process/batch-blanking-machine-jobs-1.png"><img src="../images/process/batch-blanking-machine-jobs-1.png" alt="Batch Blanking → View Machine" loading="lazy"></a><figcaption>Batch Blanking → View Machine</figcaption></figure>
+<p><strong>Columns:</strong> Batch Code, Customer, Design Ref, Item Count, Purity, Planned Wt, Reject, Process</p>
+<p><strong>Columns:</strong> Batch Code, Customer, Design Ref, Item Count, Purity, Planned Wt, Reject, Process</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1/batch-blanking-machine-jobs-1-1.png" alt="Return to Dept" title="Return to Dept" loading="lazy"></td>
+<td>Return to Dept</td>
+<td>Opens the “Return to Dept” popup, shown below.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1/batch-blanking-machine-jobs-1-2.png" alt="Process Batches" title="Process Batches" loading="lazy"></td>
+<td>Process Batches</td>
+<td>Opens the “Process Batches” popup, shown below.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1/batch-blanking-machine-jobs-1-3.png" alt="Mark as Complete" title="Mark as Complete" loading="lazy"></td>
+<td>Mark as Complete</td>
+<td>Opens the “Mark as Complete” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h5 id="popup-return-to-dept"><a class="anchor" href="#popup-return-to-dept" aria-hidden="true">#</a>Popup: Return to Dept</h5>
+<figure><a class="zoom" href="../images/process/batch-blanking-machine-jobs-1__m1.png"><img src="../images/process/batch-blanking-machine-jobs-1__m1.png" alt="Batch Blanking → View Machine — Return to Dept" loading="lazy"></a><figcaption>Batch Blanking → View Machine — Return to Dept</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code (or type and press Enter)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1-m1/batch-blanking-machine-jobs-1-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1-m1/batch-blanking-machine-jobs-1-m1-2.png" alt="Return" title="Return" loading="lazy"></td>
+<td>Return</td>
+<td>Confirms and saves: Return.</td>
+</tr>
+</tbody></table></div>
+<h5 id="popup-process-batches"><a class="anchor" href="#popup-process-batches" aria-hidden="true">#</a>Popup: Process Batches</h5>
+<figure><a class="zoom" href="../images/process/batch-blanking-machine-jobs-1__m2.png"><img src="../images/process/batch-blanking-machine-jobs-1__m2.png" alt="Batch Blanking → View Machine — Process Batches" loading="lazy"></a><figcaption>Batch Blanking → View Machine — Process Batches</figcaption></figure>
+<p><strong>Fields:</strong> Output Weight, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1-m2/batch-blanking-machine-jobs-1-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h5 id="popup-mark-as-complete"><a class="anchor" href="#popup-mark-as-complete" aria-hidden="true">#</a>Popup: Mark as Complete</h5>
+<figure><a class="zoom" href="../images/process/batch-blanking-machine-jobs-1__m3.png"><img src="../images/process/batch-blanking-machine-jobs-1__m3.png" alt="Batch Blanking → View Machine — Mark as Complete" loading="lazy"></a><figcaption>Batch Blanking → View Machine — Mark as Complete</figcaption></figure>
+<p><strong>Fields:</strong> Output WeightMax # 0.000, Output Length</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1-m3/batch-blanking-machine-jobs-1-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-blanking-machine-jobs-1-m3/batch-blanking-machine-jobs-1-m3-2.png" alt="Submit" title="Submit" loading="lazy"></td>
+<td>Submit</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="cutting"><a class="anchor" href="#cutting" aria-hidden="true">#</a>Cutting</h3>
+<p><strong>Menu:</strong> Process → Cutting  ·  <strong>Page:</strong> <code>/cutting</code></p>
+<p>Jobs on cutting machines. Check Design confirms a scanned barcode&#39;s design.</p>
+<figure><a class="zoom" href="../images/process/cutting.png"><img src="../images/process/cutting.png" alt="Cutting" loading="lazy"></a><figcaption>Cutting</figcaption></figure>
+<p><strong>Columns:</strong> Description, Party, Due Date, Design Ref, Size, Width, Purity, Desired Wt, Actual Wt</p>
+<p><strong>Columns:</strong> Description, Party, Due Date, Design Ref, Size, Width, Purity, Desired Wt, Actual Wt</p>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting/cutting-1.png" alt="Check Design" title="Check Design" loading="lazy"></td>
+<td>Check Design</td>
+<td>Scan a barcode to see its design code.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting/cutting-2.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting/cutting-3.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting/cutting-4.png" alt="View Machine" title="View Machine" loading="lazy"></td>
+<td>View Machine</td>
+<td>Opens the jobs running on one machine.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting/cutting-5.png" alt="Reject Jobs" title="Reject Jobs" loading="lazy"></td>
+<td>Reject Jobs</td>
+<td>Opens the “Reject Jobs” popup, shown below. Scan a job to reject it; the loss is booked and a remake batch is created.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting/cutting-6.png" alt="Transfer Jobs" title="Transfer Jobs" loading="lazy"></td>
+<td>Transfer Jobs</td>
+<td>Opens the “Transfer Jobs” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-4"><a class="anchor" href="#popup-send-for-testing-4" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/cutting__m1.png"><img src="../images/process/cutting__m1.png" alt="Cutting — Send for Testing" loading="lazy"></a><figcaption>Cutting — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-m1/cutting-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting-m1/cutting-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-2"><a class="anchor" href="#popup-send-to-locker-2" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/cutting__m2.png"><img src="../images/process/cutting__m2.png" alt="Cutting — Send to Locker" loading="lazy"></a><figcaption>Cutting — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-m2/cutting-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-reject-jobs"><a class="anchor" href="#popup-reject-jobs" aria-hidden="true">#</a>Popup: Reject Jobs</h4>
+<p>Scan a job to reject it; the loss is booked and a remake batch is created.</p>
+<figure><a class="zoom" href="../images/process/cutting__m3.png"><img src="../images/process/cutting__m3.png" alt="Cutting — Reject Jobs" loading="lazy"></a><figcaption>Cutting — Reject Jobs</figcaption></figure>
+<p><strong>Fields:</strong> Rejection Reason, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-m3/cutting-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-jobs"><a class="anchor" href="#popup-transfer-jobs" aria-hidden="true">#</a>Popup: Transfer Jobs</h4>
+<figure><a class="zoom" href="../images/process/cutting__m4.png"><img src="../images/process/cutting__m4.png" alt="Cutting — Transfer Jobs" loading="lazy"></a><figcaption>Cutting — Transfer Jobs</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-m4/cutting-m4-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="cutting--view-machine"><a class="anchor" href="#cutting--view-machine" aria-hidden="true">#</a>Cutting → View Machine</h4>
+<p><strong>Page:</strong> <code>/cutting_machine_jobs/2</code></p>
+<p>The jobs running on one machine, opened from View Machine on the machine card. The screenshot shows one machine as an example.</p>
+<figure><a class="zoom" href="../images/process/cutting-machine-jobs-2.png"><img src="../images/process/cutting-machine-jobs-2.png" alt="Cutting → View Machine" loading="lazy"></a><figcaption>Cutting → View Machine</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-machine-jobs-2/cutting-machine-jobs-2-1.png" alt="Check Design" title="Check Design" loading="lazy"></td>
+<td>Check Design</td>
+<td>Scan a barcode to see its design code.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting-machine-jobs-2/cutting-machine-jobs-2-2.png" alt="Return to Dept" title="Return to Dept" loading="lazy"></td>
+<td>Return to Dept</td>
+<td>Opens the “Return to Dept” popup, shown below.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/cutting-machine-jobs-2/cutting-machine-jobs-2-3.png" alt="Process Jobs" title="Process Jobs" loading="lazy"></td>
+<td>Process Jobs</td>
+<td>Opens the “Process Jobs” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h5 id="popup-return-to-dept-1"><a class="anchor" href="#popup-return-to-dept-1" aria-hidden="true">#</a>Popup: Return to Dept</h5>
+<figure><a class="zoom" href="../images/process/cutting-machine-jobs-2__m1.png"><img src="../images/process/cutting-machine-jobs-2__m1.png" alt="Cutting → View Machine — Return to Dept" loading="lazy"></a><figcaption>Cutting → View Machine — Return to Dept</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-machine-jobs-2-m1/cutting-machine-jobs-2-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h5 id="popup-process-jobs"><a class="anchor" href="#popup-process-jobs" aria-hidden="true">#</a>Popup: Process Jobs</h5>
+<figure><a class="zoom" href="../images/process/cutting-machine-jobs-2__m2.png"><img src="../images/process/cutting-machine-jobs-2__m2.png" alt="Cutting → View Machine — Process Jobs" loading="lazy"></a><figcaption>Cutting → View Machine — Process Jobs</figcaption></figure>
+<p><strong>Fields:</strong> Output Weight, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/cutting-machine-jobs-2-m2/cutting-machine-jobs-2-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="batch-cutting"><a class="anchor" href="#batch-cutting" aria-hidden="true">#</a>Batch Cutting</h3>
+<p><strong>Menu:</strong> Process → Batch Cutting  ·  <strong>Page:</strong> <code>/batch_cutting</code></p>
+<p>Batches on batch cutting machines.</p>
+<figure><a class="zoom" href="../images/process/batch-cutting.png"><img src="../images/process/batch-cutting.png" alt="Batch Cutting" loading="lazy"></a><figcaption>Batch Cutting</figcaption></figure>
+<p><strong>Columns:</strong> Batch Code, Customer, Item Count, Purity, Actual Weight, Total Weight</p>
+<p><strong>Columns:</strong> Batch Code, Customer, Item Count, Purity, Actual Weight, Total Weight</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting/batch-cutting-1.png" alt="Check Design" title="Check Design" loading="lazy"></td>
+<td>Check Design</td>
+<td>Scan a barcode to see its design code.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting/batch-cutting-2.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting/batch-cutting-3.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting/batch-cutting-4.png" alt="View Machine" title="View Machine" loading="lazy"></td>
+<td>View Machine</td>
+<td>Opens the jobs running on one machine.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting/batch-cutting-5.png" alt="Reject Batch" title="Reject Batch" loading="lazy"></td>
+<td>Reject Batch</td>
+<td>Opens the “Reject Batch” popup, shown below.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting/batch-cutting-6.png" alt="Transfer Batches" title="Transfer Batches" loading="lazy"></td>
+<td>Transfer Batches</td>
+<td>Opens the “Transfer Batches” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-5"><a class="anchor" href="#popup-send-for-testing-5" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/batch-cutting__m1.png"><img src="../images/process/batch-cutting__m1.png" alt="Batch Cutting — Send for Testing" loading="lazy"></a><figcaption>Batch Cutting — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m1/batch-cutting-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m1/batch-cutting-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-3"><a class="anchor" href="#popup-send-to-locker-3" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/batch-cutting__m2.png"><img src="../images/process/batch-cutting__m2.png" alt="Batch Cutting — Send to Locker" loading="lazy"></a><figcaption>Batch Cutting — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m2/batch-cutting-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-reject-batch"><a class="anchor" href="#popup-reject-batch" aria-hidden="true">#</a>Popup: Reject Batch</h4>
+<figure><a class="zoom" href="../images/process/batch-cutting__m3.png"><img src="../images/process/batch-cutting__m3.png" alt="Batch Cutting — Reject Batch" loading="lazy"></a><figcaption>Batch Cutting — Reject Batch</figcaption></figure>
+<p><strong>Fields:</strong> Rejection Reason, Scan Batch Code</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m3/batch-cutting-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m3/batch-cutting-m3-2.png" alt="Close" title="Close" loading="lazy"></td>
+<td>Close</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m3/batch-cutting-m3-3.png" alt="Reject Now" title="Reject Now" loading="lazy"></td>
+<td>Reject Now</td>
+<td>Confirms and saves: Reject Now.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-batches-1"><a class="anchor" href="#popup-transfer-batches-1" aria-hidden="true">#</a>Popup: Transfer Batches</h4>
+<figure><a class="zoom" href="../images/process/batch-cutting__m4.png"><img src="../images/process/batch-cutting__m4.png" alt="Batch Cutting — Transfer Batches" loading="lazy"></a><figcaption>Batch Cutting — Transfer Batches</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code (or type and press Enter)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m4/batch-cutting-m4-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-m4/batch-cutting-m4-2.png" alt="Transfer" title="Transfer" loading="lazy"></td>
+<td>Transfer</td>
+<td>Confirms and saves: Transfer.</td>
+</tr>
+</tbody></table></div>
+<h4 id="batch-cutting--view-machine"><a class="anchor" href="#batch-cutting--view-machine" aria-hidden="true">#</a>Batch Cutting → View Machine</h4>
+<p><strong>Page:</strong> <code>/batch_cutting_machine_jobs/2</code></p>
+<p>The jobs running on one machine, opened from View Machine on the machine card. The screenshot shows one machine as an example.</p>
+<figure><a class="zoom" href="../images/process/batch-cutting-machine-jobs-2.png"><img src="../images/process/batch-cutting-machine-jobs-2.png" alt="Batch Cutting → View Machine" loading="lazy"></a><figcaption>Batch Cutting → View Machine</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-machine-jobs-2/batch-cutting-machine-jobs-2-1.png" alt="Check Design" title="Check Design" loading="lazy"></td>
+<td>Check Design</td>
+<td>Scan a barcode to see its design code.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-machine-jobs-2/batch-cutting-machine-jobs-2-2.png" alt="Return to Dept" title="Return to Dept" loading="lazy"></td>
+<td>Return to Dept</td>
+<td>Opens the “Return to Dept” popup, shown below.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-machine-jobs-2/batch-cutting-machine-jobs-2-3.png" alt="Process Batches" title="Process Batches" loading="lazy"></td>
+<td>Process Batches</td>
+<td>Opens the page <code>/process/globalBatchCuttingProcessModal/{id}/{id}</code>.</td>
+</tr>
+</tbody></table></div>
+<h5 id="popup-return-to-dept-2"><a class="anchor" href="#popup-return-to-dept-2" aria-hidden="true">#</a>Popup: Return to Dept</h5>
+<figure><a class="zoom" href="../images/process/batch-cutting-machine-jobs-2__m1.png"><img src="../images/process/batch-cutting-machine-jobs-2__m1.png" alt="Batch Cutting → View Machine — Return to Dept" loading="lazy"></a><figcaption>Batch Cutting → View Machine — Return to Dept</figcaption></figure>
+<p><strong>Fields:</strong> Scan Batch Code (or type and press Enter)</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-machine-jobs-2-m1/batch-cutting-machine-jobs-2-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/batch-cutting-machine-jobs-2-m1/batch-cutting-machine-jobs-2-m1-2.png" alt="Return" title="Return" loading="lazy"></td>
+<td>Return</td>
+<td>Confirms and saves: Return.</td>
+</tr>
+</tbody></table></div>
+<h3 id="polishing"><a class="anchor" href="#polishing" aria-hidden="true">#</a>Polishing</h3>
+<p><strong>Menu:</strong> Process → Polishing  ·  <strong>Page:</strong> <code>/polishing</code></p>
+<p>Jobs in polishing.</p>
+<figure><a class="zoom" href="../images/process/polishing.png"><img src="../images/process/polishing.png" alt="Polishing" loading="lazy"></a><figcaption>Polishing</figcaption></figure>
+<p><strong>Columns:</strong> Description, Party, Due Date, Design Ref, Size, Purity, Desired Wt, GWT, SWT, NWT</p>
+<p><strong>Columns:</strong> Description, Party, Due Date, Design Ref, Size, Purity, Desired Wt, GWT, SWT, NWT</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/polishing/polishing-1.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/polishing/polishing-2.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/polishing/polishing-3.png" alt="View Machine" title="View Machine" loading="lazy"></td>
+<td>View Machine</td>
+<td>Opens the jobs running on one machine.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/polishing/polishing-4.png" alt="Send for Repairing" title="Send for Repairing" loading="lazy"></td>
+<td>Send for Repairing</td>
+<td>Opens the “Send for Repairing” popup, shown below. Scan a job to send it for repair.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/polishing/polishing-5.png" alt="Reject Jobs" title="Reject Jobs" loading="lazy"></td>
+<td>Reject Jobs</td>
+<td>Opens the “Reject Jobs” popup, shown below. Scan a job to reject it; the loss is booked and a remake batch is created.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/polishing/polishing-6.png" alt="Transfer Jobs" title="Transfer Jobs" loading="lazy"></td>
+<td>Transfer Jobs</td>
+<td>Opens the “Transfer Jobs” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-6"><a class="anchor" href="#popup-send-for-testing-6" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/polishing__m1.png"><img src="../images/process/polishing__m1.png" alt="Polishing — Send for Testing" loading="lazy"></a><figcaption>Polishing — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/polishing-m1/polishing-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/polishing-m1/polishing-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-4"><a class="anchor" href="#popup-send-to-locker-4" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/polishing__m2.png"><img src="../images/process/polishing__m2.png" alt="Polishing — Send to Locker" loading="lazy"></a><figcaption>Polishing — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/polishing-m2/polishing-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-repairing"><a class="anchor" href="#popup-send-for-repairing" aria-hidden="true">#</a>Popup: Send for Repairing</h4>
+<p>Scan a job to send it for repair.</p>
+<figure><a class="zoom" href="../images/process/polishing__m3.png"><img src="../images/process/polishing__m3.png" alt="Polishing — Send for Repairing" loading="lazy"></a><figcaption>Polishing — Send for Repairing</figcaption></figure>
+<p><strong>Fields:</strong> Remark, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/polishing-m3/polishing-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-reject-jobs-1"><a class="anchor" href="#popup-reject-jobs-1" aria-hidden="true">#</a>Popup: Reject Jobs</h4>
+<p>Scan a job to reject it; the loss is booked and a remake batch is created.</p>
+<figure><a class="zoom" href="../images/process/polishing__m4.png"><img src="../images/process/polishing__m4.png" alt="Polishing — Reject Jobs" loading="lazy"></a><figcaption>Polishing — Reject Jobs</figcaption></figure>
+<p><strong>Fields:</strong> Rejection Reason, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/polishing-m4/polishing-m4-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-transfer-jobs-1"><a class="anchor" href="#popup-transfer-jobs-1" aria-hidden="true">#</a>Popup: Transfer Jobs</h4>
+<figure><a class="zoom" href="../images/process/polishing__m5.png"><img src="../images/process/polishing__m5.png" alt="Polishing — Transfer Jobs" loading="lazy"></a><figcaption>Polishing — Transfer Jobs</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/polishing-m5/polishing-m5-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="polishing--view-machine"><a class="anchor" href="#polishing--view-machine" aria-hidden="true">#</a>Polishing → View Machine</h4>
+<p><strong>Page:</strong> <code>/polishing_machine_jobs/5</code></p>
+<p>The jobs running on one machine, opened from View Machine on the machine card. The screenshot shows one machine as an example.</p>
+<figure><a class="zoom" href="../images/process/polishing-machine-jobs-5.png"><img src="../images/process/polishing-machine-jobs-5.png" alt="Polishing → View Machine" loading="lazy"></a><figcaption>Polishing → View Machine</figcaption></figure>
+<h3 id="quality-check"><a class="anchor" href="#quality-check" aria-hidden="true">#</a>Quality Check</h3>
+<p><strong>Menu:</strong> Process → Quality Check  ·  <strong>Page:</strong> <code>/qc_dept</code></p>
+<p>Jobs waiting for quality check. QC Process passes a scanned job.</p>
+<figure><a class="zoom" href="../images/process/qc-dept.png"><img src="../images/process/qc-dept.png" alt="Quality Check" loading="lazy"></a><figcaption>Quality Check</figcaption></figure>
+<p><strong>Columns:</strong> Description, Party, Image, Design Ref, Size, Purity, Desired Wt, GWT, SWT, NWT</p>
+<p><strong>Columns:</strong> Description, Party, Image, Design Ref, Size, Purity, Desired Wt, GWT, SWT, NWT</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept/qc-dept-1.png" alt="QC Process" title="QC Process" loading="lazy"></td>
+<td>QC Process</td>
+<td>Opens the “QC Process” popup, shown below. Scan a job to pass it in QC.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept/qc-dept-2.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept/qc-dept-3.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept/qc-dept-4.png" alt="Send for Repairing" title="Send for Repairing" loading="lazy"></td>
+<td>Send for Repairing</td>
+<td>Opens the “Send for Repairing” popup, shown below. Scan a job to send it for repair.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept/qc-dept-5.png" alt="Reject Jobs" title="Reject Jobs" loading="lazy"></td>
+<td>Reject Jobs</td>
+<td>Opens the “Reject Jobs” popup, shown below. Scan a job to reject it; the loss is booked and a remake batch is created.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-qc-process"><a class="anchor" href="#popup-qc-process" aria-hidden="true">#</a>Popup: QC Process</h4>
+<p>Scan a job to pass it in QC.</p>
+<figure><a class="zoom" href="../images/process/qc-dept__m1.png"><img src="../images/process/qc-dept__m1.png" alt="Quality Check — QC Process" loading="lazy"></a><figcaption>Quality Check — QC Process</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode for QC Process</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept-m1/qc-dept-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-7"><a class="anchor" href="#popup-send-for-testing-7" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/qc-dept__m2.png"><img src="../images/process/qc-dept__m2.png" alt="Quality Check — Send for Testing" loading="lazy"></a><figcaption>Quality Check — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept-m2/qc-dept-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept-m2/qc-dept-m2-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-5"><a class="anchor" href="#popup-send-to-locker-5" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/qc-dept__m3.png"><img src="../images/process/qc-dept__m3.png" alt="Quality Check — Send to Locker" loading="lazy"></a><figcaption>Quality Check — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept-m3/qc-dept-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-repairing-1"><a class="anchor" href="#popup-send-for-repairing-1" aria-hidden="true">#</a>Popup: Send for Repairing</h4>
+<p>Scan a job to send it for repair.</p>
+<figure><a class="zoom" href="../images/process/qc-dept__m4.png"><img src="../images/process/qc-dept__m4.png" alt="Quality Check — Send for Repairing" loading="lazy"></a><figcaption>Quality Check — Send for Repairing</figcaption></figure>
+<p><strong>Fields:</strong> Remark, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept-m4/qc-dept-m4-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-reject-jobs-2"><a class="anchor" href="#popup-reject-jobs-2" aria-hidden="true">#</a>Popup: Reject Jobs</h4>
+<p>Scan a job to reject it; the loss is booked and a remake batch is created.</p>
+<figure><a class="zoom" href="../images/process/qc-dept__m5.png"><img src="../images/process/qc-dept__m5.png" alt="Quality Check — Reject Jobs" loading="lazy"></a><figcaption>Quality Check — Reject Jobs</figcaption></figure>
+<p><strong>Fields:</strong> Rejection Reason, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/qc-dept-m5/qc-dept-m5-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="tagging"><a class="anchor" href="#tagging" aria-hidden="true">#</a>Tagging</h3>
+<p><strong>Menu:</strong> Process → Tagging  ·  <strong>Page:</strong> <code>/tagging</code></p>
+<p>Jobs waiting for tags.</p>
+<figure><a class="zoom" href="../images/process/tagging.png"><img src="../images/process/tagging.png" alt="Tagging" loading="lazy"></a><figcaption>Tagging</figcaption></figure>
+<p><strong>Columns:</strong> Customer PO, PO Ref, Party, Design, Cust Design, Size, Purity, GWT, SWT, NWT</p>
+<p><strong>Columns:</strong> Customer PO, PO Ref, Party, Design, Cust Design, Size, Purity, GWT, SWT, NWT</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/tagging/tagging-1.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/tagging/tagging-2.png" alt="Send for Repairing" title="Send for Repairing" loading="lazy"></td>
+<td>Send for Repairing</td>
+<td>Opens the “Send for Repairing” popup, shown below. Scan a job to send it for repair.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/tagging/tagging-3.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-8"><a class="anchor" href="#popup-send-for-testing-8" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/tagging__m1.png"><img src="../images/process/tagging__m1.png" alt="Tagging — Send for Testing" loading="lazy"></a><figcaption>Tagging — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/tagging-m1/tagging-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/tagging-m1/tagging-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-repairing-2"><a class="anchor" href="#popup-send-for-repairing-2" aria-hidden="true">#</a>Popup: Send for Repairing</h4>
+<p>Scan a job to send it for repair.</p>
+<figure><a class="zoom" href="../images/process/tagging__m2.png"><img src="../images/process/tagging__m2.png" alt="Tagging — Send for Repairing" loading="lazy"></a><figcaption>Tagging — Send for Repairing</figcaption></figure>
+<p><strong>Fields:</strong> Remark, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/tagging-m2/tagging-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-6"><a class="anchor" href="#popup-send-to-locker-6" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/tagging__m3.png"><img src="../images/process/tagging__m3.png" alt="Tagging — Send to Locker" loading="lazy"></a><figcaption>Tagging — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/tagging-m3/tagging-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="hallmarking"><a class="anchor" href="#hallmarking" aria-hidden="true">#</a>Hallmarking</h3>
+<p><strong>Menu:</strong> Process → Hallmarking  ·  <strong>Page:</strong> <code>/hallmarking</code></p>
+<p>Hallmark lots: jobs sent to the Hallmark Vendor and received back.</p>
+<figure><a class="zoom" href="../images/process/hallmarking.png"><img src="../images/process/hallmarking.png" alt="Hallmarking" loading="lazy"></a><figcaption>Hallmarking</figcaption></figure>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/hallmarking/hallmarking-1.png" alt="Send for Testing" title="Send for Testing" loading="lazy"></td>
+<td>Send for Testing</td>
+<td>Opens the “Send for Testing” popup, shown below. Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/hallmarking/hallmarking-2.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-testing-9"><a class="anchor" href="#popup-send-for-testing-9" aria-hidden="true">#</a>Popup: Send for Testing</h4>
+<p>Sends metal or a job to a Testing Vendor; the result is entered later in Testing.</p>
+<figure><a class="zoom" href="../images/process/hallmarking__m1.png"><img src="../images/process/hallmarking__m1.png" alt="Hallmarking — Send for Testing" loading="lazy"></a><figcaption>Hallmarking — Send for Testing</figcaption></figure>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/hallmarking-m1/hallmarking-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/hallmarking-m1/hallmarking-m1-2.png" alt="Confirm" title="Confirm" loading="lazy"></td>
+<td>Confirm</td>
+<td>Confirms and saves: Confirm.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-7"><a class="anchor" href="#popup-send-to-locker-7" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/hallmarking__m2.png"><img src="../images/process/hallmarking__m2.png" alt="Hallmarking — Send to Locker" loading="lazy"></a><figcaption>Hallmarking — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/hallmarking-m2/hallmarking-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="packing"><a class="anchor" href="#packing" aria-hidden="true">#</a>Packing</h3>
+<p><strong>Menu:</strong> Process → Packing  ·  <strong>Page:</strong> <code>/packing</code></p>
+<p>Jobs ready to pack, filtered by PO, collection and purity.</p>
+<figure><a class="zoom" href="../images/process/packing.png"><img src="../images/process/packing.png" alt="Packing" loading="lazy"></a><figcaption>Packing</figcaption></figure>
+<p><strong>Columns:</strong> Customer PO, Description, PO Ref, Party, Due Date, Design, Item, Cust Design, Customer Size, Purity, GWT, SWT, NWT</p>
+<p><strong>Columns:</strong> Customer PO, Description, PO Ref, Party, Due Date, Design, Item, Cust Design, Customer Size, Purity, GWT, SWT, NWT</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/packing/packing-1.png" alt="Send for Repairing" title="Send for Repairing" loading="lazy"></td>
+<td>Send for Repairing</td>
+<td>Opens the “Send for Repairing” popup, shown below. Scan a job to send it for repair.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/packing/packing-2.png" alt="Send to Locker" title="Send to Locker" loading="lazy"></td>
+<td>Send to Locker</td>
+<td>Opens the “Send to Locker” popup, shown below. Scan a job or batch to send it to the Production Locker.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/packing/packing-3.png" alt="Send to Sample Locker" title="Send to Sample Locker" loading="lazy"></td>
+<td>Send to Sample Locker</td>
+<td>Opens the “Send to Sample Locker” popup, shown below.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-for-repairing-3"><a class="anchor" href="#popup-send-for-repairing-3" aria-hidden="true">#</a>Popup: Send for Repairing</h4>
+<p>Scan a job to send it for repair.</p>
+<figure><a class="zoom" href="../images/process/packing__m1.png"><img src="../images/process/packing__m1.png" alt="Packing — Send for Repairing" loading="lazy"></a><figcaption>Packing — Send for Repairing</figcaption></figure>
+<p><strong>Fields:</strong> Remark, Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/packing-m1/packing-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-locker-8"><a class="anchor" href="#popup-send-to-locker-8" aria-hidden="true">#</a>Popup: Send to Locker</h4>
+<p>Scan a job or batch to send it to the Production Locker.</p>
+<figure><a class="zoom" href="../images/process/packing__m2.png"><img src="../images/process/packing__m2.png" alt="Packing — Send to Locker" loading="lazy"></a><figcaption>Packing — Send to Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/packing-m2/packing-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-send-to-sample-locker"><a class="anchor" href="#popup-send-to-sample-locker" aria-hidden="true">#</a>Popup: Send to Sample Locker</h4>
+<figure><a class="zoom" href="../images/process/packing__m3.png"><img src="../images/process/packing__m3.png" alt="Packing — Send to Sample Locker" loading="lazy"></a><figcaption>Packing — Send to Sample Locker</figcaption></figure>
+<p><strong>Fields:</strong> Scan Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/packing-m3/packing-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="pending-maintenance"><a class="anchor" href="#pending-maintenance" aria-hidden="true">#</a>Pending Maintenance</h3>
+<p><strong>Menu:</strong> Process → Pending Maintenance  ·  <strong>Page:</strong> <code>/pending_maintenance</code></p>
+<p>Machines whose maintenance is due today, with Complete in the row menu <span class="src" title="app/Controllers/MachineMaintenance.php line 467">MachineMaintenance.php:467</span>.</p>
+<figure><a class="zoom" href="../images/process/pending-maintenance.png"><img src="../images/process/pending-maintenance.png" alt="Pending Maintenance" loading="lazy"></a><figcaption>Pending Maintenance</figcaption></figure>
+<p><strong>Columns:</strong> Machine, Department, Maintenance, Due Date, Pending, Action</p>
+<p><strong>Row actions (☰ menu on each row)</strong></p>
+<figure><a class="zoom" href="../images/process/pending-maintenance__row-actions.png"><img src="../images/process/pending-maintenance__row-actions.png" alt="Pending Maintenance — row actions" loading="lazy"></a><figcaption>Pending Maintenance — row actions</figcaption></figure>
+<p>Actions: Complete Daily Maintenance, Checklist PDF.</p>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/15-item.html">Item</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/17-width.html">Width</a>, <a href="../03-master-linkage/18-machine.html">Machine</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/22-stone-type.html">Stone Type</a>, <a href="../03-master-linkage/23-stone-category.html">Stone Category</a>, <a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a>, <a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a>, <a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a>, <a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>91 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Only Gold metal can be sent to the Approval Metal Locker.</td>
+<td>Saves the Locker -&gt; Approval Locker transfer transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 191">Process.php:191</span></td>
+</tr>
+<tr>
+<td>Please enter a valid weight.</td>
+<td>Move purity-wise stock from Approval Metal Locker -&gt; Production Locker; Saves the Locker -&gt; Approval Locker transfer transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 197">Process.php:197</span>; <span class="src" title="app/Controllers/Process.php line 288">Process.php:288</span></td>
+</tr>
+<tr>
+<td>Invalid purity.</td>
+<td>Move purity-wise stock from Approval Metal Locker -&gt; Production Locker</td>
+<td><span class="src" title="app/Controllers/Process.php line 283">Process.php:283</span></td>
+</tr>
+<tr>
+<td>Item ID … is not ready to transfer to locker.</td>
+<td>Handles scanned job/batch transfer; also creates POI batch and sample locker entries</td>
+<td><span class="src" title="app/Controllers/Process.php line 957">Process.php:957</span>; <span class="src" title="app/Controllers/Process.php line 966">Process.php:966</span></td>
+</tr>
+<tr>
+<td>Batch ID could not be resolved for this job.</td>
+<td>Handles scanned job/batch transfer; also creates POI batch and sample locker entries</td>
+<td><span class="src" title="app/Controllers/Process.php line 1063">Process.php:1063</span></td>
+</tr>
+<tr>
+<td>Required data missing. Please scan properly.</td>
+<td>Saves the scanned department-to-department job transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 1429">Process.php:1429</span></td>
+</tr>
+<tr>
+<td>Purchase Order Detail does not exist for the scanned ID.</td>
+<td>Saves the scanned department-to-department job transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 1444">Process.php:1444</span></td>
+</tr>
+<tr>
+<td>Still pending to process in Department : …</td>
+<td>Saves the scanned department-to-department job transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 1448">Process.php:1448</span></td>
+</tr>
+<tr>
+<td>Process Transaction Detail does not exist for the scanned ID.</td>
+<td>Saves the scanned department-to-department job transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 1459">Process.php:1459</span></td>
+</tr>
+<tr>
+<td>Failed to insert new transaction.</td>
+<td>Saves the scanned department-to-department job transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 1489">Process.php:1489</span></td>
+</tr>
+<tr>
+<td>Something went wrong during the transaction. Please try again.</td>
+<td>Saves the scanned department-to-department job transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 1497">Process.php:1497</span></td>
+</tr>
+<tr>
+<td>Alloying record not found.</td>
+<td>Saves alloying output transaction and loss transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 1922">Process.php:1922</span></td>
+</tr>
+<tr>
+<td>Loss% is greater than decided maximum percentage.</td>
+<td>Creates casted material stock, output transaction and loss transaction; Saves alloying output transaction and loss transaction; Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 1939">Process.php:1939</span>; <span class="src" title="app/Controllers/Process.php line 2182">Process.php:2182</span> +1</td>
+</tr>
+<tr>
+<td>Output weight cannot be greater than input weight.</td>
+<td>Saves alloying output transaction and loss transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 1948">Process.php:1948</span></td>
+</tr>
+<tr>
+<td>Something went wrong, please check and try again.</td>
+<td>Creates casted material stock, output transaction and loss transaction; Saves alloying output transaction and loss transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 2027">Process.php:2027</span>; <span class="src" title="app/Controllers/Process.php line 2252">Process.php:2252</span></td>
+</tr>
+<tr>
+<td>Parent transaction not found.</td>
+<td>Creates casted material stock, output transaction and loss transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 2165">Process.php:2165</span></td>
+</tr>
+<tr>
+<td>Required data missing</td>
+<td>Assigns PO jobs to a blanking machine and creates transactions; Assigns batches to a batch blanking machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 2491">Process.php:2491</span>; <span class="src" title="app/Controllers/Process.php line 5508">Process.php:5508</span></td>
+</tr>
+<tr>
+<td>Invalid parent transaction</td>
+<td>Assigns PO jobs to a blanking machine and creates transactions; Assigns batches to a batch blanking machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 2506">Process.php:2506</span>; <span class="src" title="app/Controllers/Process.php line 5522">Process.php:5522</span></td>
+</tr>
+<tr>
+<td>Failed to create new transaction</td>
+<td>Assigns PO jobs to a blanking machine and creates transactions</td>
+<td><span class="src" title="app/Controllers/Process.php line 2531">Process.php:2531</span></td>
+</tr>
+<tr>
+<td>Failed to create transaction for PO item ID: …</td>
+<td>Assigns PO jobs to a blanking machine and creates transactions</td>
+<td><span class="src" title="app/Controllers/Process.php line 2555">Process.php:2555</span></td>
+</tr>
+<tr>
+<td>Failed to update production status for PO item ID: …</td>
+<td>Assigns PO jobs to a blanking machine and creates transactions</td>
+<td><span class="src" title="app/Controllers/Process.php line 2566">Process.php:2566</span></td>
+</tr>
+<tr>
+<td>Failed to update casted material stock status</td>
+<td>Assigns PO jobs to a blanking machine and creates transactions; Assigns batches to a batch blanking machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 2578">Process.php:2578</span>; <span class="src" title="app/Controllers/Process.php line 5609">Process.php:5609</span></td>
+</tr>
+<tr>
+<td>Invalid Purchase Order Item ID</td>
+<td>Returns PO item details for printing process label</td>
+<td><span class="src" title="app/Controllers/Process.php line 3126">Process.php:3126</span></td>
+</tr>
+<tr>
+<td>Unable to find this transaction.</td>
+<td>Returns/records remaining CMS and marks parent transaction as forwarded</td>
+<td><span class="src" title="app/Controllers/Process.php line 3197">Process.php:3197</span></td>
+</tr>
+<tr>
+<td>Weight should not be more than …</td>
+<td>Returns/records remaining CMS and marks parent transaction as forwarded</td>
+<td><span class="src" title="app/Controllers/Process.php line 3220">Process.php:3220</span></td>
+</tr>
+<tr>
+<td>Something went wrong. Please check.</td>
+<td>Returns/records remaining CMS and marks parent transaction as forwarded</td>
+<td><span class="src" title="app/Controllers/Process.php line 3314">Process.php:3314</span></td>
+</tr>
+<tr>
+<td>This transaction is already processed.</td>
+<td>Returns/records remaining CMS and marks parent transaction as forwarded</td>
+<td><span class="src" title="app/Controllers/Process.php line 3320">Process.php:3320</span></td>
+</tr>
+<tr>
+<td>Invalid Scan ID or Batch Code</td>
+<td>Assigns a scanned job/batch to polishing</td>
+<td><span class="src" title="app/Controllers/Process.php line 3411">Process.php:3411</span></td>
+</tr>
+<tr>
+<td>Please scan a barcode or enter a design code.</td>
+<td>Validates scanned barcode / PO item / batch code and finds its design code</td>
+<td><span class="src" title="app/Controllers/Process.php line 3644">Process.php:3644</span></td>
+</tr>
+<tr>
+<td>Design not found for scanned code: …</td>
+<td>Validates scanned barcode / PO item / batch code and finds its design code</td>
+<td><span class="src" title="app/Controllers/Process.php line 3684">Process.php:3684</span></td>
+</tr>
+<tr>
+<td>No image configured for design code: …</td>
+<td>Validates scanned barcode / PO item / batch code and finds its design code</td>
+<td><span class="src" title="app/Controllers/Process.php line 3693">Process.php:3693</span></td>
+</tr>
+<tr>
+<td>Purchase Order Detail does not exist for Scanned Item.</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 3950">Process.php:3950</span></td>
+</tr>
+<tr>
+<td>Transaction Detail does not exist for Scanned Item.</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 3958">Process.php:3958</span></td>
+</tr>
+<tr>
+<td>Output weight ( … g) cannot be greater than inward weight ( … g). Please enter a value ≤ … g.</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 3971">Process.php:3971</span></td>
+</tr>
+<tr>
+<td>Loss% is greater than decided maximum percentage. Net Wt (after Stone deduction) = … g, Loss Weight = … g, Current Loss% = … %, Maximum Allowed = … %.</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 4032">Process.php:4032</span></td>
+</tr>
+<tr>
+<td>Output weight after stone deduction ( … g) cannot be greater than inward weight ( … g). Please enter a value ≤ … g.</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 4040">Process.php:4040</span></td>
+</tr>
+<tr>
+<td>Scanned Item is not available in this department or already processed.</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 4049">Process.php:4049</span></td>
+</tr>
+<tr>
+<td>Something Went Wrong, Please check it once</td>
+<td>Saves processed job output weight, loss and stone weight charges</td>
+<td><span class="src" title="app/Controllers/Process.php line 4149">Process.php:4149</span></td>
+</tr>
+<tr>
+<td>Invalid input data.</td>
+<td>Validates scanned item/weight and returns tag print data</td>
+<td><span class="src" title="app/Controllers/Process.php line 4200">Process.php:4200</span></td>
+</tr>
+<tr>
+<td>Purchase Order Detail does not exist for Scanned ID.</td>
+<td>Validates scanned item/weight and returns tag print data</td>
+<td><span class="src" title="app/Controllers/Process.php line 4209">Process.php:4209</span></td>
+</tr>
+<tr>
+<td>Transaction Detail does not exist for Scanned ID.</td>
+<td>Validates scanned item/weight and returns tag print data</td>
+<td><span class="src" title="app/Controllers/Process.php line 4218">Process.php:4218</span></td>
+</tr>
+<tr>
+<td>Scanned Weight is not matching with stored weight.</td>
+<td>Validates scanned item/weight and returns tag print data</td>
+<td><span class="src" title="app/Controllers/Process.php line 4223">Process.php:4223</span></td>
+</tr>
+<tr>
+<td>Scanned item does not belong to the selected Purchase Order.</td>
+<td>Validates scanned item/weight and returns tag print data</td>
+<td><span class="src" title="app/Controllers/Process.php line 4233">Process.php:4233</span></td>
+</tr>
+<tr>
+<td>Something Went Wrong!</td>
+<td>Creates or updates a hallmark lot (vendor + lot weight)</td>
+<td><span class="src" title="app/Controllers/Process.php line 4302">Process.php:4302</span></td>
+</tr>
+<tr>
+<td>Loss department is not configured for Hallmarking. Please set the mapping_loss_department_id for the Hallmarking department in master settings.</td>
+<td>Saves hallmark result (pass/fail) for scanned job and moves it ahead</td>
+<td><span class="src" title="app/Controllers/Process.php line 4865">Process.php:4865</span></td>
+</tr>
+<tr>
+<td>Please check weight enterd is more than entry in loss</td>
+<td>Old loss -&gt; melting recovery (no route, /refining now uses Loss::refining)</td>
+<td><span class="src" title="app/Controllers/Process.php line 5103">Process.php:5103</span></td>
+</tr>
+<tr>
+<td>Unable to get details or allready processed</td>
+<td>Old loss -&gt; melting recovery (no route, /refining now uses Loss::refining)</td>
+<td><span class="src" title="app/Controllers/Process.php line 5128">Process.php:5128</span></td>
+</tr>
+<tr>
+<td>Required input fields are missing</td>
+<td>Saves external testing result and related transactions; Saves internal testing result, returns metal and records loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5180">Process.php:5180</span>; <span class="src" title="app/Controllers/Process.php line 5343">Process.php:5343</span></td>
+</tr>
+<tr>
+<td>Testing Status already update on server, please check it once from admin.</td>
+<td>Saves external testing result and related transactions; Saves internal testing result, returns metal and records loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5189">Process.php:5189</span>; <span class="src" title="app/Controllers/Process.php line 5352">Process.php:5352</span></td>
+</tr>
+<tr>
+<td>Failed to update testing transaction data</td>
+<td>Saves external testing result and related transactions; Saves internal testing result, returns metal and records loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5204">Process.php:5204</span>; <span class="src" title="app/Controllers/Process.php line 5424">Process.php:5424</span></td>
+</tr>
+<tr>
+<td>Transaction failed</td>
+<td>Saves external testing result and related transactions; Saves internal testing result, returns metal and records loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5242">Process.php:5242</span>; <span class="src" title="app/Controllers/Process.php line 5428">Process.php:5428</span></td>
+</tr>
+<tr>
+<td>An error occurred: …</td>
+<td>Saves external testing result and related transactions; Saves internal testing result, returns metal and records loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5258">Process.php:5258</span>; <span class="src" title="app/Controllers/Process.php line 5444">Process.php:5444</span></td>
+</tr>
+<tr>
+<td>Voucher&#39;s status is not appropriate for testing.</td>
+<td>Saves external testing result and related transactions</td>
+<td><span class="src" title="app/Controllers/Process.php line 5378">Process.php:5378</span></td>
+</tr>
+<tr>
+<td>Failed to update voucher data</td>
+<td>Saves external testing result and related transactions</td>
+<td><span class="src" title="app/Controllers/Process.php line 5406">Process.php:5406</span></td>
+</tr>
+<tr>
+<td>Failed to create or find parent transaction</td>
+<td>Assigns batches to a batch blanking machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 5561">Process.php:5561</span></td>
+</tr>
+<tr>
+<td>Failed to create transaction for batch ID: …</td>
+<td>Assigns batches to a batch blanking machine and sets PO items In Process; Assigns batches to a batch cutting machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 5584">Process.php:5584</span>; <span class="src" title="app/Controllers/Process.php line 6026">Process.php:6026</span></td>
+</tr>
+<tr>
+<td>Failed to update production status for batch ID: …</td>
+<td>Assigns batches to a batch blanking machine and sets PO items In Process; Assigns batches to a batch cutting machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 5592">Process.php:5592</span>; <span class="src" title="app/Controllers/Process.php line 6034">Process.php:6034</span></td>
+</tr>
+<tr>
+<td>Transaction not found.</td>
+<td>Saves batch blanking job output transaction; Saves batch cutting job output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5701">Process.php:5701</span>; <span class="src" title="app/Controllers/Process.php line 6227">Process.php:6227</span></td>
+</tr>
+<tr>
+<td>Negative weight is not allowed.</td>
+<td>Saves batch blanking job output transaction; Saves batch cutting job output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5708">Process.php:5708</span>; <span class="src" title="app/Controllers/Process.php line 6234">Process.php:6234</span></td>
+</tr>
+<tr>
+<td>Entered weight exceeds available CMS balance (… g).</td>
+<td>Saves batch blanking job output transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 5720">Process.php:5720</span></td>
+</tr>
+<tr>
+<td>Processing failed. Please try again.</td>
+<td>Saves batch blanking job output transaction; Saves batch cutting job output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 5765">Process.php:5765</span>; <span class="src" title="app/Controllers/Process.php line 6309">Process.php:6309</span></td>
+</tr>
+<tr>
+<td>Batch ID is missing.</td>
+<td>Moves a batch from Batch Blanking to Batch Cutting</td>
+<td><span class="src" title="app/Controllers/Process.php line 5782">Process.php:5782</span></td>
+</tr>
+<tr>
+<td>Ready transaction not found for this batch.</td>
+<td>Moves a batch from Batch Blanking to Batch Cutting</td>
+<td><span class="src" title="app/Controllers/Process.php line 5797">Process.php:5797</span></td>
+</tr>
+<tr>
+<td>Transfer failed. Please try again.</td>
+<td>Moves a batch from Batch Blanking to Batch Cutting; Moves a batch to Locker; Saves the scanned batch transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 5833">Process.php:5833</span>; <span class="src" title="app/Controllers/Process.php line 5917">Process.php:5917</span> +1</td>
+</tr>
+<tr>
+<td>Batch ID or Source Department is missing.</td>
+<td>Moves a batch to Locker</td>
+<td><span class="src" title="app/Controllers/Process.php line 5850">Process.php:5850</span></td>
+</tr>
+<tr>
+<td>Current transaction not found for this batch in selected department.</td>
+<td>Moves a batch to Locker</td>
+<td><span class="src" title="app/Controllers/Process.php line 5875">Process.php:5875</span></td>
+</tr>
+<tr>
+<td>Error: This batch is not yet processed. Only &#39;Ready&#39; batches can be sent to the locker.</td>
+<td>Moves a batch to Locker</td>
+<td><span class="src" title="app/Controllers/Process.php line 5887">Process.php:5887</span></td>
+</tr>
+<tr>
+<td>Required data missing (Batches or Machine)</td>
+<td>Assigns batches to a batch cutting machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 5987">Process.php:5987</span></td>
+</tr>
+<tr>
+<td>Batch ID: … is missing its linked material (Rod/Strip/Tube).</td>
+<td>Assigns batches to a batch cutting machine and sets PO items In Process</td>
+<td><span class="src" title="app/Controllers/Process.php line 6004">Process.php:6004</span></td>
+</tr>
+<tr>
+<td>Please scan a batch code.</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6116">Process.php:6116</span></td>
+</tr>
+<tr>
+<td>Batch Code &#39;… &#39; not found.</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6122">Process.php:6122</span></td>
+</tr>
+<tr>
+<td>Batch &#39;… &#39; is not active in this machine.</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6134">Process.php:6134</span></td>
+</tr>
+<tr>
+<td>Output weight must be greater than 0.</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6138">Process.php:6138</span></td>
+</tr>
+<tr>
+<td>Output weight must be less than …</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6142">Process.php:6142</span></td>
+</tr>
+<tr>
+<td>Database transaction failed.</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6203">Process.php:6203</span></td>
+</tr>
+<tr>
+<td>System Error: …</td>
+<td>Saves scanned batch cutting output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6207">Process.php:6207</span></td>
+</tr>
+<tr>
+<td>Output weight must be less than Actual Weight ( … ).</td>
+<td>Saves batch cutting job output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6241">Process.php:6241</span></td>
+</tr>
+<tr>
+<td>This Batch is already processed.</td>
+<td>Saves batch cutting job output and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6315">Process.php:6315</span></td>
+</tr>
+<tr>
+<td>Required data missing.</td>
+<td>Saves scanned batch rejection and loss; Saves the batch return transaction; Saves the scanned batch transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 6340">Process.php:6340</span>; <span class="src" title="app/Controllers/Process.php line 6432">Process.php:6432</span> +1</td>
+</tr>
+<tr>
+<td>Batch not found.</td>
+<td>Saves the batch return transaction; Saves the scanned batch transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 6346">Process.php:6346</span>; <span class="src" title="app/Controllers/Process.php line 6438">Process.php:6438</span></td>
+</tr>
+<tr>
+<td>Batch is not ready for transfer from this department.</td>
+<td>Saves the scanned batch transfer</td>
+<td><span class="src" title="app/Controllers/Process.php line 6370">Process.php:6370</span></td>
+</tr>
+<tr>
+<td>Batch is not currently assigned to any machine.</td>
+<td>Saves the batch return transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 6451">Process.php:6451</span></td>
+</tr>
+<tr>
+<td>Return failed. Please try again.</td>
+<td>Saves the batch return transaction</td>
+<td><span class="src" title="app/Controllers/Process.php line 6486">Process.php:6486</span></td>
+</tr>
+<tr>
+<td>Batch not found in this department.</td>
+<td>Returns batch weight by batch code</td>
+<td><span class="src" title="app/Controllers/Process.php line 6530">Process.php:6530</span></td>
+</tr>
+<tr>
+<td>Batch code not found.</td>
+<td>Saves scanned batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6553">Process.php:6553</span></td>
+</tr>
+<tr>
+<td>This batch has already been processed and cannot be rejected. You can only reject available batches.</td>
+<td>Saves scanned batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6565">Process.php:6565</span></td>
+</tr>
+<tr>
+<td>Active transaction for this batch not found in …</td>
+<td>Saves scanned batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6577">Process.php:6577</span></td>
+</tr>
+<tr>
+<td>No batches selected.</td>
+<td>Saves selected batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6673">Process.php:6673</span></td>
+</tr>
+<tr>
+<td>Batch ID … has already been processed and cannot be rejected.</td>
+<td>Saves selected batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6691">Process.php:6691</span></td>
+</tr>
+<tr>
+<td>… batch(es) rejected and returned to Batch Blanking.</td>
+<td>Saves selected batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6768">Process.php:6768</span></td>
+</tr>
+<tr>
+<td>Rejection failed. Batch(es) might not be in the &#39;Available for Cutting&#39; state.</td>
+<td>Saves selected batch rejection and loss</td>
+<td><span class="src" title="app/Controllers/Process.php line 6772">Process.php:6772</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<h2 id="open-questions"><a class="anchor" href="#open-questions" aria-hidden="true">#</a>Open questions</h2>
+<ul>
+<li>Needs confirmation: The next department of each page is fixed in the page buttons (for example Cutting → Polishing); the Production flow master is not read for it. Is that intended?</li>
+</ul>
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="03-app-manage.html"><span>Previous</span>1.03 App Manage</a>
+    <a class="next" href="05-loss.html"><span>Next</span>1.05 Loss</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#move-a-job-to-the-next-department">Move a job to the next department</a><a class="l2" href="#reject-a-job">Reject a job</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#production-locker">Production Locker</a><a class="l3" href="#melting">Melting</a><a class="l3" href="#continuous-casting">Continuous casting</a><a class="l3" href="#blanking">Blanking</a><a class="l3" href="#batch-blanking">Batch Blanking</a><a class="l3" href="#cutting">Cutting</a><a class="l3" href="#batch-cutting">Batch Cutting</a><a class="l3" href="#polishing">Polishing</a><a class="l3" href="#quality-check">Quality Check</a><a class="l3" href="#tagging">Tagging</a><a class="l3" href="#hallmarking">Hallmarking</a><a class="l3" href="#packing">Packing</a><a class="l3" href="#pending-maintenance">Pending Maintenance</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a><a class="l2" href="#open-questions">Open questions</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

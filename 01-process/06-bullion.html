@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.06 Bullion Department — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html" class="active" aria-current="page">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="106-bullion-department"><a class="anchor" href="#106-bullion-department" aria-hidden="true">#</a>1.06 Bullion Department</h1>
+<p>Bullion work: fixing the rate on metal transactions, buying and selling metal (Metal Trade), and the bullion vouchers (Bullion Purchase, Sale and their returns) with their party ledger.</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> Parties: Customers and Suppliers for Rate Fixing <span class="src" title="app/Controllers/Bullion.php line 99">Bullion.php:99</span>; Bullion Vendors for bullion vouchers <span class="src" title="app/Controllers/Bullion.php line 995">Bullion.php:995</span>. Bullion Sale and Bullion Purchase Return use dispatch boxes from <a href="07-dispatch.html">Dispatch</a>. Settings are in Bullion Department → Bullion Settings (Part 3).</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<ol>
+<li><strong>Metal Trade</strong> (from Bullion Module) records a buy or sell of metal with a party, purity and GST <span class="src" title="app/Controllers/Bullion.php line 2089">Bullion.php:2089</span>.</li>
+<li><strong>Bullion Purchase</strong> is made against Metal Trade buy vouchers <span class="src" title="app/Controllers/Bullion.php line 1238">Bullion.php:1238</span>; <strong>Bullion Sale</strong> against a party&#39;s dispatch boxes and Metal Trade sale vouchers <span class="src" title="app/Controllers/Bullion.php line 1497">Bullion.php:1497</span>.</li>
+<li><strong>Returns</strong>: Bullion Purchase Return <span class="src" title="app/Controllers/Bullion.php line 1687">Bullion.php:1687</span> and Bullion Sale Return against a Bullion Sale <span class="src" title="app/Controllers/Bullion.php line 1877">Bullion.php:1877</span>.</li>
+<li><strong>Rate Fixing</strong> sets the rate cut and purity on transactions whose rate is still open; the Daily Report shows fixed and pending ones <span class="src" title="app/Controllers/Bullion.php line 683">Bullion.php:683</span> <span class="src" title="app/Controllers/Bullion.php line 538">Bullion.php:538</span>.</li>
+<li><strong>Party Ledger</strong> shows a Bullion Vendor&#39;s balance <span class="src" title="app/Controllers/Bullion.php line 995">Bullion.php:995</span>.</li>
+</ol>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="rate-fixing"><a class="anchor" href="#rate-fixing" aria-hidden="true">#</a>Rate Fixing</h3>
+<p><strong>Menu:</strong> Bullion Department → Rate Fixing  ·  <strong>Page:</strong> <code>/bullion_rate_fixing</code></p>
+<p>Transactions whose rate can be fixed, page by page. Fix Rate sets the rate for a group.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-rate-fixing.png"><img src="../images/bullion/bullion-rate-fixing.png" alt="Rate Fixing" loading="lazy"></a><figcaption>Rate Fixing</figcaption></figure>
+<p><strong>Columns:</strong> Party, Original Bill No, Gross, Stone, NET, Rate Cut / Purity, New Rate / Purity, Action</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-rate-fixing/bullion-rate-fixing-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-rate-fixing/bullion-rate-fixing-2.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the rate fixing daily report.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Buttons on each row (they act on that row only)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-rate-fixing/bullion-rate-fixing-3.png" alt="Fix Rate" title="Fix Rate" loading="lazy"></td>
+<td>Fix Rate</td>
+<td>Fixes the rate for the transactions in this row.</td>
+</tr>
+</tbody></table></div>
+<h3 id="bullion-module"><a class="anchor" href="#bullion-module" aria-hidden="true">#</a>Bullion Module</h3>
+<p><strong>Menu:</strong> Bullion Department → Bullion Module  ·  <strong>Page:</strong> <code>/bullion_module</code></p>
+<p>Metal trades. Metal Trade opens the buy/sell form.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-module.png"><img src="../images/bullion/bullion-module.png" alt="Bullion Module" loading="lazy"></a><figcaption>Bullion Module</figcaption></figure>
+<p><strong>Columns:</strong> Purity, Weight, Rate W/O GST</p>
+<p><strong>Columns:</strong> Party, Rate Cut, Pure W/O GST, 995 W/O GST, 995, Fine</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-module/bullion-module-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-module/bullion-module-2.png" alt="Metal Trade" title="Metal Trade" loading="lazy"></td>
+<td>Metal Trade</td>
+<td>Opens the Metal Trade (buy / sell) form.</td>
+</tr>
+</tbody></table></div>
+<h4 id="metal-trade"><a class="anchor" href="#metal-trade" aria-hidden="true">#</a>Metal Trade</h4>
+<p><strong>Page:</strong> <code>/bullion_metal_trade</code></p>
+<p>The <strong>Metal Trade</strong> form, opened by the Metal Trade button on Bullion Module.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-metal-trade.png"><img src="../images/bullion/bullion-metal-trade.png" alt="Metal Trade" loading="lazy"></a><figcaption>Metal Trade</figcaption></figure>
+<p><strong>Fields:</strong> Weight, Bullion Trade No, Date, Remarks, Upload Document, Rate, Pure Weight, 995 Weight, Pure Rate without GST, 995 Rate without GST, Amount without GST, TDS %, TDS Amount</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-metal-trade/bullion-metal-trade-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-metal-trade/bullion-metal-trade-2.png" alt="Save" title="Save" loading="lazy"></td>
+<td>Save</td>
+<td>Saves the form.</td>
+</tr>
+</tbody></table></div>
+<h3 id="bullion-transaction"><a class="anchor" href="#bullion-transaction" aria-hidden="true">#</a>Bullion Transaction</h3>
+<p><strong>Menu:</strong> Bullion Department → Bullion Transaction  ·  <strong>Page:</strong> <code>/bullion_transaction</code></p>
+<p>Every bullion voucher. The buttons open each voucher form and the party ledger.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-transaction.png"><img src="../images/bullion/bullion-transaction.png" alt="Bullion Transaction" loading="lazy"></a><figcaption>Bullion Transaction</figcaption></figure>
+<p><strong>Columns:</strong> Voucher No., Voucher Type, Date, Party, Weight, Pure Rate W/O GST, Metal Amt W/O GST, Metal Amt With GST, Net Amt</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction/bullion-transaction-1.png" alt="Reset to Today" title="Reset to Today" loading="lazy"></td>
+<td>Reset to Today</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction/bullion-transaction-2.png" alt="Bullion Sale" title="Bullion Sale" loading="lazy"></td>
+<td>Bullion Sale</td>
+<td>Opens the Bullion Sale form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction/bullion-transaction-3.png" alt="Bullion Sale Return" title="Bullion Sale Return" loading="lazy"></td>
+<td>Bullion Sale Return</td>
+<td>Opens the Bullion Sale Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction/bullion-transaction-4.png" alt="Bullion Purchase" title="Bullion Purchase" loading="lazy"></td>
+<td>Bullion Purchase</td>
+<td>Opens the Bullion Purchase form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction/bullion-transaction-5.png" alt="Bullion Purchase Return" title="Bullion Purchase Return" loading="lazy"></td>
+<td>Bullion Purchase Return</td>
+<td>Opens the Bullion Purchase Return form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction/bullion-transaction-6.png" alt="Party Ledger" title="Party Ledger" loading="lazy"></td>
+<td>Party Ledger</td>
+<td>Opens the party ledger.</td>
+</tr>
+</tbody></table></div>
+<h4 id="bullion-sale"><a class="anchor" href="#bullion-sale" aria-hidden="true">#</a>Bullion Sale</h4>
+<p><strong>Page:</strong> <code>/bullion_transaction/bullion_sale</code></p>
+<p>The <strong>Bullion Sale</strong> form, opened by the Bullion Sale button on Bullion Transaction.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-transaction-bullion-sale.png"><img src="../images/bullion/bullion-transaction-bullion-sale.png" alt="Bullion Sale" loading="lazy"></a><figcaption>Bullion Sale</figcaption></figure>
+<p><strong>Fields:</strong> Bullion Sale No, Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-sale/bullion-transaction-bullion-sale-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-sale/bullion-transaction-bullion-sale-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="bullion-sale-return"><a class="anchor" href="#bullion-sale-return" aria-hidden="true">#</a>Bullion Sale Return</h4>
+<p><strong>Page:</strong> <code>/bullion_transaction/bullion_sale_return</code></p>
+<p>The <strong>Bullion Sale Return</strong> form, opened by the Bullion Sale Return button on Bullion Transaction.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-transaction-bullion-sale-return.png"><img src="../images/bullion/bullion-transaction-bullion-sale-return.png" alt="Bullion Sale Return" loading="lazy"></a><figcaption>Bullion Sale Return</figcaption></figure>
+<p><strong>Fields:</strong> Bullion Sale Return No, Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-sale-return/bullion-transaction-bullion-sale-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-sale-return/bullion-transaction-bullion-sale-return-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="bullion-purchase"><a class="anchor" href="#bullion-purchase" aria-hidden="true">#</a>Bullion Purchase</h4>
+<p><strong>Page:</strong> <code>/bullion_transaction/bullion_purchase</code></p>
+<p>The <strong>Bullion Purchase</strong> form, opened by the Bullion Purchase button on Bullion Transaction.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-transaction-bullion-purchase.png"><img src="../images/bullion/bullion-transaction-bullion-purchase.png" alt="Bullion Purchase" loading="lazy"></a><figcaption>Bullion Purchase</figcaption></figure>
+<p><strong>Fields:</strong> Bullion Purchase No, Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-purchase/bullion-transaction-bullion-purchase-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-purchase/bullion-transaction-bullion-purchase-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="bullion-purchase-return"><a class="anchor" href="#bullion-purchase-return" aria-hidden="true">#</a>Bullion Purchase Return</h4>
+<p><strong>Page:</strong> <code>/bullion_transaction/bullion_purchase_return</code></p>
+<p>The <strong>Bullion Purchase Return</strong> form, opened by the Bullion Purchase Return button on Bullion Transaction.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-transaction-bullion-purchase-return.png"><img src="../images/bullion/bullion-transaction-bullion-purchase-return.png" alt="Bullion Purchase Return" loading="lazy"></a><figcaption>Bullion Purchase Return</figcaption></figure>
+<p><strong>Fields:</strong> Bullion Purchase Return No, Date, Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-purchase-return/bullion-transaction-bullion-purchase-return-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-bullion-purchase-return/bullion-transaction-bullion-purchase-return-2.png" alt="Review" title="Review" loading="lazy"></td>
+<td>Review</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="bullion-transaction--party-ledger"><a class="anchor" href="#bullion-transaction--party-ledger" aria-hidden="true">#</a>Bullion Transaction → Party Ledger</h4>
+<p><strong>Page:</strong> <code>/bullion_transaction/party_ledger</code></p>
+<p>The party ledger: pick the party and the dates to see every transaction and the running balance.</p>
+<figure><a class="zoom" href="../images/bullion/bullion-transaction-party-ledger.png"><img src="../images/bullion/bullion-transaction-party-ledger.png" alt="Bullion Transaction → Party Ledger" loading="lazy"></a><figcaption>Bullion Transaction → Party Ledger</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date, Voucher No</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-party-ledger/bullion-transaction-party-ledger-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-party-ledger/bullion-transaction-party-ledger-2.png" alt="View Ledger" title="View Ledger" loading="lazy"></td>
+<td>View Ledger</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/bullion-transaction-party-ledger/bullion-transaction-party-ledger-3.png" alt="Export" title="Export" loading="lazy"></td>
+<td>Export</td>
+<td>Downloads the list as an Excel file.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/03-banking.html">Banking Master</a>, <a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/14-wastage.html">Wastage</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a>, <a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a>, <a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>57 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Invalid record.</td>
+<td>/bullion_rate_fixing_new_rate_submit; /bullion_rate_fixing_submit</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 144">Bullion.php:144</span>; <span class="src" title="app/Controllers/Bullion.php line 169">Bullion.php:169</span> +1</td>
+</tr>
+<tr>
+<td>Rate is required.</td>
+<td>/bullion_rate_fixing_new_rate_submit; Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 147">Bullion.php:147</span>; <span class="src" title="app/Controllers/Bullion.php line 2124">Bullion.php:2124</span></td>
+</tr>
+<tr>
+<td>Rate Cut Purity is required.</td>
+<td>/bullion_rate_fixing_new_rate_submit; /bullion_rate_fixing_submit; Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 150">Bullion.php:150</span>; <span class="src" title="app/Controllers/Bullion.php line 697">Bullion.php:697</span> +1</td>
+</tr>
+<tr>
+<td>Invalid Rate Cut Purity selected.</td>
+<td>/bullion_rate_fixing_new_rate_submit; /bullion_rate_fixing_submit; Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 160">Bullion.php:160</span>; <span class="src" title="app/Controllers/Bullion.php line 707">Bullion.php:707</span> +1</td>
+</tr>
+<tr>
+<td>Fix Rate is done from the Sale/Purchase Total row.</td>
+<td>/bullion_rate_fixing_new_rate_submit</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 172">Bullion.php:172</span></td>
+</tr>
+<tr>
+<td>Rate is already fixed for this bill.</td>
+<td>/bullion_rate_fixing_new_rate_submit</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 175">Bullion.php:175</span></td>
+</tr>
+<tr>
+<td>Failed to fix rate.</td>
+<td>/bullion_rate_fixing_new_rate_submit</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 255">Bullion.php:255</span></td>
+</tr>
+<tr>
+<td>Rate Cut is required.</td>
+<td>/bullion_rate_fixing_submit</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 694">Bullion.php:694</span></td>
+</tr>
+<tr>
+<td>Party is required.</td>
+<td>AJAX feed for the Bullion Purchase Return form -- a party&#39;s Dispatch Boxes and Bullion Purchase vouchers; AJAX feed for the Bullion Purchase form&#39;s voucher selection -- one; AJAX feed for the Bullion Sale Return form&#39;s B</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1213">Bullion.php:1213</span>; <span class="src" title="app/Controllers/Bullion.php line 1478">Bullion.php:1478</span> +3</td>
+</tr>
+<tr>
+<td>Bullion Party is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Ret</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1248">Bullion.php:1248</span>; <span class="src" title="app/Controllers/Bullion.php line 1508">Bullion.php:1508</span> +2</td>
+</tr>
+<tr>
+<td>Metal Trade Purchase Voucher is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1251">Bullion.php:1251</span></td>
+</tr>
+<tr>
+<td>Date is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Ret</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1255">Bullion.php:1255</span>; <span class="src" title="app/Controllers/Bullion.php line 1518">Bullion.php:1518</span> +2</td>
+</tr>
+<tr>
+<td>Date cannot be in the future.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Ret</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1258">Bullion.php:1258</span>; <span class="src" title="app/Controllers/Bullion.php line 1521">Bullion.php:1521</span> +2</td>
+</tr>
+<tr>
+<td>Remarks cannot exceed 255 characters.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Ret</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1261">Bullion.php:1261</span>; <span class="src" title="app/Controllers/Bullion.php line 1524">Bullion.php:1524</span> +2</td>
+</tr>
+<tr>
+<td>Invalid Bullion Party selected.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Ret</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1266">Bullion.php:1266</span>; <span class="src" title="app/Controllers/Bullion.php line 1529">Bullion.php:1529</span> +2</td>
+</tr>
+<tr>
+<td>Invalid Metal Trade Purchase Voucher for this party.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1277">Bullion.php:1277</span></td>
+</tr>
+<tr>
+<td>Date cannot be before the Metal Trade voucher date ( … ).</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1280">Bullion.php:1280</span>; <span class="src" title="app/Controllers/Bullion.php line 1539">Bullion.php:1539</span></td>
+</tr>
+<tr>
+<td>Delivery Type is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1286">Bullion.php:1286</span>; <span class="src" title="app/Controllers/Bullion.php line 1928">Bullion.php:1928</span></td>
+</tr>
+<tr>
+<td>Receiver Name is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1299">Bullion.php:1299</span>; <span class="src" title="app/Controllers/Bullion.php line 1941">Bullion.php:1941</span></td>
+</tr>
+<tr>
+<td>Enter a valid 10-digit mobile number.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1302">Bullion.php:1302</span>; <span class="src" title="app/Controllers/Bullion.php line 1944">Bullion.php:1944</span></td>
+</tr>
+<tr>
+<td>Courier is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1313">Bullion.php:1313</span>; <span class="src" title="app/Controllers/Bullion.php line 1955">Bullion.php:1955</span></td>
+</tr>
+<tr>
+<td>Tracking / Docket No is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1316">Bullion.php:1316</span>; <span class="src" title="app/Controllers/Bullion.php line 1958">Bullion.php:1958</span></td>
+</tr>
+<tr>
+<td>Proof document is required.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1322">Bullion.php:1322</span>; <span class="src" title="app/Controllers/Bullion.php line 1964">Bullion.php:1964</span></td>
+</tr>
+<tr>
+<td>This Metal Trade voucher is already assigned to another Bullion voucher.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1326">Bullion.php:1326</span></td>
+</tr>
+<tr>
+<td>GoldMetal raw material not found -- needed for the Job Work Metal In entry.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1332">Bullion.php:1332</span>; <span class="src" title="app/Controllers/Bullion.php line 1971">Bullion.php:1971</span></td>
+</tr>
+<tr>
+<td>This Metal Trade voucher is already assigned to … .</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1390">Bullion.php:1390</span>; <span class="src" title="app/Controllers/Bullion.php line 1603">Bullion.php:1603</span></td>
+</tr>
+<tr>
+<td>Failed to save Bullion Purchase.</td>
+<td>Saves a Bullion Purchase (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1393">Bullion.php:1393</span></td>
+</tr>
+<tr>
+<td>Dispatch Box is required.</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1511">Bullion.php:1511</span>; <span class="src" title="app/Controllers/Bullion.php line 1701">Bullion.php:1701</span></td>
+</tr>
+<tr>
+<td>Metal Trade Sale Voucher is required.</td>
+<td>Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1514">Bullion.php:1514</span></td>
+</tr>
+<tr>
+<td>Invalid Dispatch Box for this party, or it is already used.</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1532">Bullion.php:1532</span>; <span class="src" title="app/Controllers/Bullion.php line 1722">Bullion.php:1722</span></td>
+</tr>
+<tr>
+<td>Invalid Metal Trade Sale Voucher for this party, or it is already used.</td>
+<td>Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1536">Bullion.php:1536</span></td>
+</tr>
+<tr>
+<td>This Dispatch Box is already used.</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,; Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1600">Bullion.php:1600</span>; <span class="src" title="app/Controllers/Bullion.php line 1786">Bullion.php:1786</span></td>
+</tr>
+<tr>
+<td>Failed to save Bullion Sale.</td>
+<td>Saves a Bullion Sale (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1606">Bullion.php:1606</span></td>
+</tr>
+<tr>
+<td>Bullion Purchase Voucher is required.</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1704">Bullion.php:1704</span></td>
+</tr>
+<tr>
+<td>Invalid Bullion Purchase Voucher for this party, or it is already returned.</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1726">Bullion.php:1726</span></td>
+</tr>
+<tr>
+<td>Date cannot be before the Bullion Purchase voucher date ( … ).</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1729">Bullion.php:1729</span></td>
+</tr>
+<tr>
+<td>This Bullion Purchase voucher is already returned by … .</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1789">Bullion.php:1789</span></td>
+</tr>
+<tr>
+<td>Failed to save Bullion Purchase Return.</td>
+<td>Saves a Bullion Purchase Return (tbl_bullion_transactions,</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1792">Bullion.php:1792</span></td>
+</tr>
+<tr>
+<td>Bullion Sale Voucher is required.</td>
+<td>Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1891">Bullion.php:1891</span></td>
+</tr>
+<tr>
+<td>Return Weight must be greater than 0.</td>
+<td>Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1904">Bullion.php:1904</span></td>
+</tr>
+<tr>
+<td>Invalid Bullion Sale Voucher for this party, or it is already fully returned.</td>
+<td>Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1916">Bullion.php:1916</span></td>
+</tr>
+<tr>
+<td>Date cannot be before the Bullion Sale voucher date ( … ).</td>
+<td>Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1919">Bullion.php:1919</span></td>
+</tr>
+<tr>
+<td>Return Weight cannot exceed the balance weight ( … ).</td>
+<td>Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 1922">Bullion.php:1922</span>; <span class="src" title="app/Controllers/Bullion.php line 2039">Bullion.php:2039</span></td>
+</tr>
+<tr>
+<td>Failed to save Bullion Sale Return.</td>
+<td>Saves a Bullion Sale Return (tbl_bullion_transactions, transaction_type</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2042">Bullion.php:2042</span></td>
+</tr>
+<tr>
+<td>Weight is required.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2102">Bullion.php:2102</span></td>
+</tr>
+<tr>
+<td>Product Purity is required.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2106">Bullion.php:2106</span></td>
+</tr>
+<tr>
+<td>Bullion Setting is required.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2110">Bullion.php:2110</span></td>
+</tr>
+<tr>
+<td>Remarks is required.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2114">Bullion.php:2114</span></td>
+</tr>
+<tr>
+<td>Invalid Product Purity selected.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2141">Bullion.php:2141</span></td>
+</tr>
+<tr>
+<td>Upload Document is required.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2201">Bullion.php:2201</span></td>
+</tr>
+<tr>
+<td>Metal Trade voucher not found.</td>
+<td>Validates and saves a bullion metal trade voucher</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2261">Bullion.php:2261</span></td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>UploadBullionFile</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2294">Bullion.php:2294</span></td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>UploadBullionFile</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2300">Bullion.php:2300</span></td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>UploadBullionFile</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2305">Bullion.php:2305</span></td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>UploadBullionFile</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2327">Bullion.php:2327</span></td>
+</tr>
+<tr>
+<td>Name is required.</td>
+<td>Updates a bullion setting</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2361">Bullion.php:2361</span></td>
+</tr>
+<tr>
+<td>Bullion Setting not found.</td>
+<td>Deletes a bullion setting; Updates a bullion setting</td>
+<td><span class="src" title="app/Controllers/Bullion.php line 2370">Bullion.php:2370</span>; <span class="src" title="app/Controllers/Bullion.php line 2401">Bullion.php:2401</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="05-loss.html"><span>Previous</span>1.05 Loss</a>
+    <a class="next" href="07-dispatch.html"><span>Next</span>1.07 Dispatch</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#rate-fixing">Rate Fixing</a><a class="l3" href="#bullion-module">Bullion Module</a><a class="l3" href="#bullion-transaction">Bullion Transaction</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

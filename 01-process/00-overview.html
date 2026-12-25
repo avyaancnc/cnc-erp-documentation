@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Process documentation: how the ERP works end to end — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html" class="active" aria-current="page">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="1-process-documentation-how-the-erp-works-end-to-end"><a class="anchor" href="#1-process-documentation-how-the-erp-works-end-to-end" aria-hidden="true">#</a>1. Process documentation: how the ERP works end to end</h1>
+<p>This part explains every module in the order the work moves through the factory: an order comes in, metal comes in, production makes the pieces, dispatch packs them, a voucher bills them, and the party ledger shows the balance. Each module page has the screens (with screenshots and button images), the steps for the common tasks, the rules the screens check, the masters the module reads, and the messages it can show.</p>
+<p>Before using any module, set up its masters and parties: see <a href="../02-sop-new-party.html">Part 2: new party SOP</a> and <a href="../03-master-linkage/00-dependency-map.html">Part 3: master linkage register</a>.</p>
+<h2 id="the-main-flow"><a class="anchor" href="#the-main-flow" aria-hidden="true">#</a>The main flow</h2>
+<figure><a class="zoom" href="../images/diagrams/process-flow.png"><img src="../images/diagrams/process-flow.png" alt="The main flow" loading="lazy"></a><figcaption>The main flow</figcaption></figure>
+<h2 id="modules-in-this-part"><a class="anchor" href="#modules-in-this-part" aria-hidden="true">#</a>Modules in this part</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Module</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1.01</td>
+<td><a href="01-dashboard.html">Dashboard</a></td>
+<td>Counts and recent entries when you log in</td>
+</tr>
+<tr>
+<td>1.02</td>
+<td><a href="02-purchase-order.html">Purchase Order</a></td>
+<td>Upload a customer&#39;s order and send its pieces into production</td>
+</tr>
+<tr>
+<td>1.03</td>
+<td><a href="03-app-manage.html">App Manage</a></td>
+<td>Mobile app orders, news posts and customer feedback</td>
+</tr>
+<tr>
+<td>1.04</td>
+<td><a href="04-process.html">Process (production)</a></td>
+<td>Every production department, from Melting to Packing</td>
+</tr>
+<tr>
+<td>1.05</td>
+<td><a href="05-loss.html">Loss</a></td>
+<td>Metal lost in production, refining it back, and booking net loss</td>
+</tr>
+<tr>
+<td>1.06</td>
+<td><a href="06-bullion.html">Bullion Department</a></td>
+<td>Rate fixing, metal trades and bullion vouchers</td>
+</tr>
+<tr>
+<td>1.07</td>
+<td><a href="07-dispatch.html">Dispatch</a></td>
+<td>Packets, boxes, validation, Finish Good Locker and shipment</td>
+</tr>
+<tr>
+<td>1.08</td>
+<td><a href="08-store-management.html">Store Management</a></td>
+<td>Consumables and spares: stock in, issue, locker</td>
+</tr>
+<tr>
+<td>1.09</td>
+<td><a href="09-testing.html">Testing</a></td>
+<td>Metal sent for purity testing and its results</td>
+</tr>
+<tr>
+<td>1.10</td>
+<td><a href="10-accessory.html">Accessory</a></td>
+<td>Accessory locker and in-house accessory work</td>
+</tr>
+<tr>
+<td>1.11</td>
+<td><a href="11-metal-inward-locker.html">Metal Inward Locker</a></td>
+<td>Metal received from parties, waiting to go to production</td>
+</tr>
+<tr>
+<td>1.12</td>
+<td><a href="12-job-work.html">Job Work</a></td>
+<td>Metal and ornaments for job work clients</td>
+</tr>
+<tr>
+<td>1.13</td>
+<td><a href="13-customer-transactions.html">Customer Transactions</a></td>
+<td>Ornament Sale, returns, metal receipts and the customer ledger</td>
+</tr>
+<tr>
+<td>1.14</td>
+<td><a href="14-supplier-transactions.html">Supplier Transaction</a></td>
+<td>Ornament Purchase, returns, metal payments and the supplier ledger</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td><a href="15-accessory-transaction.html">Accessory Transaction</a></td>
+<td>Accessories and metal with outside accessory vendors</td>
+</tr>
+<tr>
+<td>1.16</td>
+<td><a href="16-samples.html">Samples / Approval</a></td>
+<td>Own samples, third-party samples and approval metal</td>
+</tr>
+<tr>
+<td>1.17</td>
+<td><a href="17-customer-repair.html">Customer Repair</a></td>
+<td>Pieces a customer sends for repair</td>
+</tr>
+<tr>
+<td>1.18</td>
+<td><a href="18-banking.html">Banking Module</a></td>
+<td>Bank statements: upload and assign each entry</td>
+</tr>
+<tr>
+<td>1.19</td>
+<td><a href="19-assembly.html">Assembly</a></td>
+<td>Batches issued to assembly vendors and received back</td>
+</tr>
+</tbody></table></div>
+<h2 id="words-used-in-this-part"><a class="anchor" href="#words-used-in-this-part" aria-hidden="true">#</a>Words used in this part</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Job</td>
+<td>One piece of a Purchase Order item, with its own barcode, moving through production</td>
+</tr>
+<tr>
+<td>Batch</td>
+<td>A group of PO items processed together (items whose Processing Type is Batch)</td>
+</tr>
+<tr>
+<td>Department</td>
+<td>A production stage (Melting, Blanking, Cutting, …). Each has a page under Process</td>
+</tr>
+<tr>
+<td>Locker</td>
+<td>A holding place for stock between steps: Production Locker, Metal Inward Locker, Accessory Locker, Finish Good Locker, Sample Locker, Store Locker</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Casted material stock: the bars/strips made in Continuous Casting</td>
+</tr>
+<tr>
+<td>Packet / Box</td>
+<td>Dispatch units: jobs go into a packet, packets go into a box, and a voucher is made against a box</td>
+</tr>
+<tr>
+<td>Fine weight</td>
+<td>Pure metal content: net weight × purity % (plus wastage % on vouchers)</td>
+</tr>
+</tbody></table></div>
+<p><a href="../index.html">← Back to the guide</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="../index.html"><span>Previous</span>Avyaan CNC ERP — User &amp; Process Guide</a>
+    <a class="next" href="01-dashboard.html"><span>Next</span>1.01 Dashboard</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#the-main-flow">The main flow</a><a class="l2" href="#modules-in-this-part">Modules in this part</a><a class="l2" href="#words-used-in-this-part">Words used in this part</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>

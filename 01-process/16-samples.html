@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.16 Samples / Approval — Avyaan CNC ERP Guide</title>
+<link rel="stylesheet" href="../assets/guide.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Menu" aria-controls="sidebar">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>Avyaan CNC ERP <b>Guide</b></span></a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search the guide  ( / )" autocomplete="off" aria-label="Search the guide">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<a href="../index.html">Home</a>
+<div class="nav-part">1. Process documentation</div>
+<div class="nav-list"><a href="00-overview.html">Overview &amp; main flow</a><a href="01-dashboard.html">Dashboard</a><a href="02-purchase-order.html">Purchase Order</a><a href="03-app-manage.html">App Manage</a><a href="04-process.html">Process (production)</a><a href="05-loss.html">Loss</a><a href="06-bullion.html">Bullion Department</a><a href="07-dispatch.html">Dispatch</a><a href="08-store-management.html">Store Management</a><a href="09-testing.html">Testing</a><a href="10-accessory.html">Accessory</a><a href="11-metal-inward-locker.html">Metal Inward Locker</a><a href="12-job-work.html">Job Work</a><a href="13-customer-transactions.html">Customer Transactions</a><a href="14-supplier-transactions.html">Supplier Transaction</a><a href="15-accessory-transaction.html">Accessory Transaction</a><a href="16-samples.html" class="active" aria-current="page">Samples / Approval</a><a href="17-customer-repair.html">Customer Repair</a><a href="18-banking.html">Banking Module</a><a href="19-assembly.html">Assembly</a></div>
+<div class="nav-part">2. SOP: new party</div>
+<div class="nav-list"><a href="../02-sop-new-party.html">New party setup</a></div>
+<div class="nav-part">3. Master linkage register</div>
+<div class="nav-list"><a href="../03-master-linkage/00-dependency-map.html">All masters &amp; dependency map</a></div>
+<details class="nav-group"><summary>Masters <span class="count">26</span></summary><div class="nav-list"><a href="../03-master-linkage/01-party.html">Party</a><a href="../03-master-linkage/02-ledger-configuration.html">Ledger Configuration</a><a href="../03-master-linkage/03-banking.html">Banking Master</a><a href="../03-master-linkage/04-banking-transaction-tag.html">Banking Transaction Tag</a><a href="../03-master-linkage/05-banking-sub-category.html">Banking Sub Category</a><a href="../03-master-linkage/06-design.html">Design</a><a href="../03-master-linkage/07-global-size-mapping.html">Global Size Mapping</a><a href="../03-master-linkage/08-purity.html">Purity</a><a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a><a href="../03-master-linkage/10-accessory-item.html">Accessory Item</a><a href="../03-master-linkage/11-accessory-purity-mapping.html">Accessory Purity Mapping</a><a href="../03-master-linkage/12-assembly-type.html">Assembly Type</a><a href="../03-master-linkage/13-size.html">Size</a><a href="../03-master-linkage/14-wastage.html">Wastage</a><a href="../03-master-linkage/15-item.html">Item</a><a href="../03-master-linkage/16-collection.html">Collection</a><a href="../03-master-linkage/17-width.html">Width</a><a href="../03-master-linkage/18-machine.html">Machine</a><a href="../03-master-linkage/19-raw-material.html">Raw Material</a><a href="../03-master-linkage/20-rodium-type.html">Rodium Type</a><a href="../03-master-linkage/21-stone-color.html">Stone Color</a><a href="../03-master-linkage/22-stone-type.html">Stone Type</a><a href="../03-master-linkage/23-stone-category.html">Stone Category</a><a href="../03-master-linkage/24-alloy-combination.html">Alloy Combination</a><a href="../03-master-linkage/25-casted-material-type.html">Casted Material Type</a><a href="../03-master-linkage/26-voucher-item-mapping.html">Voucher Item Mapping</a></div></details>
+<details class="nav-group"><summary>Store Master <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/30-store-item.html">Store Items</a><a href="../03-master-linkage/31-store-vendor.html">Store Vendors</a><a href="../03-master-linkage/32-store-department.html">Store Departments</a></div></details>
+<details class="nav-group"><summary>Settings <span class="count">7</span></summary><div class="nav-list"><a href="../03-master-linkage/33-dept-loss-config.html">Dept Loss Config</a><a href="../03-master-linkage/34-tax-configuration.html">Tax Configuration</a><a href="../03-master-linkage/35-other-gst.html">Other GST Percentage</a><a href="../03-master-linkage/36-jobwork-tds.html">Job Work TDS</a><a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a><a href="../03-master-linkage/38-financial-year.html">Financial Year</a><a href="../03-master-linkage/39-insurance-setting.html">Insurance Setting</a></div></details>
+<details class="nav-group"><summary>Bullion Department <span class="count">1</span></summary><div class="nav-list"><a href="../03-master-linkage/40-bullion-settings.html">Bullion Settings</a></div></details>
+<details class="nav-group"><summary>User Management <span class="count">5</span></summary><div class="nav-list"><a href="../03-master-linkage/41-users.html">Users</a><a href="../03-master-linkage/42-roles.html">Roles</a><a href="../03-master-linkage/43-terminals.html">Terminals</a><a href="../03-master-linkage/44-app-users.html">App Users</a><a href="../03-master-linkage/45-app-user-roles.html">App User Roles</a></div></details>
+<details class="nav-group"><summary>Hidden masters <span class="count">3</span></summary><div class="nav-list"><a href="../03-master-linkage/27-production-flow.html">Production flow master (hidden)</a><a href="../03-master-linkage/28-qc-master.html">QC Master (hidden)</a><a href="../03-master-linkage/29-reasons.html">Reasons (hidden)</a></div></details>
+<div class="nav-list"><a href="../03-master-linkage/99-reverse-index.html">Reverse index (by module)</a></div>
+<div class="nav-part">4. Coverage check</div>
+<div class="nav-list"><a href="../04-coverage-check.html">What the guide covers</a></div>
+</nav>
+<main class="content">
+  <div class="crumbs"><a href="../index.html">Home</a></div>
+  <article class="doc">
+<h1 id="116-samples--approval"><a class="anchor" href="#116-samples--approval" aria-hidden="true">#</a>1.16 Samples / Approval</h1>
+<p>Three kinds of goods that go out and come back without a sale: our own samples (Own Sample In/Out), samples a third party sends us (Third Party Sample In/Out), and metal given or taken on approval (Approval Metal In/Out).</p>
+<blockquote class="note">
+<p><strong>Where it fits:</strong> The party needs the matching option in Party Step 1: Allowed Own Sample In/Out?, Allowed TPS In/Out? or Allowed Approval Metal In/Out? (Part 2). Samples enter the Sample Locker from <a href="04-process.html">Packing</a>.</p>
+</blockquote>
+<h2 id="how-the-work-flows"><a class="anchor" href="#how-the-work-flows" aria-hidden="true">#</a>How the work flows</h2>
+<ul>
+<li><strong>Own Sample</strong>: send a packed job to the Sample Locker <span class="src" title="app/Controllers/OwnSamples.php line 1294">OwnSamples.php:1294</span>, send samples out to a vendor <span class="src" title="app/Controllers/OwnSamples.php line 244">OwnSamples.php:244</span>, receive them back <span class="src" title="app/Controllers/OwnSamples.php line 2171">OwnSamples.php:2171</span>, or return them to Packing <span class="src" title="app/Controllers/OwnSamples.php line 2382">OwnSamples.php:2382</span>.</li>
+<li><strong>Third Party Sample</strong>: a TPS In voucher when the party&#39;s samples arrive <span class="src" title="app/Controllers/ThirdPartySamples.php line 95">ThirdPartySamples.php:95</span>; a TPS Out voucher against the pending In vouchers when they go back <span class="src" title="app/Controllers/ThirdPartySamples.php line 104">ThirdPartySamples.php:104</span>.</li>
+<li><strong>Approval Metal</strong>: AM In and AM Out vouchers <span class="src" title="app/Controllers/MetalApprovals.php line 133">MetalApprovals.php:133</span> <span class="src" title="app/Controllers/MetalApprovals.php line 142">MetalApprovals.php:142</span>; Party Wise Approval Balance shows what each party holds <span class="src" title="app/Controllers/MetalApprovals.php line 77">MetalApprovals.php:77</span>. Return to Production Locker moves approval stock back <span class="src" title="app/Controllers/Process.php line 269">Process.php:269</span>.</li>
+</ul>
+<h2 id="rules-the-screens-enforce"><a class="anchor" href="#rules-the-screens-enforce" aria-hidden="true">#</a>Rules the screens enforce</h2>
+<ul>
+<li>Own Sample and Third Party Sample check the party&#39;s calculation purity: “Purity mapping is not configured for the selected party.” <span class="src" title="app/Helpers/general_helper.php line 1446">general_helper.php:1446</span>.</li>
+</ul>
+<h2 id="screens"><a class="anchor" href="#screens" aria-hidden="true">#</a>Screens</h2>
+<h3 id="own-sample-inout"><a class="anchor" href="#own-sample-inout" aria-hidden="true">#</a>Own Sample In/Out</h3>
+<p><strong>Menu:</strong> Samples / Approval → Own Sample In/Out  ·  <strong>Page:</strong> <code>/own_sample</code></p>
+<p>Sample Locker stock and own sample transactions.</p>
+<figure><a class="zoom" href="../images/samples/own-sample.png"><img src="../images/samples/own-sample.png" alt="Own Sample In/Out" loading="lazy"></a><figcaption>Own Sample In/Out</figcaption></figure>
+<p><strong>Columns:</strong> Date, Sample ID, Vendor, Item, Purity, Gwt (G), Swt (G), Nwt (G), Remark, Type</p>
+<p><strong>Columns:</strong> Customer PO, PO Ref, Party, Order Date, Due Date, Design, Cust Design, Customer Size, Purity, Gwt (G), Swt (G), Nwt (G)</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-2.png" alt="Report" title="Report" loading="lazy"></td>
+<td>Report</td>
+<td>Opens the party-wise report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-3.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the daily report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-4.png" alt="Transfer Report" title="Transfer Report" loading="lazy"></td>
+<td>Transfer Report</td>
+<td>Opens the transfer report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-5.png" alt="Create Sample In" title="Create Sample In" loading="lazy"></td>
+<td>Create Sample In</td>
+<td>Opens the “Create Sample In” popup, shown below. Receive samples back from a vendor.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-6.png" alt="Create Sample Out" title="Create Sample Out" loading="lazy"></td>
+<td>Create Sample Out</td>
+<td>Opens the “Create Sample Out” popup, shown below. Send samples out to a vendor.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample/own-sample-7.png" alt="Return to Packing" title="Return to Packing" loading="lazy"></td>
+<td>Return to Packing</td>
+<td>Opens the “Return to Packing” popup, shown below. Scan a sample to return it to Packing.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-create-sample-in"><a class="anchor" href="#popup-create-sample-in" aria-hidden="true">#</a>Popup: Create Sample In</h4>
+<p>Receive samples back from a vendor.</p>
+<figure><a class="zoom" href="../images/samples/own-sample__m1.png"><img src="../images/samples/own-sample__m1.png" alt="Own Sample In/Out — Create Sample In" loading="lazy"></a><figcaption>Own Sample In/Out — Create Sample In</figcaption></figure>
+<p><strong>Fields:</strong> Select Vendor / Sample</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-m1/own-sample-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-create-sample-out"><a class="anchor" href="#popup-create-sample-out" aria-hidden="true">#</a>Popup: Create Sample Out</h4>
+<p>Send samples out to a vendor.</p>
+<figure><a class="zoom" href="../images/samples/own-sample__m2.png"><img src="../images/samples/own-sample__m2.png" alt="Own Sample In/Out — Create Sample Out" loading="lazy"></a><figcaption>Own Sample In/Out — Create Sample Out</figcaption></figure>
+<p><strong>Fields:</strong> Select Vendor</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-m2/own-sample-m2-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-return-to-packing"><a class="anchor" href="#popup-return-to-packing" aria-hidden="true">#</a>Popup: Return to Packing</h4>
+<p>Scan a sample to return it to Packing.</p>
+<figure><a class="zoom" href="../images/samples/own-sample__m3.png"><img src="../images/samples/own-sample__m3.png" alt="Own Sample In/Out — Return to Packing" loading="lazy"></a><figcaption>Own Sample In/Out — Return to Packing</figcaption></figure>
+<p><strong>Fields:</strong> Scan / Enter Barcode</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-m3/own-sample-m3-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="own-sample-inout--report"><a class="anchor" href="#own-sample-inout--report" aria-hidden="true">#</a>Own Sample In/Out → Report</h4>
+<p><strong>Page:</strong> <code>/own_sample/vendor_wise_report</code></p>
+<p>The party-wise report: what each party has taken and returned, and the balance.</p>
+<figure><a class="zoom" href="../images/samples/own-sample-vendor-wise-report.png"><img src="../images/samples/own-sample-vendor-wise-report.png" alt="Own Sample In/Out → Report" loading="lazy"></a><figcaption>Own Sample In/Out → Report</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-vendor-wise-report/own-sample-vendor-wise-report-1.png" alt="Back to Sample Locker" title="Back to Sample Locker" loading="lazy"></td>
+<td>Back to Sample Locker</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-vendor-wise-report/own-sample-vendor-wise-report-2.png" alt="Search" title="Search" loading="lazy"></td>
+<td>Search</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-vendor-wise-report/own-sample-vendor-wise-report-3.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="own-sample-inout--daily-report"><a class="anchor" href="#own-sample-inout--daily-report" aria-hidden="true">#</a>Own Sample In/Out → Daily Report</h4>
+<p><strong>Page:</strong> <code>/own_sample/daily_report</code></p>
+<p>The daily report: the transactions of one day, or a date range.</p>
+<figure><a class="zoom" href="../images/samples/own-sample-daily-report.png"><img src="../images/samples/own-sample-daily-report.png" alt="Own Sample In/Out → Daily Report" loading="lazy"></a><figcaption>Own Sample In/Out → Daily Report</figcaption></figure>
+<p><strong>Fields:</strong> Date, Party, Purity</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-daily-report/own-sample-daily-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="own-sample-inout--transfer-report"><a class="anchor" href="#own-sample-inout--transfer-report" aria-hidden="true">#</a>Own Sample In/Out → Transfer Report</h4>
+<p><strong>Page:</strong> <code>/own_sample/transfer_report</code></p>
+<p>The transfer report: stock moved in and out of the locker.</p>
+<figure><a class="zoom" href="../images/samples/own-sample-transfer-report.png"><img src="../images/samples/own-sample-transfer-report.png" alt="Own Sample In/Out → Transfer Report" loading="lazy"></a><figcaption>Own Sample In/Out → Transfer Report</figcaption></figure>
+<p><strong>Columns:</strong> Time, Barcode, Party, GWT, SWT, NWT, Purity, Weight</p>
+<p><strong>Columns:</strong> Time, Barcode, Party, GWT, SWT, NWT, Purity, Weight</p>
+<p><strong>Fields:</strong> Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/own-sample-transfer-report/own-sample-transfer-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="third-party-sample-inout"><a class="anchor" href="#third-party-sample-inout" aria-hidden="true">#</a>Third Party Sample In/Out</h3>
+<p><strong>Menu:</strong> Samples / Approval → Third Party Sample In/Out  ·  <strong>Page:</strong> <code>/third_party_sample</code></p>
+<p>Third party sample vouchers.</p>
+<figure><a class="zoom" href="../images/samples/third-party-sample.png"><img src="../images/samples/third-party-sample.png" alt="Third Party Sample In/Out" loading="lazy"></a><figcaption>Third Party Sample In/Out</figcaption></figure>
+<p><strong>Columns:</strong> Date, Voucher No., Party, Ref Voucher, Remarks, Type, Action</p>
+<p><strong>Fields:</strong> From, To</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample/third-party-sample-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample/third-party-sample-2.png" alt="Create TPS In" title="Create TPS In" loading="lazy"></td>
+<td>Create TPS In</td>
+<td>Opens the TPS In voucher form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample/third-party-sample-3.png" alt="Create TPS Out" title="Create TPS Out" loading="lazy"></td>
+<td>Create TPS Out</td>
+<td>Opens the TPS Out voucher form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample/third-party-sample-4.png" alt="Report" title="Report" loading="lazy"></td>
+<td>Report</td>
+<td>Opens the party-wise report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample/third-party-sample-5.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the daily report.</td>
+</tr>
+</tbody></table></div>
+<h4 id="create-tps-in"><a class="anchor" href="#create-tps-in" aria-hidden="true">#</a>Create TPS In</h4>
+<p><strong>Page:</strong> <code>/third_party_sample/add_in</code></p>
+<p>The <strong>Create TPS In</strong> form, opened by the Create TPS In button on Third Party Sample In/Out.</p>
+<figure><a class="zoom" href="../images/samples/third-party-sample-add-in.png"><img src="../images/samples/third-party-sample-add-in.png" alt="Create TPS In" loading="lazy"></a><figcaption>Create TPS In</figcaption></figure>
+<p><strong>Fields:</strong> Voucher No., Date, Remarks, Gross Wt, Stone Wt, Other Wt, Net Wt, QTY</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-add-in/third-party-sample-add-in-1.png" alt="Remove row (bin icon)" title="Remove row (bin icon)" loading="lazy"></td>
+<td>Remove row (bin icon)</td>
+<td>Removes this row from the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-add-in/third-party-sample-add-in-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-add-in/third-party-sample-add-in-3.png" alt="PREVIEW" title="PREVIEW" loading="lazy"></td>
+<td>PREVIEW</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="create-tps-out"><a class="anchor" href="#create-tps-out" aria-hidden="true">#</a>Create TPS Out</h4>
+<p><strong>Page:</strong> <code>/third_party_sample/add_out</code></p>
+<p>The <strong>Create TPS Out</strong> form, opened by the Create TPS Out button on Third Party Sample In/Out.</p>
+<figure><a class="zoom" href="../images/samples/third-party-sample-add-out.png"><img src="../images/samples/third-party-sample-add-out.png" alt="Create TPS Out" loading="lazy"></a><figcaption>Create TPS Out</figcaption></figure>
+<p><strong>Fields:</strong> Voucher No., Remarks</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-add-out/third-party-sample-add-out-1.png" alt="PREVIEW" title="PREVIEW" loading="lazy"></td>
+<td>PREVIEW</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="third-party-sample-inout--report"><a class="anchor" href="#third-party-sample-inout--report" aria-hidden="true">#</a>Third Party Sample In/Out → Report</h4>
+<p><strong>Page:</strong> <code>/third_party_sample/report</code></p>
+<p>The party-wise report: what each party has taken and returned, and the balance.</p>
+<figure><a class="zoom" href="../images/samples/third-party-sample-report.png"><img src="../images/samples/third-party-sample-report.png" alt="Third Party Sample In/Out → Report" loading="lazy"></a><figcaption>Third Party Sample In/Out → Report</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-report/third-party-sample-report-1.png" alt="Back to Third Party Sample" title="Back to Third Party Sample" loading="lazy"></td>
+<td>Back to Third Party Sample</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-report/third-party-sample-report-2.png" alt="Search" title="Search" loading="lazy"></td>
+<td>Search</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-report/third-party-sample-report-3.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="third-party-sample-inout--daily-report"><a class="anchor" href="#third-party-sample-inout--daily-report" aria-hidden="true">#</a>Third Party Sample In/Out → Daily Report</h4>
+<p><strong>Page:</strong> <code>/third_party_sample/daily_report</code></p>
+<p>The daily report: the transactions of one day, or a date range.</p>
+<figure><a class="zoom" href="../images/samples/third-party-sample-daily-report.png"><img src="../images/samples/third-party-sample-daily-report.png" alt="Third Party Sample In/Out → Daily Report" loading="lazy"></a><figcaption>Third Party Sample In/Out → Daily Report</figcaption></figure>
+<p><strong>Columns:</strong> Date / Voucher / Party / Material, Purity, GWT, SWT, NWT, Fine, Fine 995</p>
+<p><strong>Columns:</strong> Date / Voucher / Party / Material, Purity, GWT, SWT, NWT, Fine, Fine 995</p>
+<p><strong>Fields:</strong> Date, Party, Purity</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/third-party-sample-daily-report/third-party-sample-daily-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h3 id="approval-metal-inout"><a class="anchor" href="#approval-metal-inout" aria-hidden="true">#</a>Approval Metal In/Out</h3>
+<p><strong>Menu:</strong> Samples / Approval → Approval Metal In/Out  ·  <strong>Page:</strong> <code>/metal_approval</code></p>
+<p>Approval metal vouchers and party balances.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval.png"><img src="../images/samples/metal-approval.png" alt="Approval Metal In/Out" loading="lazy"></a><figcaption>Approval Metal In/Out</figcaption></figure>
+<p><strong>Columns:</strong> Date, Voucher No., Party, Purity, GWT, Ref Voucher, Remarks, Type, Action</p>
+<p><strong>Fields:</strong> From, To, Purity</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-1.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Sets the date filter back to today.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-2.png" alt="Report" title="Report" loading="lazy"></td>
+<td>Report</td>
+<td>Opens the party-wise report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-3.png" alt="Daily Report" title="Daily Report" loading="lazy"></td>
+<td>Daily Report</td>
+<td>Opens the daily report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-4.png" alt="Transfer Report" title="Transfer Report" loading="lazy"></td>
+<td>Transfer Report</td>
+<td>Opens the transfer report.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-5.png" alt="Create AM In" title="Create AM In" loading="lazy"></td>
+<td>Create AM In</td>
+<td>Opens the AM In voucher form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-6.png" alt="Create AM Out" title="Create AM Out" loading="lazy"></td>
+<td>Create AM Out</td>
+<td>Opens the AM Out voucher form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval/metal-approval-7.png" alt="Return to Production Locker" title="Return to Production Locker" loading="lazy"></td>
+<td>Return to Production Locker</td>
+<td>Opens the “Return to Production Locker” popup, shown below. Move approval metal back to the Production Locker.</td>
+</tr>
+</tbody></table></div>
+<h4 id="popup-return-to-production-locker"><a class="anchor" href="#popup-return-to-production-locker" aria-hidden="true">#</a>Popup: Return to Production Locker</h4>
+<p>Move approval metal back to the Production Locker.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval__m1.png"><img src="../images/samples/metal-approval__m1.png" alt="Approval Metal In/Out — Return to Production Locker" loading="lazy"></a><figcaption>Approval Metal In/Out — Return to Production Locker</figcaption></figure>
+<p><strong>Fields:</strong> Weight</p>
+<p><strong>Buttons in the popup</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-m1/metal-approval-m1-1.png" alt="×" title="×" loading="lazy"></td>
+<td>×</td>
+<td>Closes without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-m1/metal-approval-m1-2.png" alt="Return to Production Locker" title="Return to Production Locker" loading="lazy"></td>
+<td>Return to Production Locker</td>
+<td>Confirms and saves: Return to Production Locker.</td>
+</tr>
+</tbody></table></div>
+<h4 id="approval-metal-inout--report"><a class="anchor" href="#approval-metal-inout--report" aria-hidden="true">#</a>Approval Metal In/Out → Report</h4>
+<p><strong>Page:</strong> <code>/metal_approval/report</code></p>
+<p>The party-wise report: what each party has taken and returned, and the balance.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval-report.png"><img src="../images/samples/metal-approval-report.png" alt="Approval Metal In/Out → Report" loading="lazy"></a><figcaption>Approval Metal In/Out → Report</figcaption></figure>
+<p><strong>Fields:</strong> From Date, To Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-report/metal-approval-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-report/metal-approval-report-2.png" alt="Search" title="Search" loading="lazy"></td>
+<td>Search</td>
+<td>Applies the filters.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-report/metal-approval-report-3.png" alt="Reset" title="Reset" loading="lazy"></td>
+<td>Reset</td>
+<td>Clears the filters.</td>
+</tr>
+</tbody></table></div>
+<h4 id="approval-metal-inout--daily-report"><a class="anchor" href="#approval-metal-inout--daily-report" aria-hidden="true">#</a>Approval Metal In/Out → Daily Report</h4>
+<p><strong>Page:</strong> <code>/metal_approval/daily_report</code></p>
+<p>The daily report: the transactions of one day, or a date range.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval-daily-report.png"><img src="../images/samples/metal-approval-daily-report.png" alt="Approval Metal In/Out → Daily Report" loading="lazy"></a><figcaption>Approval Metal In/Out → Daily Report</figcaption></figure>
+<p><strong>Columns:</strong> Date / Voucher / Party / Material, Purity, GWT, SWT, NWT, Fine, Fine 995</p>
+<p><strong>Columns:</strong> Date / Voucher / Party / Material, Purity, GWT, SWT, NWT, Fine, Fine 995</p>
+<p><strong>Fields:</strong> Date, Party, Purity</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-daily-report/metal-approval-daily-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="approval-metal-inout--transfer-report"><a class="anchor" href="#approval-metal-inout--transfer-report" aria-hidden="true">#</a>Approval Metal In/Out → Transfer Report</h4>
+<p><strong>Page:</strong> <code>/metal_approval/transfer_report</code></p>
+<p>The transfer report: stock moved in and out of the locker.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval-transfer-report.png"><img src="../images/samples/metal-approval-transfer-report.png" alt="Approval Metal In/Out → Transfer Report" loading="lazy"></a><figcaption>Approval Metal In/Out → Transfer Report</figcaption></figure>
+<p><strong>Columns:</strong> Time, Raw Material, Purity, Weight</p>
+<p><strong>Columns:</strong> Time, Raw Material, Purity, Weight</p>
+<p><strong>Fields:</strong> Date</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-transfer-report/metal-approval-transfer-report-1.png" alt="Back" title="Back" loading="lazy"></td>
+<td>Back</td>
+<td>Goes back to the previous page without saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="create-am-in"><a class="anchor" href="#create-am-in" aria-hidden="true">#</a>Create AM In</h4>
+<p><strong>Page:</strong> <code>/metal_approval/add_in</code></p>
+<p>The <strong>Create AM In</strong> form, opened by the Create AM In button on Approval Metal In/Out.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval-add-in.png"><img src="../images/samples/metal-approval-add-in.png" alt="Create AM In" loading="lazy"></a><figcaption>Create AM In</figcaption></figure>
+<p><strong>Fields:</strong> Voucher No., Remarks, Gross Wt, Net Wt</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-add-in/metal-approval-add-in-1.png" alt="Remove row (bin icon)" title="Remove row (bin icon)" loading="lazy"></td>
+<td>Remove row (bin icon)</td>
+<td>Removes this row from the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-add-in/metal-approval-add-in-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-add-in/metal-approval-add-in-3.png" alt="PREVIEW" title="PREVIEW" loading="lazy"></td>
+<td>PREVIEW</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h4 id="create-am-out"><a class="anchor" href="#create-am-out" aria-hidden="true">#</a>Create AM Out</h4>
+<p><strong>Page:</strong> <code>/metal_approval/add_out</code></p>
+<p>The <strong>Create AM Out</strong> form, opened by the Create AM Out button on Approval Metal In/Out.</p>
+<figure><a class="zoom" href="../images/samples/metal-approval-add-out.png"><img src="../images/samples/metal-approval-add-out.png" alt="Create AM Out" loading="lazy"></a><figcaption>Create AM Out</figcaption></figure>
+<p><strong>Fields:</strong> Voucher No., Remarks, Gross Wt, Net Wt</p>
+<p><strong>Buttons</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Name</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-add-out/metal-approval-add-out-1.png" alt="Remove row (bin icon)" title="Remove row (bin icon)" loading="lazy"></td>
+<td>Remove row (bin icon)</td>
+<td>Removes this row from the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-add-out/metal-approval-add-out-2.png" alt="Add Item" title="Add Item" loading="lazy"></td>
+<td>Add Item</td>
+<td>Adds one more row to the form.</td>
+</tr>
+<tr>
+<td><img class="btn-img" src="../images/buttons/metal-approval-add-out/metal-approval-add-out-3.png" alt="PREVIEW" title="PREVIEW" loading="lazy"></td>
+<td>PREVIEW</td>
+<td>Shows a summary to check before saving.</td>
+</tr>
+</tbody></table></div>
+<h2 id="masters-this-module-reads"><a class="anchor" href="#masters-this-module-reads" aria-hidden="true">#</a>Masters this module reads</h2>
+<p><a href="../03-master-linkage/01-party.html">Party</a>, <a href="../03-master-linkage/06-design.html">Design</a>, <a href="../03-master-linkage/08-purity.html">Purity</a>, <a href="../03-master-linkage/09-purity-mapping.html">Purity Mapping</a>, <a href="../03-master-linkage/13-size.html">Size</a>, <a href="../03-master-linkage/16-collection.html">Collection</a>, <a href="../03-master-linkage/19-raw-material.html">Raw Material</a>, <a href="../03-master-linkage/37-packing-settings.html">Packing Settings</a>.</p>
+<p>Field-by-field detail is in Part 3; set these masters up before using the module.</p>
+<h2 id="messages-these-screens-can-show"><a class="anchor" href="#messages-these-screens-can-show" aria-hidden="true">#</a>Messages these screens can show</h2>
+<details><summary>64 messages, with the action that shows them</summary>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Shown when</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Approval Metal In/Out is not allowed for this party.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 166">MetalApprovals.php:166</span></td>
+</tr>
+<tr>
+<td>Failed to create approval metal voucher.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 230">MetalApprovals.php:230</span></td>
+</tr>
+<tr>
+<td>Only Gold Metal is allowed for Approval Out.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 251">MetalApprovals.php:251</span></td>
+</tr>
+<tr>
+<td>Please select a purity for every item.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 258">MetalApprovals.php:258</span></td>
+</tr>
+<tr>
+<td>Calculation purity is not configured for the selected purity.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 263">MetalApprovals.php:263</span></td>
+</tr>
+<tr>
+<td>Purity &#39;… &#39; is not available in the Approval Metal Locker.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 277">MetalApprovals.php:277</span></td>
+</tr>
+<tr>
+<td>Insufficient stock for &#39;… &#39;. Available: … , requested: … .</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 281">MetalApprovals.php:281</span></td>
+</tr>
+<tr>
+<td>Only Gold Metal is allowed for Approval In.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 300">MetalApprovals.php:300</span></td>
+</tr>
+<tr>
+<td>Approval Out voucher not found.</td>
+<td>Metal_approval/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/MetalApprovals.php line 1067">MetalApprovals.php:1067</span></td>
+</tr>
+<tr>
+<td>Please enter/scan a batch code or job barcode.</td>
+<td>Returns batch / job details for a scanned code</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 80">OwnSamples.php:80</span></td>
+</tr>
+<tr>
+<td>Batch code or job barcode not found.</td>
+<td>Returns batch / job details for a scanned code</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 99">OwnSamples.php:99</span></td>
+</tr>
+<tr>
+<td>No items found in this batch.</td>
+<td>Returns batch / job details for a scanned code</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 105">OwnSamples.php:105</span></td>
+</tr>
+<tr>
+<td>Invalid batch or quantity.</td>
+<td>Adds a job/batch into the sample locker (sample IN)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 146">OwnSamples.php:146</span></td>
+</tr>
+<tr>
+<td>Batch not found.</td>
+<td>Adds a job/batch into the sample locker (sample IN)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 151">OwnSamples.php:151</span></td>
+</tr>
+<tr>
+<td>Transaction failed.</td>
+<td>Adds a job/batch into the sample locker (sample IN); Handles scanned sample job/batch transfer into the sample locker; Receives multiple samples back from vendor with delivery details; Returns a scanned sample from sampl</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 232">OwnSamples.php:232</span>; <span class="src" title="app/Controllers/OwnSamples.php line 448">OwnSamples.php:448</span> +5</td>
+</tr>
+<tr>
+<td>Error: …</td>
+<td>Adds a job/batch into the sample locker (sample IN); Handles scanned sample job/batch transfer into the sample locker; Mark a sample as scanned/acknowledged by the vendor; Metal_approval/save_dispatch_upload; Own_sample/</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 239">OwnSamples.php:239</span>; <span class="src" title="app/Controllers/OwnSamples.php line 455">OwnSamples.php:455</span> +8</td>
+</tr>
+<tr>
+<td>No items to process.</td>
+<td>Sends sample locker items out to a vendor (sample OUT)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 261">OwnSamples.php:261</span></td>
+</tr>
+<tr>
+<td>Please select a vendor.</td>
+<td>Sends sample locker items out to a vendor (sample OUT)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 266">OwnSamples.php:266</span></td>
+</tr>
+<tr>
+<td>Own Sample In/Out is not allowed for this vendor.</td>
+<td>Sends sample locker items out to a vendor (sample OUT)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 272">OwnSamples.php:272</span></td>
+</tr>
+<tr>
+<td>Invalid data for item #… .</td>
+<td>Sends sample locker items out to a vendor (sample OUT)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 289">OwnSamples.php:289</span></td>
+</tr>
+<tr>
+<td>Sample item not found (ID … ).</td>
+<td>Sends sample locker items out to a vendor (sample OUT)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 295">OwnSamples.php:295</span></td>
+</tr>
+<tr>
+<td>Insufficient stock for barcode … . Available: … .</td>
+<td>Sends sample locker items out to a vendor (sample OUT)</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 300">OwnSamples.php:300</span></td>
+</tr>
+<tr>
+<td>Invalid sample ID.</td>
+<td>Mark a sample as scanned/acknowledged by the vendor</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 578">OwnSamples.php:578</span></td>
+</tr>
+<tr>
+<td>Sample not found.</td>
+<td>Mark a sample as scanned/acknowledged by the vendor</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 587">OwnSamples.php:587</span></td>
+</tr>
+<tr>
+<td>Sample is already scanned.</td>
+<td>Mark a sample as scanned/acknowledged by the vendor</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 591">OwnSamples.php:591</span></td>
+</tr>
+<tr>
+<td>Update failed.</td>
+<td>Mark a sample as scanned/acknowledged by the vendor</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 618">OwnSamples.php:618</span></td>
+</tr>
+<tr>
+<td>Sample marked as scanned.</td>
+<td>Mark a sample as scanned/acknowledged by the vendor</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 621">OwnSamples.php:621</span></td>
+</tr>
+<tr>
+<td>Vendor and Sample ID are required.</td>
+<td>AJAX drill-down: the Sample In / Sample Out transaction rows for ONE Sample ID</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 964">OwnSamples.php:964</span></td>
+</tr>
+<tr>
+<td>Invalid scanned code.</td>
+<td>Handles scanned sample job/batch transfer into the sample locker; Returns a scanned sample from sample locker back to packing; Sends a scanned sample job/batch directly to the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1301">OwnSamples.php:1301</span>; <span class="src" title="app/Controllers/OwnSamples.php line 1774">OwnSamples.php:1774</span> +1</td>
+</tr>
+<tr>
+<td>Batch job not found in packing.</td>
+<td>Sends a scanned sample job/batch directly to the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1354">OwnSamples.php:1354</span></td>
+</tr>
+<tr>
+<td>Job not found in packing.</td>
+<td>Sends a scanned sample job/batch directly to the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1389">OwnSamples.php:1389</span></td>
+</tr>
+<tr>
+<td>Batch code or job barcode not found in packing.</td>
+<td>Sends a scanned sample job/batch directly to the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1433">OwnSamples.php:1433</span></td>
+</tr>
+<tr>
+<td>Invalid quantity/weight for job in packing.</td>
+<td>Sends a scanned sample job/batch directly to the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1438">OwnSamples.php:1438</span></td>
+</tr>
+<tr>
+<td>Please enter or scan a barcode.</td>
+<td>Returns sample locker entry for a scanned barcode</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1578">OwnSamples.php:1578</span></td>
+</tr>
+<tr>
+<td>No locker stock found for barcode: …</td>
+<td>Returns sample locker entry for a scanned barcode</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1680">OwnSamples.php:1680</span>; <span class="src" title="app/Controllers/OwnSamples.php line 1685">OwnSamples.php:1685</span></td>
+</tr>
+<tr>
+<td>Invalid parameters.</td>
+<td>AJAX endpoint to fetch job codes for a vendor/design/purity</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1752">OwnSamples.php:1752</span></td>
+</tr>
+<tr>
+<td>Batch code or job barcode not found in system.</td>
+<td>Handles scanned sample job/batch transfer into the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1890">OwnSamples.php:1890</span></td>
+</tr>
+<tr>
+<td>Job not found in Own Sample Locker.</td>
+<td>Handles scanned sample job/batch transfer into the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1911">OwnSamples.php:1911</span></td>
+</tr>
+<tr>
+<td>No prior transactions found for this job.</td>
+<td>Handles scanned sample job/batch transfer into the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 1931">OwnSamples.php:1931</span></td>
+</tr>
+<tr>
+<td>Active job transaction not found in Metal Locker.</td>
+<td>Handles scanned sample job/batch transfer into the sample locker</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2033">OwnSamples.php:2033</span></td>
+</tr>
+<tr>
+<td>Sample ID is required.</td>
+<td>Returns outstanding assigned sample by sample ID</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2162">OwnSamples.php:2162</span></td>
+</tr>
+<tr>
+<td>No samples selected.</td>
+<td>Receives multiple samples back from vendor with delivery details</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2184">OwnSamples.php:2184</span></td>
+</tr>
+<tr>
+<td>Name and Mobile Number are required for By Hand delivery.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload); Receives multiple samples back from vendor with delivery details</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2204">OwnSamples.php:2204</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 155">ThirdPartySamples.php:155</span> +1</td>
+</tr>
+<tr>
+<td>Courier and Courier Number are required for By Courier delivery.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload); Receives multiple samples back from vendor with delivery details</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2214">OwnSamples.php:2214</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 165">ThirdPartySamples.php:165</span> +1</td>
+</tr>
+<tr>
+<td>Please select a valid Delivery Type.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload); Metal_approval/save_dispatch_upload; Own_sample/save_dispatch_upload; Receives multiple samples back from vendor with delivery details; Third_pa</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2221">OwnSamples.php:2221</span>; <span class="src" title="app/Controllers/OwnSamples.php line 2633">OwnSamples.php:2633</span> +4</td>
+</tr>
+<tr>
+<td>A proof document (image/PDF) is required.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload); Receives multiple samples back from vendor with delivery details</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2228">OwnSamples.php:2228</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 179">ThirdPartySamples.php:179</span> +1</td>
+</tr>
+<tr>
+<td>Sample item (#… ) not found.</td>
+<td>Receives multiple samples back from vendor with delivery details</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2257">OwnSamples.php:2257</span></td>
+</tr>
+<tr>
+<td>Invalid transaction.</td>
+<td>Own_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2593">OwnSamples.php:2593</span></td>
+</tr>
+<tr>
+<td>Sample Out transaction not found.</td>
+<td>Own_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2598">OwnSamples.php:2598</span></td>
+</tr>
+<tr>
+<td>Dispatch already uploaded for this transaction.</td>
+<td>Own_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2602">OwnSamples.php:2602</span></td>
+</tr>
+<tr>
+<td>Receiver Name and Mobile Number are required for By Hand.</td>
+<td>Metal_approval/save_dispatch_upload; Own_sample/save_dispatch_upload; Third_party_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2618">OwnSamples.php:2618</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 900">ThirdPartySamples.php:900</span> +1</td>
+</tr>
+<tr>
+<td>Courier and Courier/Tracking Number are required for By Courier.</td>
+<td>Metal_approval/save_dispatch_upload; Own_sample/save_dispatch_upload; Third_party_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2627">OwnSamples.php:2627</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 909">ThirdPartySamples.php:909</span> +1</td>
+</tr>
+<tr>
+<td>A document (image/PDF) is required.</td>
+<td>Metal_approval/save_dispatch_upload; Own_sample/save_dispatch_upload; Third_party_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2639">OwnSamples.php:2639</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 921">ThirdPartySamples.php:921</span> +1</td>
+</tr>
+<tr>
+<td>File upload failed: …</td>
+<td>Upload a Sample In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload a TPS In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload an Approval In delivery proof (Proof of Identity</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2670">OwnSamples.php:2670</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 950">ThirdPartySamples.php:950</span> +1</td>
+</tr>
+<tr>
+<td>The file is too large. Maximum allowed size is … KB.</td>
+<td>Upload a Sample In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload a TPS In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload an Approval In delivery proof (Proof of Identity</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2676">OwnSamples.php:2676</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 956">ThirdPartySamples.php:956</span> +1</td>
+</tr>
+<tr>
+<td>Invalid file type. Allowed types are: …</td>
+<td>Upload a Sample In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload a TPS In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload an Approval In delivery proof (Proof of Identity</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2682">OwnSamples.php:2682</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 962">ThirdPartySamples.php:962</span> +1</td>
+</tr>
+<tr>
+<td>Upload to storage failed: …</td>
+<td>Upload a Sample In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload a TPS In delivery proof (Proof of Identity / Courier Document) to Spaces; Upload an Approval In delivery proof (Proof of Identity</td>
+<td><span class="src" title="app/Controllers/OwnSamples.php line 2704">OwnSamples.php:2704</span>; <span class="src" title="app/Controllers/ThirdPartySamples.php line 984">ThirdPartySamples.php:984</span> +1</td>
+</tr>
+<tr>
+<td>TPS In/Out is not allowed for this party.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 128">ThirdPartySamples.php:128</span></td>
+</tr>
+<tr>
+<td>Failed to create sample voucher.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 193">ThirdPartySamples.php:193</span></td>
+</tr>
+<tr>
+<td>Please add at least one item.</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 277">ThirdPartySamples.php:277</span>; <span class="src" title="app/Controllers/MetalApprovals.php line 387">MetalApprovals.php:387</span></td>
+</tr>
+<tr>
+<td>Transaction failed</td>
+<td>Common save logic for IN/OUT vouchers (validation, delivery, proof upload)</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 322">ThirdPartySamples.php:322</span>; <span class="src" title="app/Controllers/MetalApprovals.php line 432">MetalApprovals.php:432</span></td>
+</tr>
+<tr>
+<td>Invalid voucher.</td>
+<td>Metal_approval/save_dispatch_upload; Third_party_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 875">ThirdPartySamples.php:875</span>; <span class="src" title="app/Controllers/MetalApprovals.php line 1062">MetalApprovals.php:1062</span></td>
+</tr>
+<tr>
+<td>Sample Out voucher not found.</td>
+<td>Third_party_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 880">ThirdPartySamples.php:880</span></td>
+</tr>
+<tr>
+<td>Dispatch already uploaded for this voucher.</td>
+<td>Metal_approval/save_dispatch_upload; Third_party_sample/save_dispatch_upload</td>
+<td><span class="src" title="app/Controllers/ThirdPartySamples.php line 884">ThirdPartySamples.php:884</span>; <span class="src" title="app/Controllers/MetalApprovals.php line 1071">MetalApprovals.php:1071</span></td>
+</tr>
+</tbody></table></div>
+</details>
+
+<p><a href="00-overview.html">← Back to the process overview</a></p>
+
+  </article>
+  <div class="pager">
+    <a class="prev" href="15-accessory-transaction.html"><span>Previous</span>1.15 Accessory Transaction</a>
+    <a class="next" href="17-customer-repair.html"><span>Next</span>1.17 Customer Repair</a>
+  </div>
+  <footer class="foot">Generated from the code and the live screens on 2026-12-25. Grey <span class="src">file:line</span> references point to the source code (hover to see the full path).</footer>
+</main>
+<aside class="toc"><div class="toc-title">On this page</div><a class="l2" href="#how-the-work-flows">How the work flows</a><a class="l2" href="#rules-the-screens-enforce">Rules the screens enforce</a><a class="l2" href="#screens">Screens</a><a class="l3" href="#own-sample-inout">Own Sample In/Out</a><a class="l3" href="#third-party-sample-inout">Third Party Sample In/Out</a><a class="l3" href="#approval-metal-inout">Approval Metal In/Out</a><a class="l2" href="#masters-this-module-reads">Masters this module reads</a><a class="l2" href="#messages-these-screens-can-show">Messages these screens can show</a></aside>
+</div>
+<div class="lightbox" id="lightbox" hidden><img alt=""><div class="lightbox-cap"></div></div>
+<script>window.GUIDE_ROOT = "../";</script>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/guide.js"></script>
+</body>
+</html>
